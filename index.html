@@ -778,7 +778,9 @@
       right: 0;
       bottom: 0;
       width: 18px;
-      z-index: 9000;
+      /* (beneath the footer, which covers it however fast the page is
+         scrolled to it; above the corner name and the ring) */
+      z-index: 45;
       cursor: pointer;
       touch-action: none;
       /* only over the article's canvas: not the top section, the bands
@@ -841,12 +843,13 @@
       stroke-width: 2.5;
     }
 
+    /* in the accent, as the progress bar down the right-hand edge */
     .progress-ring-track {
-      stroke: var(--canvas-track-tint);
+      stroke: color-mix(in srgb, var(--link-blue) 14%, transparent);
     }
 
     .progress-ring-fill {
-      stroke: var(--link);
+      stroke: var(--link-blue);
     }
 
     body.past-overview .progress-ring {
@@ -1648,6 +1651,11 @@
 
     /* inverse: text colour as the background, and the page colour as text */
     .site-footer {
+      /* over the progress bar and ring, so that it covers them the moment it
+         scrolls into view (the bar's own cut-off can lag a fast scroll), but
+         beneath the find bar, menus and notes */
+      position: relative;
+      z-index: 50;
       margin-top: 96px;
       padding: 80px 24px 64px;
       background: var(--inverse-bg);
