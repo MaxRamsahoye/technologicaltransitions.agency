@@ -469,7 +469,7 @@
       var next = bands[(bands.indexOf(cur) + 1) % bands.length];
       bands.forEach(function (b) { if (b) root.classList.remove('band-' + b); });
       if (next) root.classList.add('band-' + next);
-      try { localStorage.setItem('bandColour', next || 'sepia'); } catch (err) {}
+      try { localStorage.setItem('mtt.bandColour', next || 'sepia'); } catch (err) {}
       playPianoClick();
       spawnRipple(pointer.x, pointer.y, getComputedStyle(document.body).color);
     } else if (e.key === 'f' || e.key === 'F') {

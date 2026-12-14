@@ -49,7 +49,7 @@
         // ET Bembo headings are the default; f switches to Inter and back
         if (localStorage.getItem('headings') !== 'sans') document.documentElement.classList.add('serif-headings');
         // the band colour (b): midnight blue by default, or sepia or black
-        var band = localStorage.getItem('bandColour') || 'midnight';
+        var band = localStorage.getItem('mtt.bandColour') || 'midnight';
         if (band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
         if (localStorage.getItem('design') !== '1') document.documentElement.classList.add('design-2');
@@ -3072,7 +3072,7 @@
         var next = BANDS[(BANDS.indexOf(current) + 1) % BANDS.length];
         BANDS.forEach(function (b) { if (b) root.classList.remove('band-' + b); });
         if (next) root.classList.add('band-' + next);
-        try { localStorage.setItem('bandColour', next || 'sepia'); } catch (err) {}
+        try { localStorage.setItem('mtt.bandColour', next || 'sepia'); } catch (err) {}
       }
 
       function toggleColour() {

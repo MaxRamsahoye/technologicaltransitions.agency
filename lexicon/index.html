@@ -31,7 +31,7 @@
       if (localStorage.getItem('blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
       if (localStorage.getItem('headings') !== 'sans') document.documentElement.classList.add('serif-headings');
       // the band colour (b): midnight blue by default, or sepia or black
-      var band = localStorage.getItem('bandColour') || 'midnight';
+      var band = localStorage.getItem('mtt.bandColour') || 'midnight';
       if (band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
     } catch (e) {}
   </script>
