@@ -29,9 +29,9 @@
       try {
         // no theme chosen yet: follow the system setting
         var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        var t = localStorage.getItem('theme');
+        var t = localStorage.getItem('mtt.theme');
         // a theme chosen with t holds only until the system setting changes
-        if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
+        if (t && localStorage.getItem('mtt.themeSystem') !== sys) { t = null; localStorage.removeItem('mtt.theme'); }
         t = t || sys;
         if (t === 'dark') {
           document.documentElement.setAttribute('data-theme', t);
@@ -2120,7 +2120,7 @@
       }
 
       // Default: the stack. The ring stays as the fallback, for anyone who
-      // prefers reduced motion (or who sets localStorage.loader = 'ring').
+      // prefers reduced motion (or who sets localStorage['mtt.loader'] = 'ring').
       var useRing = false;
       try { useRing = localStorage.getItem('mtt.loader') === 'ring'; } catch (e) {}
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) useRing = true;
@@ -2894,7 +2894,7 @@
       // site, starts again from the down arrow
       function showOverview() {
         document.body.classList.add('overview-shown');
-        try { sessionStorage.setItem('overviewShown', '1'); } catch (e) {}
+        try { sessionStorage.setItem('mtt.overviewShown', '1'); } catch (e) {}
       }
       window.showOverview = showOverview;
 
@@ -2903,8 +2903,8 @@
         try {
           var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
           var within = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('./', location.href));
-          keep = sessionStorage.getItem('overviewShown') === '1' && (!nav || nav.type !== 'reload') && (within || (nav && nav.type === 'back_forward'));
-          if (!keep) sessionStorage.removeItem('overviewShown');
+          keep = sessionStorage.getItem('mtt.overviewShown') === '1' && (!nav || nav.type !== 'reload') && (within || (nav && nav.type === 'back_forward'));
+          if (!keep) sessionStorage.removeItem('mtt.overviewShown');
         } catch (e) {}
         // shown at once, without fading in again
         if (keep && isDesign2()) {
@@ -3011,7 +3011,7 @@
 
       function currentTheme() {
         var stored;
-        try { stored = localStorage.getItem('theme'); } catch (e) {}
+        try { stored = localStorage.getItem('mtt.theme'); } catch (e) {}
         if (THEMES.indexOf(stored) !== -1) return stored;
         // no theme chosen yet: follow the system setting
         return systemDark && systemDark.matches ? 'dark' : 'light';
@@ -3026,13 +3026,13 @@
           root.setAttribute('data-theme', theme);
         }
         setFavicons(DARK_THEMES.indexOf(theme) !== -1);
-        if (!fromSystem) try { localStorage.setItem('theme', theme); localStorage.setItem('themeSystem', systemDark && systemDark.matches ? 'dark' : 'light'); } catch (e) {}
+        if (!fromSystem) try { localStorage.setItem('mtt.theme', theme); localStorage.setItem('mtt.themeSystem', systemDark && systemDark.matches ? 'dark' : 'light'); } catch (e) {}
       }
 
       // until a theme is chosen here (t), the page follows the system as it changes
       if (systemDark && systemDark.addEventListener) systemDark.addEventListener('change', function () {
         // a change of the system setting wins over a theme chosen with t
-        try { localStorage.removeItem('theme'); } catch (e) {}
+        try { localStorage.removeItem('mtt.theme'); } catch (e) {}
         applyTheme(currentTheme(), true);
       });
 
@@ -3180,11 +3180,11 @@
       window.addEventListener('pagehide', function () {
         var now = Date.now();
         var ringing = liveTones.filter(function (t) { return t.t0 + t.d * 1000 > now + 100; });
-        try { sessionStorage.setItem('ttTones', JSON.stringify({ at: now, tones: ringing })); } catch (e) {}
+        try { sessionStorage.setItem('mtt.ttTones', JSON.stringify({ at: now, tones: ringing })); } catch (e) {}
       });
       (function () {
         var data = null;
-        try { data = JSON.parse(sessionStorage.getItem('ttTones')); sessionStorage.removeItem('ttTones'); } catch (e) {}
+        try { data = JSON.parse(sessionStorage.getItem('mtt.ttTones')); sessionStorage.removeItem('mtt.ttTones'); } catch (e) {}
         if (!data || !data.tones || !data.tones.length || Date.now() - data.at > 4000) return;
         try {
           if (!audioCtx) {

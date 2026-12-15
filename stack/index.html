@@ -23,9 +23,9 @@
     try {
       // no theme chosen yet: follow the system setting
       var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      var t = localStorage.getItem('theme');
+      var t = localStorage.getItem('mtt.theme');
       // a theme chosen with t holds only until the system setting changes
-      if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
+      if (t && localStorage.getItem('mtt.themeSystem') !== sys) { t = null; localStorage.removeItem('mtt.theme'); }
       t = t || sys;
       if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
       if (localStorage.getItem('mtt.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
@@ -2921,7 +2921,7 @@
       // The Structures open with the single base slab splitting into the
       // three layers; the first version, which built the whole tech stack
       // and slid its top three away first, returns with
-      // localStorage.structures = 'stack'
+      // localStorage['mtt.structures'] = 'stack'
       var structuresFromStack = false;
       try { structuresFromStack = localStorage.getItem('mtt.structures') === 'stack'; } catch (e) {}
       function buildStructures(how) {

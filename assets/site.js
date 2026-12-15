@@ -78,11 +78,11 @@
   window.addEventListener('pagehide', function () {
     var now = Date.now();
     var ringing = liveTones.filter(function (t) { return t.t0 + t.d * 1000 > now + 100; });
-    try { sessionStorage.setItem('ttTones', JSON.stringify({ at: now, tones: ringing })); } catch (e) {}
+    try { sessionStorage.setItem('mtt.ttTones', JSON.stringify({ at: now, tones: ringing })); } catch (e) {}
   });
   (function () {
     var data = null;
-    try { data = JSON.parse(sessionStorage.getItem('ttTones')); sessionStorage.removeItem('ttTones'); } catch (e) {}
+    try { data = JSON.parse(sessionStorage.getItem('mtt.ttTones')); sessionStorage.removeItem('mtt.ttTones'); } catch (e) {}
     if (!data || !data.tones || !data.tones.length || Date.now() - data.at > 4000) return;
     try {
       if (!audioCtx) {
@@ -163,7 +163,7 @@
 
   function currentTheme() {
     var t;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
+    try { t = localStorage.getItem('mtt.theme'); } catch (e) {}
     if (THEMES.indexOf(t) !== -1) return t;
     // no theme chosen yet: follow the system setting
     return systemDark && systemDark.matches ? 'dark' : 'light';
@@ -185,13 +185,13 @@
     if (theme === 'light') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', theme);
     setFavicons(DARK.indexOf(theme) !== -1);
-    if (!fromSystem) try { localStorage.setItem('theme', theme); localStorage.setItem('themeSystem', systemDark && systemDark.matches ? 'dark' : 'light'); } catch (e) {}
+    if (!fromSystem) try { localStorage.setItem('mtt.theme', theme); localStorage.setItem('mtt.themeSystem', systemDark && systemDark.matches ? 'dark' : 'light'); } catch (e) {}
   }
 
   // until a theme is chosen here (t), the page follows the system as it changes
   if (systemDark && systemDark.addEventListener) systemDark.addEventListener('change', function () {
     // a change of the system setting wins over a theme chosen with t
-    try { localStorage.removeItem('theme'); } catch (e) {}
+    try { localStorage.removeItem('mtt.theme'); } catch (e) {}
     applyTheme(currentTheme(), true);
   });
 
