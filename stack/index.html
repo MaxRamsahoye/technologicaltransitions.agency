@@ -28,8 +28,8 @@
       if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
       t = t || sys;
       if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
-      if (localStorage.getItem('blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
-      if (localStorage.getItem('headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      if (localStorage.getItem('mtt.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
+      if (localStorage.getItem('mtt.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
       // the band colour (b): midnight blue by default, or sepia or black
       var band = localStorage.getItem('mtt.bandColour') || 'midnight';
       if (band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
@@ -2923,7 +2923,7 @@
       // and slid its top three away first, returns with
       // localStorage.structures = 'stack'
       var structuresFromStack = false;
-      try { structuresFromStack = localStorage.getItem('structures') === 'stack'; } catch (e) {}
+      try { structuresFromStack = localStorage.getItem('mtt.structures') === 'stack'; } catch (e) {}
       function buildStructures(how) {
         var revs = revolutions();
         structStack[how](LAYERS.map(function (L) {
@@ -3159,7 +3159,7 @@
       var vTable = document.querySelector('.diagram-v');
       var orientBtns = Array.prototype.slice.call(document.querySelectorAll('.d-orient [data-axis]'));
       var axis = 'v';
-      try { if (localStorage.getItem('tableAxis') === 'h') axis = 'h'; } catch (e) {}
+      try { if (localStorage.getItem('mtt.tableAxis') === 'h') axis = 'h'; } catch (e) {}
       var V_LAYERS = [
         ['tech', 'Tech Stack', 'Infrastructure', '../lexicon/#curated-tech-stack'],
         ['economy', 'Political Economy', 'Social Structure', '../lexicon/#curated-political-economy'],
@@ -3195,7 +3195,7 @@
           if (b.dataset.axis === axis) return;
           setAxis(b.dataset.axis);
           restoreSelections();
-          try { localStorage.setItem('tableAxis', axis); } catch (e) {}
+          try { localStorage.setItem('mtt.tableAxis', axis); } catch (e) {}
           var t = axis === 'v' ? vTable : diagram;
           t.style.animation = 'none'; void t.offsetHeight; t.style.animation = '';
         });

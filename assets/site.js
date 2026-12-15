@@ -458,7 +458,7 @@
     } else if (e.key === 'c' || e.key === 'C') {
       // c: toggle the blue link accent (shared with the article)
       var on = document.documentElement.classList.toggle('colour');
-      try { localStorage.setItem('blueLinks', on ? 'on' : 'off'); } catch (err) {}
+      try { localStorage.setItem('mtt.blueLinks', on ? 'on' : 'off'); } catch (err) {}
       playPianoClick();
       spawnRipple(pointer.x, pointer.y, getComputedStyle(document.body).color);
     } else if (e.key === 'b' || e.key === 'B') {
@@ -475,7 +475,7 @@
     } else if (e.key === 'f' || e.key === 'F') {
       // f: headings and subheadings in ET Bembo (shared with the article)
       var serif = document.documentElement.classList.toggle('serif-headings');
-      try { localStorage.setItem('headings', serif ? 'serif' : 'sans'); } catch (err) {}
+      try { localStorage.setItem('mtt.headings', serif ? 'serif' : 'sans'); } catch (err) {}
       playPianoClick();
       spawnRipple(pointer.x, pointer.y, getComputedStyle(document.body).color);
     } else if (e.key === 'Backspace' && (upBtn || backArrow)) {

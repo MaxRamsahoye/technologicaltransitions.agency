@@ -45,16 +45,16 @@
         }
       } catch (e) {}
       try {
-        if (localStorage.getItem('blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
+        if (localStorage.getItem('mtt.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
         // ET Bembo headings are the default; f switches to Inter and back
-        if (localStorage.getItem('headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+        if (localStorage.getItem('mtt.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
         // the band colour (b): midnight blue by default, or sepia or black
         var band = localStorage.getItem('mtt.bandColour') || 'midnight';
         if (band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
-        if (localStorage.getItem('design') !== '1') document.documentElement.classList.add('design-2');
+        if (localStorage.getItem('mtt.design') !== '1') document.documentElement.classList.add('design-2');
         // the Overview's shaded band is the default; h switches to dividing lines
-        if (localStorage.getItem('overviewStyle') === 'lines') document.documentElement.classList.add('overview-lines');
+        if (localStorage.getItem('mtt.overviewStyle') === 'lines') document.documentElement.classList.add('overview-lines');
       } catch (e) {}
     })();
   </script>
@@ -2122,7 +2122,7 @@
       // Default: the stack. The ring stays as the fallback, for anyone who
       // prefers reduced motion (or who sets localStorage.loader = 'ring').
       var useRing = false;
-      try { useRing = localStorage.getItem('loader') === 'ring'; } catch (e) {}
+      try { useRing = localStorage.getItem('mtt.loader') === 'ring'; } catch (e) {}
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) useRing = true;
       if (!useRing) {
         var LEVELS = 4, STEP = 520, DUR = 800, MAX_WAIT = 7000, H = 14, SIZE = 82.5;
@@ -3077,13 +3077,13 @@
 
       function toggleColour() {
         var on = root.classList.toggle('colour');
-        try { localStorage.setItem('blueLinks', on ? 'on' : 'off'); } catch (err) {}
+        try { localStorage.setItem('mtt.blueLinks', on ? 'on' : 'off'); } catch (err) {}
       }
 
       // d switches between the two designs (see design 2 in the styles)
       function toggleDesign() {
         var on = root.classList.toggle('design-2');
-        try { localStorage.setItem('design', on ? '2' : '1'); } catch (err) {}
+        try { localStorage.setItem('mtt.design', on ? '2' : '1'); } catch (err) {}
         if (on && window.scrollY > 10 && window.showOverview) window.showOverview(true);
         if (window.placeOverview) window.placeOverview();
       }
@@ -3091,14 +3091,14 @@
       // f switches headings and subheadings to ET Bembo and back
       function toggleSerifHeadings() {
         var on = root.classList.toggle('serif-headings');
-        try { localStorage.setItem('headings', on ? 'serif' : 'sans'); } catch (err) {}
+        try { localStorage.setItem('mtt.headings', on ? 'serif' : 'sans'); } catch (err) {}
       }
 
       // h switches the Overview between its shaded band and short dividing lines
       function toggleOverviewLines() {
         var on = root.classList.toggle('overview-lines');
         if (window.placeOverview) window.placeOverview();
-        try { localStorage.setItem('overviewStyle', on ? 'lines' : 'band'); } catch (err) {}
+        try { localStorage.setItem('mtt.overviewStyle', on ? 'lines' : 'band'); } catch (err) {}
       }
 
 
