@@ -434,17 +434,60 @@
       var redraw = 0;
       function again() { clearTimeout(redraw); redraw = setTimeout(function () { pages.forEach(function (p, i) { var r = p.getBoundingClientRect(); if (r.bottom > -1200 && r.top < window.innerHeight + 1200) draw(i); }); }, 150); }
       window.addEventListener('resize', again);
+      // a step of the zoom (or a given step), keeping the place being read
+      // in the middle of the window
+      function zoomTo(next) {
+        next = Math.max(0, Math.min(ZOOMS.length - 1, next));
+        if (next === z) return;
+        var at = pages.length ? (window.scrollY + window.innerHeight / 2) / document.documentElement.scrollHeight : 0;
+        z = next;
+        setWidth();
+        window.scrollTo(0, at * document.documentElement.scrollHeight - window.innerHeight / 2);
+        // (sideways, kept centred on the page)
+        list.scrollLeft = (list.scrollWidth - list.clientWidth) / 2;
+        again();
+      }
       document.querySelectorAll('[data-zoom]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var at = pages.length ? (window.scrollY + window.innerHeight / 2) / document.documentElement.scrollHeight : 0;
-          z = Math.max(0, Math.min(ZOOMS.length - 1, z + +b.dataset.zoom));
-          setWidth();
-          window.scrollTo(0, at * document.documentElement.scrollHeight - window.innerHeight / 2);
-          // (sideways, kept centred on the page)
-          list.scrollLeft = (list.scrollWidth - list.clientWidth) / 2;
-          again();
-        });
+        b.addEventListener('click', function () { zoomTo(z + +b.dataset.zoom); });
       });
+      // (where Ctrl 0 returns to: the zoom the viewer opens at)
+      var START = z;
+      // (only where the zoom is offered: on small screens the page is pinched
+      // as any other, by the browser)
+      function zoomable() { return getComputedStyle(pct).display !== 'none'; }
+      // the browser's own zoom keys zoom the PDF instead of the whole page:
+      // Ctrl (or Cmd) with + or =, - or 0, on the keyboard or the number pad
+      document.addEventListener('keydown', function (e) {
+        if (!(e.ctrlKey || e.metaKey) || e.altKey || !zoomable()) return;
+        var k = e.key, c = e.code;
+        if (k === '+' || k === '=' || c === 'NumpadAdd') { e.preventDefault(); zoomTo(z + 1); }
+        else if (k === '-' || k === '_' || c === 'NumpadSubtract') { e.preventDefault(); zoomTo(z - 1); }
+        else if (k === '0' || c === 'Numpad0') { e.preventDefault(); zoomTo(START); }
+      });
+      // and so do Ctrl with the mouse wheel and a pinch on a trackpad (which
+      // browsers send as the wheel with Ctrl held): a step for each notch, or
+      // for each stretch of a pinch
+      var wheelSum = 0, wheelEnd = 0;
+      window.addEventListener('wheel', function (e) {
+        if (!e.ctrlKey || !zoomable()) return;
+        e.preventDefault();
+        clearTimeout(wheelEnd);
+        wheelEnd = setTimeout(function () { wheelSum = 0; }, 250);
+        wheelSum += e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+        if (Math.abs(wheelSum) >= 40) { zoomTo(z + (wheelSum < 0 ? 1 : -1)); wheelSum = 0; }
+      }, { passive: false });
+      // (Safari sends a trackpad pinch as a gesture instead: the step nearest
+      // the pinch's scale)
+      var gestureFrom = z;
+      window.addEventListener('gesturestart', function (e) { if (!zoomable()) return; e.preventDefault(); gestureFrom = z; });
+      window.addEventListener('gesturechange', function (e) {
+        if (!zoomable()) return;
+        e.preventDefault();
+        var want = ZOOMS[gestureFrom] * e.scale, best = 0;
+        ZOOMS.forEach(function (v, i) { if (Math.abs(v - want) < Math.abs(ZOOMS[best] - want)) best = i; });
+        zoomTo(best);
+      });
+      window.addEventListener('gestureend', function (e) { if (zoomable()) e.preventDefault(); });
     })();
   </script>
 
