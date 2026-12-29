@@ -74,8 +74,9 @@ def inline(h):
 
 
 def is_forthcoming(item):
-    """A paragraph that says only "Forthcoming" (it also closes a group)."""
-    return item[0] == 'p' and text_of(item[1]).strip().strip('()').lower() == 'forthcoming'
+    """A paragraph that says only "Forthcoming", in plain text (it also closes
+    a group); in italics it stays body text."""
+    return item[0] == 'p' and '<' not in item[1] and text_of(item[1]).strip().strip('()').lower() == 'forthcoming'
 
 
 def emit(items, I):
@@ -90,7 +91,7 @@ def emit(items, I):
             # label running down beside them
             k = j + 1
             first = next((x[1][0] for x in items[k:] if x[0] == 'h'), None)
-            while k < len(items) and items[k][0] != 'rev' and not is_forthcoming(items[k]) and not (items[k][0] == 'h' and first and items[k][1][0] < first):
+            while k < len(items) and items[k][0] != 'rev' and items[k][0] != 'hr' and not is_forthcoming(items[k]) and not (items[k][0] == 'h' and first and items[k][1][0] < first):
                 k += 1
             out.append(I + '<div class="rev-group">')
             out.append(I + '  <p class="rev-label"><span>%s</span></p>' % html.escape(text_of(v), quote=False))

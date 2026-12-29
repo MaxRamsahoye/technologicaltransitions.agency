@@ -63,7 +63,9 @@ const CSS = `
   /* a revolution's pairs, set in, its name running up the left beside a rule */
   .rev-group { display: grid; grid-template-columns: 30pt 1fr; column-gap: 13pt; margin: 22pt 0 0; break-inside: avoid; }
   .see-also + .rev-group { margin-top: 0; }
-  p.forthcoming { margin: 26pt 0 22pt; line-height: 1; }
+  p.forthcoming { margin: 26pt 0 22pt; line-height: 1; text-align: center; }
+  .rev-group + hr { margin: 30pt 0 0; }
+  hr + p.forthcoming { margin-top: 16pt; }
   p.forthcoming span { display: inline-block; padding: 3pt 9pt 3.5pt; border: 0.75pt solid #888; border-radius: 99pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
   .rev-label { display: flex; align-items: center; justify-content: center; margin: 0; padding-right: 11pt; border-right: 1.5pt solid #000; }
   .rev-label span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #000; }
