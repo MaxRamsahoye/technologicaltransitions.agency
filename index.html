@@ -1977,6 +1977,186 @@
     }
 
     /* Contact: copies the email address, as the envelope at the top does */
+    /* the footer (after themetacrisis.global): one slim bar, the
+       site's name on the left, the project from the article's text column,
+       and a hamburger on the right that opens the pages */
+    .site-footer[data-design="slim"] {
+      padding: 28px 40px;
+    }
+
+    .site-footer[data-design="slim"] .footer-inner,
+    .site-footer[data-design="full"] .footer-bar {
+      display: none;
+    }
+
+    .footer-bar {
+      display: grid;
+      grid-template-columns: max(262px, (100vw - var(--text-column)) / 2 - 40px) minmax(0, 1fr) auto auto;
+      align-items: center;
+      column-gap: 0;
+    }
+
+    .footer-bar .footer-menu {
+      margin-left: 24px;
+    }
+
+    .site-footer .footer-bar p {
+      max-width: none;
+      margin: 0;
+    }
+
+    .site-footer .footer-bar .footer-title {
+      --footer-title-size: 18px;
+      white-space: nowrap;
+    }
+
+    .site-footer .footer-bar .footer-author {
+      margin: 0;
+      font-size: 15px;
+      text-align: left;
+      color: var(--inverse-ink);
+    }
+
+    /* the epigraph, in the bar's empty space before the hamburger */
+    .site-footer .footer-bar .footer-epigraph {
+      margin: 0 8px 0 24px;
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.3;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* (narrower: beneath the project line) */
+    @media (max-width: 1200px) {
+      .site-footer .footer-bar .footer-epigraph {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 8px 0 0;
+        text-align: left;
+        white-space: normal;
+      }
+
+      .footer-bar .footer-menu { grid-column: 4; grid-row: 1; }
+    }
+
+    .footer-menu {
+      position: relative;
+    }
+
+    .footer-burger {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      width: 28px;
+      height: 28px;
+      margin-right: -5px;
+      padding: 0 5px;
+      border: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .footer-burger span {
+      display: block;
+      height: 1.5px;
+      background: currentColor;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .footer-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    .footer-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .footer-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+    /* the pages open upwards, above the bar */
+    .footer-pages {
+      position: absolute;
+      right: -6px;
+      bottom: calc(100% + 18px);
+      min-width: 220px;
+      padding: 18px 22px;
+      background: var(--inverse-bg);
+      border: 1px solid color-mix(in srgb, var(--inverse-ink) 18%, transparent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      z-index: 50;
+    }
+
+    .footer-pages[hidden] {
+      display: none;
+    }
+
+    .footer-pages ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      row-gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .footer-pages a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .footer-pages a:hover {
+      border-bottom-color: currentColor;
+    }
+
+    .footer-pages .footer-pages-all {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid color-mix(in srgb, var(--inverse-ink) 18%, transparent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* narrower: the name and the hamburger on one line, the project below */
+    @media (max-width: 800px) {
+      .site-footer[data-design="slim"] {
+        padding: 24px;
+      }
+
+      .footer-bar {
+        grid-template-columns: minmax(0, 1fr) auto;
+        row-gap: 10px;
+      }
+
+      .site-footer .footer-bar .footer-epigraph {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        margin: 2px 0 0;
+        font-size: 17px;
+      }
+
+      .footer-bar .footer-menu { grid-column: 2; }
+
+      .site-footer .footer-bar .footer-author {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: 14px;
+      }
+    }
+
+    /* (the bar's Contact copies the email, as the one in the menu above did) */
+    .footer-pages .footer-contact {
+      cursor: pointer;
+    }
+
+
+    /* (the site's long name scales to fit beside the hamburger on a phone) */
+    @media (max-width: 800px) {
+      .footer-bar { column-gap: 16px; }
+      .site-footer .footer-bar .footer-title { --footer-title-size: min(18px, calc((100vw - 96px) / 16.5)); }
+    }
+
     .footer-contact {
       cursor: pointer;
     }
@@ -2691,7 +2871,7 @@
       <p class="endnotes-heading">Endnotes</p>
     </div>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-design="slim">
       <div class="footer-inner">
       <div class="footer-head">
       <p class="footer-subtitle"><em>We shape our tools, and thereafter our tools shape us</em></p>
@@ -2711,6 +2891,28 @@
           <li><a class="footer-contact" href="mailto:maxjosephholly@outlook.com" data-email="maxjosephholly@outlook.com">Contact</a></li>
         </ol>
       </nav>
+      </div>
+      <div class="footer-bar">
+        <p class="footer-title"><a class="heading-link" href="./">technologicaltransitions.agency</a></p>
+        <p class="footer-author">A project by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a> on the philosophy of technology</p>
+        <p class="footer-epigraph"><em>&ldquo;We shape our tools, and thereafter our tools shape us&rdquo;</em></p>
+        <div class="footer-menu">
+          <button class="footer-burger" type="button" aria-expanded="false" aria-controls="footer-pages" aria-label="Pages"><span></span><span></span><span></span></button>
+          <nav class="footer-pages" id="footer-pages" aria-label="Pages" hidden>
+            <ol>
+              <li><a href="./">Article</a></li>
+              <li><a href="overviews/">Overviews</a></li>
+              <li><a href="stack/">Civilisational Stack</a></li>
+              <li><a href="diagram/">Diagrams</a></li>
+              <li><a href="timeline/">Timelines</a></li>
+              <li><a href="lexicon/">Concepts</a></li>
+              <li><a href="sources/">Sources</a></li>
+              <li><a href="pdf/">PDF</a></li>
+              <li><a class="footer-contact" href="mailto:maxjosephholly@outlook.com" data-email="maxjosephholly@outlook.com">Contact</a></li>
+              <li class="footer-pages-all"><a href="list/">All Pages</a></li>
+            </ol>
+          </nav>
+        </div>
       </div>
     </footer>
   </div>
@@ -3605,5 +3807,21 @@
     })();
   </script>
   <script src="assets/tools.js?v=ae98fa67" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
+  <script>
+      // the footer's menu: the hamburger opens the pages above it; a click
+      // elsewhere, Escape or a choice closes it. ?footer=full shows the
+      // previous design (the title, the quote and the two columns of pages)
+      (function () {
+        var foot = document.querySelector('.site-footer');
+        var m = /[?&]footer=(full|slim)/.exec(location.search);
+        if (foot && m) foot.setAttribute('data-design', m[1]);
+        var btn = document.querySelector('.footer-burger'), menu = document.getElementById('footer-pages');
+        if (!btn || !menu) return;
+        function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; }
+        btn.addEventListener('click', function (e) { e.stopPropagation(); set(menu.hidden); });
+        document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+      })();
+  </script>
 </body>
 </html>

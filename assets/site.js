@@ -506,3 +506,20 @@
     pointer.y = e.clientY;
   }, { passive: true });
 })();
+
+
+// the footer's menu: the hamburger opens the pages above it; a click
+// elsewhere, Escape or a choice closes it. ?footer=full shows the
+// previous design (the title, the quote and the two columns of pages)
+(function () {
+  var foot = document.querySelector('.site-footer');
+  var m = /[?&]footer=(full|slim)/.exec(location.search);
+  if (foot && m) foot.setAttribute('data-design', m[1]);
+  var btn = document.querySelector('.footer-burger'), menu = document.getElementById('footer-pages');
+  if (!btn || !menu) return;
+  function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.hidden = !open; }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); set(menu.hidden); });
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+})();
+
