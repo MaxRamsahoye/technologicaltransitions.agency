@@ -29,6 +29,7 @@ The doc and the site differ in places, and this is where they are bridged:
   heading above the group's own headings, become an indented group with
   the label running down its left side
 - a paragraph that starts "See also:" is set apart, as a pointer elsewhere
+- a paragraph that says only "Forthcoming" becomes a label for what is to come
 - an arrow between two terms in a heading is set larger
 - outside links open in a new tab, as they do elsewhere on the site
 - the sections shaded in the doc that follow the Overview, one after
@@ -71,6 +72,11 @@ def inline(h):
     return re.sub(r'<a href="(https?:[^"]*)">', r'<a href="\1" target="_blank" rel="noopener">', h.strip())
 
 
+def is_forthcoming(item):
+    """A paragraph that says only "Forthcoming" (it also closes a group)."""
+    return item[0] == 'p' and text_of(item[1]).strip().strip('()').lower() == 'forthcoming'
+
+
 def emit(items, I):
     """The lines of HTML for a run of a section's items, indented by I."""
     out, j = [], 0
@@ -83,7 +89,7 @@ def emit(items, I):
             # label running down beside them
             k = j + 1
             first = next((x[1][0] for x in items[k:] if x[0] == 'h'), None)
-            while k < len(items) and items[k][0] != 'rev' and not (items[k][0] == 'h' and first and items[k][1][0] < first):
+            while k < len(items) and items[k][0] != 'rev' and not is_forthcoming(items[k]) and not (items[k][0] == 'h' and first and items[k][1][0] < first):
                 k += 1
             out.append(I + '<div class="rev-group">')
             out.append(I + '  <p class="rev-label"><span>%s</span></p>' % html.escape(text_of(v), quote=False))
@@ -127,6 +133,9 @@ def emit(items, I):
             lines.append(I + '</ul>')
             out.extend(lines)
             continue
+        elif is_forthcoming((t, v)):
+            # a paragraph that says only "Forthcoming": a label marking what is still to come
+            out.append(I + '<p class="forthcoming"><span>Forthcoming</span></p>')
         elif text_of(v).startswith('See also:'):
             # a pointer to elsewhere on the site, set apart from the text
             out.append(I + '<p class="see-also">%s</p>' % inline(v))

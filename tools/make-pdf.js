@@ -53,18 +53,20 @@ const CSS = `
   /* a heading within a subsection (Constraint → Affordance), small and in Inter */
   h4 { margin: 20pt 0 7pt; font-family: 'Inter', sans-serif; font-size: 13pt; }
   h5 { margin: 14pt 0 3pt; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10.5pt; }
-  .arrow { display: inline-block; margin: 0 0.14em; font-size: 2.1em; line-height: 0; vertical-align: -0.12em; -webkit-text-stroke: 0.8pt currentColor; }
+  .arrow { display: inline-block; margin: 0 0.14em; font-size: 2.1em; line-height: 0; vertical-align: -0.12em; -webkit-text-stroke: 0.3pt currentColor; }
   /* a quotation, set in beside a thin rule */
   blockquote { margin: 12pt 0; padding: 1pt 0 1pt 14pt; border-left: 1.25pt solid #9aa6d6; font-size: 12.5pt; }
   blockquote p { margin: 0; }
   /* a pointer to elsewhere on the site, in Inter */
-  p.see-also { margin: 6pt 0 14pt; font-family: 'Inter', sans-serif; font-size: 9pt; color: #777; }
+  p.see-also { margin: 10pt 0 20pt; font-family: 'Inter', sans-serif; font-size: 9pt; color: #777; }
   p.see-also a { color: #1a3a9c; }
   /* a revolution's pairs, set in, its name running up the left beside a rule */
   .rev-group { display: grid; grid-template-columns: 30pt 1fr; column-gap: 13pt; margin: 22pt 0 0; break-inside: avoid; }
   .see-also + .rev-group { margin-top: 0; }
+  p.forthcoming { margin: 26pt 0 22pt; line-height: 1; }
+  p.forthcoming span { display: inline-block; padding: 3pt 9pt 3.5pt; border: 0.75pt solid #888; border-radius: 99pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
   .rev-label { display: flex; align-items: center; justify-content: center; margin: 0; padding-right: 11pt; border-right: 1.5pt solid #000; }
-  .rev-label span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #000; }
+  .rev-label span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #000; }
   .rev-body > :first-child { margin-top: 0; }
   .rev-body > :last-child { margin-bottom: 0; }
   p { margin: 0 0 9pt; orphans: 3; widows: 3; }
