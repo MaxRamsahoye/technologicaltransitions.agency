@@ -462,14 +462,14 @@
       playPianoClick();
       spawnRipple(pointer.x, pointer.y, getComputedStyle(document.body).color);
     } else if (e.key === 'b' || e.key === 'B') {
-      // b: cycle the band colour, sepia / midnight / black (shared with the article)
+      // b: cycle the band colour, midnight / black / white (shared with the article)
       var root = document.documentElement;
-      var bands = ['', 'midnight', 'black'];
+      var bands = ['midnight', 'black', 'white'];  // midnight is the default; then black and white
       var cur = bands.filter(function (b) { return b && root.classList.contains('band-' + b); })[0] || '';
       var next = bands[(bands.indexOf(cur) + 1) % bands.length];
       bands.forEach(function (b) { if (b) root.classList.remove('band-' + b); });
       if (next) root.classList.add('band-' + next);
-      try { localStorage.setItem('mtt.bandColour', next || 'sepia'); } catch (err) {}
+      try { localStorage.setItem('mtt.bandColour', next); } catch (err) {}
       playPianoClick();
       spawnRipple(pointer.x, pointer.y, getComputedStyle(document.body).color);
     } else if (e.key === 'f' || e.key === 'F') {

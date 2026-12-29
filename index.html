@@ -50,7 +50,7 @@
         if (localStorage.getItem('mtt.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
         // the band colour (b): midnight blue by default, or sepia or black
         var band = localStorage.getItem('mtt.bandColour') || 'midnight';
-        if (band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+        if (band !== 'black' && band !== 'white') band = 'midnight'; document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
         if (localStorage.getItem('mtt.design') !== '1') document.documentElement.classList.add('design-2');
         // the Overview's shaded band is the default; h switches to dividing lines
@@ -2491,6 +2491,14 @@
       }
     }
   </style>
+  <style>
+    /* the white band (b): the light band, in white */
+    html.band-white:not([data-theme]) {
+      --inverse-bg: #ffffff !important;
+      --band-bg: #ffffff !important;
+      --inverse-bg-alt: #f2f2f2 !important;
+    }
+  </style>
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -3594,14 +3602,14 @@
       });
 
       // b cycles the Overview and footer colours (white theme); c toggles the blue accent.
-      var BANDS = ['', 'midnight', 'black'];  // '' is light sepia; midnight is the default
+      var BANDS = ['midnight', 'black', 'white'];  // midnight is the default; then black and white
 
       function cycleBand() {
         var current = BANDS.filter(function (b) { return b && root.classList.contains('band-' + b); })[0] || '';
         var next = BANDS[(BANDS.indexOf(current) + 1) % BANDS.length];
         BANDS.forEach(function (b) { if (b) root.classList.remove('band-' + b); });
         if (next) root.classList.add('band-' + next);
-        try { localStorage.setItem('mtt.bandColour', next || 'sepia'); } catch (err) {}
+        try { localStorage.setItem('mtt.bandColour', next); } catch (err) {}
       }
 
       function toggleColour() {

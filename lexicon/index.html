@@ -32,7 +32,7 @@
       if (localStorage.getItem('mtt.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
       // the band colour (b): midnight blue by default, or sepia or black
       var band = localStorage.getItem('mtt.bandColour') || 'midnight';
-      if (band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+      if (band !== 'black' && band !== 'white') band = 'midnight'; document.documentElement.classList.add('band-' + band);
     } catch (e) {}
   </script>
   <title>Concepts — Technological Transitions</title>
@@ -708,6 +708,14 @@
       body.footer-in-view .site-title {
         top: 22px;
       }
+    }
+  </style>
+  <style>
+    /* the white band (b): the light band, in white */
+    html.band-white:not([data-theme]) {
+      --inverse-bg: #ffffff !important;
+      --band-bg: #ffffff !important;
+      --inverse-bg-alt: #f2f2f2 !important;
     }
   </style>
 </head>
