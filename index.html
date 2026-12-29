@@ -1504,7 +1504,7 @@
       position: relative;
       z-index: 0;
       margin: 0;
-      padding: 0 0 104px;
+      padding: 0 0 72px;
     }
 
     .article-body #overview + section.in-band {
@@ -1515,8 +1515,13 @@
       margin-top: 0;
     }
 
+    /* (the band's padding alone below the last line, as above the heading) */
+    .article-body section.in-band > :last-child {
+      margin-bottom: 0;
+    }
+
     .article-body section.in-band:not(:has(+ section.in-band)) {
-      padding-bottom: 128px;
+      padding-bottom: 88px;
     }
 
     .article-body section.in-band + section:not(.in-band) {
@@ -1545,11 +1550,11 @@
 
     :is(#overview, .in-band).band-alt {
       --canvas-bg: var(--inverse-bg-alt);
-      padding-top: 96px;
+      padding-top: 64px;
     }
 
     .article-body section.band-alt + section.in-band {
-      padding-top: 96px;
+      padding-top: 64px;
     }
 
     html.overview-lines :is(#overview, .in-band).band-alt {
