@@ -1135,9 +1135,32 @@
     }
 
     /* the article's status, beside the author line: a small outlined tag */
+    /* the status, as at civilisationresearch.paradigm: a small outlined tag in
+       the site's accent colour, naming itself in a box below on hover (or tap,
+       or focus) */
     .article-status {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      color: var(--link-blue);
+    }
+
+    .status-icon {
+      position: relative;
       display: inline-block;
+      margin-left: 8px;
+      color: var(--link-blue);
+      text-decoration: none;
+      cursor: help;
+      outline: none;
+    }
+
+    .status-icon:first-child {
       margin-left: 14px;
+    }
+
+    .status-tag {
+      display: inline-block;
       padding: 1px 8px 2px;
       border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
       border-radius: 999px;
@@ -1147,7 +1170,41 @@
       letter-spacing: 0.1em;
       vertical-align: 2px;
       white-space: nowrap;
-      cursor: default;
+    }
+
+    .status-icon:focus-visible .status-tag {
+      border-color: currentColor;
+    }
+
+    .status-icon .hover-note-text {
+      position: absolute;
+      z-index: 20;
+      top: calc(100% + 8px);
+      left: 0;
+      width: max-content;
+      padding: 8px 12px;
+      border: 1px solid color-mix(in srgb, var(--canvas-ink) 18%, transparent);
+      border-radius: 4px;
+      background: var(--canvas-bg);
+      color: var(--canvas-ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    }
+
+    .status-icon:hover .hover-note-text,
+    .status-icon:focus .hover-note-text {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.2s ease;
     }
 
     .article-title {
@@ -2736,7 +2793,7 @@
       <main class="main-area">
         <article>
           <div class="article-header">
-            <p class="article-author">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a><span class="article-status" title="Work in progress"><span aria-hidden="true">WIP</span><span class="visually-hidden">Work in progress</span></span></p>
+            <p class="article-author">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a><span class="article-status"><span class="status-icon" tabindex="0" role="img" aria-label="Work-in-Progress"><span class="status-tag" aria-hidden="true">WIP</span><span class="hover-note-text" aria-hidden="true">Work-in-Progress</span></span></span></p>
             <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">A Multi-Agent Model of</span> <span class="title-line">Major Technological Transitions:</span> <span class="title-line title-wrap">Human Agency &amp; the Historical Process</span></a></h1>
             <p class="article-subtitle">The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them</p>
             <button class="next-screen" type="button" data-target="overview" aria-label="Continue to the overview">
