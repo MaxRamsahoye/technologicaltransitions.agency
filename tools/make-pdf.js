@@ -51,18 +51,19 @@ const CSS = `
   h3 { margin: 20pt 0 7pt; font-size: 15.5pt; font-weight: 600; font-style: italic; break-after: avoid; }
   h4, h5 { margin: 16pt 0 5pt; font-size: 13.5pt; font-weight: 600; break-after: avoid; }
   /* a heading within a subsection (Constraint → Affordance), small and in Inter */
-  h4 { margin: 20pt 0 6pt; font-family: 'Inter', sans-serif; font-size: 10.5pt; }
-  h5 { margin: 12pt 0 3pt; font-size: 13pt; }
-  .arrow { display: inline-block; margin: 0 0.12em; font-size: 1.4em; line-height: 0; vertical-align: -0.08em; }
+  h4 { margin: 20pt 0 7pt; font-family: 'Inter', sans-serif; font-size: 13pt; }
+  h5 { margin: 12pt 0 3pt; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10.5pt; }
+  .arrow { display: inline-block; margin: 0 0.14em; font-size: 1.75em; line-height: 0; vertical-align: -0.1em; -webkit-text-stroke: 0.5pt currentColor; }
   /* a quotation, set in beside a thin rule */
   blockquote { margin: 12pt 0; padding: 1pt 0 1pt 14pt; border-left: 1.25pt solid #9aa6d6; font-size: 12.5pt; }
   blockquote p { margin: 0; }
   /* a pointer to elsewhere on the site, in Inter */
   p.see-also { margin-top: -3pt; font-family: 'Inter', sans-serif; font-size: 9pt; color: #777; }
+  p.see-also a { color: #1a3a9c; }
   /* a revolution's pairs, set in, its name running up the left beside a rule */
-  .rev-group { display: grid; grid-template-columns: 16pt 1fr; column-gap: 12pt; margin: 14pt 0 0; break-inside: avoid; }
-  .rev-label { display: flex; align-items: center; justify-content: center; margin: 0; border-right: 0.75pt solid #c8c8c8; }
-  .rev-label span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: 'IBM Plex Sans', sans-serif; font-size: 7.5pt; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #777; }
+  .rev-group { display: grid; grid-template-columns: 24pt 1fr; column-gap: 12pt; margin: 14pt 0 0; break-inside: avoid; }
+  .rev-label { display: flex; align-items: center; justify-content: center; margin: 0; padding-right: 8pt; border-right: 0.75pt solid #000; }
+  .rev-label span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: 'IBM Plex Sans', sans-serif; font-size: 7.5pt; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #000; }
   .rev-body > :first-child { margin-top: 0; }
   .rev-body > :last-child { margin-bottom: 0; }
   p { margin: 0 0 9pt; orphans: 3; widows: 3; }
@@ -138,14 +139,14 @@ const CSS = `
   });
   const doc = '<!doctype html><html><head><meta charset="utf-8"><base href="file://' + ROOT + '/">' +
     '<title>' + parts.titleText + '</title>' +
-    '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">' +
+    '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">' +
     '<style>' + CSS + '</style></head><body>' +
     '<div class="title-page"><p class="author">' + parts.author + '</p><h1>' + parts.title + '</h1><p class="subtitle">' + parts.subtitle + '</p></div>' +
     parts.bandPages.map((h) => '<div class="band-page">' + h + '</div>').join('') +
     parts.rest.replace('<section', '<section class="article-start"') + '</body></html>';
   await page.setContent(doc, { waitUntil: 'load', timeout: 20000 }).catch(() => page.setContent(doc, { waitUntil: 'domcontentloaded' }));
   // the margins' type is not in the page itself, so load it by name
-  await page.evaluate(() => Promise.all(['400 8pt "IBM Plex Sans"', '500 10pt "IBM Plex Sans"', '700 29pt "Inter"', '600 10.5pt "Inter"', '400 9pt "Inter"'].map((f) => document.fonts.load(f))).then(() => document.fonts.ready));
+  await page.evaluate(() => Promise.all(['400 8pt "IBM Plex Sans"', '500 10pt "IBM Plex Sans"', '700 29pt "Inter"', '600 13pt "Inter"', '500 10.5pt "Inter"', '400 9pt "Inter"'].map((f) => document.fonts.load(f))).then(() => document.fonts.ready));
   await page.pdf({
     path: OUT,
     format: 'A4',
