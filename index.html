@@ -1299,9 +1299,14 @@
     }
 
     /* headings link to themselves; menu and heading links land with room above */
-    .article-body section:not(#overview),
-    .article-body h3[id] {
+    .article-body section:not(#overview) {
       scroll-margin-top: 72px;
+    }
+
+    /* subheadings land lower, clear of the corner title and progress ring,
+       with space above them */
+    .article-body :is(h3, h4, h5)[id] {
+      scroll-margin-top: 120px;
     }
 
     /* the Overview heading in solid ink, rendered crisply */
@@ -2871,7 +2876,7 @@
 
               <h3 id="constraints-affordances"><a class="heading-link" href="#constraints-affordances">Constraints <span class="amp">&amp;</span> Affordances</a></h3>
 
-              <p>A fundamental way to understand the history of technological revolutions – what precisely made them revolutionary – is through <em>constraints and affordances</em>. Whilst originating in the <em>ecological psychology</em> of Gibson, in the wider literature, the main reference material is <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2192196" target="_blank" rel="noopener"><em>Technology Affordances and Constraints Theory (of MIS)</em></a> or TACT for short which defines these concepts as follow:</p>
+              <p>A fundamental way to understand the history of technological revolutions – what precisely made them revolutionary – is through <em>constraints and affordances</em>. Whilst originating in the <em>ecological psychology</em> of Gibson, in the wider literature, the main reference material is <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2192196" target="_blank" rel="noopener"><em>Technology Affordances and Constraints Theory (of MIS)</em></a> (or TACT for short) which defines these concepts as follow:</p>
 
               <blockquote><p>…<strong>technology affordance</strong> refers to an action potential, that is, to what an individual or organization with a particular purpose can do with a technology; <strong>technology constraint</strong> refers to ways in which an individual or organization can be held back from accomplishing a particular goal when using a technology or system. Affordances and constraints are understood as relational concepts, that is, as potential interactions between people and technology, rather than as properties of either people or technology.</p></blockquote>
 
