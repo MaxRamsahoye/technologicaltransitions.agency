@@ -30,6 +30,7 @@ The doc and the site differ in places, and this is where they are bridged:
   the label running down its left side
 - a paragraph that starts "See also:" is set apart, as a pointer elsewhere
 - a paragraph that says only "Forthcoming" becomes a label for what is to come
+- an entry in the Contents list that names a heading on the page links to it
 - an arrow between two terms in a heading is set larger
 - outside links open in a new tab, as they do elsewhere on the site
 - the sections shaded in the doc that follow the Overview, one after
@@ -205,6 +206,21 @@ def main(path):
         while k < len(sections) and sections[k]['s']:
             band.add(sections[k]['id']); k += 1
     band_alt = {sid: n % 2 == 0 for n, sid in enumerate(s['id'] for s in sections[1:k])}
+
+    # the article's contents list: each entry that names a heading on the
+    # page links to it (entries for sections not yet written stay as text)
+    ids = {}
+    for sec in sections:
+        ids.setdefault(key(sec['title']), sec['id'])
+        for t, v in sec['items']:
+            if t == 'h':
+                ids.setdefault(key(v[2]), v[1])
+    for sec in sections:
+        if key(sec['title']) != 'contents':
+            continue
+        for n, (t, v) in enumerate(sec['items']):
+            if t in ('li', 'li2') and '<a ' not in v and key(v) in ids and ids[key(v)] != sec['id']:
+                sec['items'][n] = (t, '<a href="#%s">%s</a>' % (ids[key(v)], v.strip()))
 
     I = ' ' * 14
     out = []

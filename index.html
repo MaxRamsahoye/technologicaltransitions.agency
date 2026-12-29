@@ -1274,6 +1274,20 @@
       margin: 52px 0 14px;
     }
 
+    /* the contents list's entries link to their sections: in the text
+       colour, underlined on hover */
+    #contents .live-list a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    #contents .live-list a:hover,
+    #contents .live-list a:focus-visible {
+      border-bottom-color: currentColor;
+    }
+
     /* a quotation: set in, beside a thin rule in the accent */
     .article-body blockquote {
       max-width: 760px;
@@ -2568,16 +2582,16 @@
               <h2><a class="heading-link" href="#contents">Contents</a></h2>
 
               <ul class="dash-list live-list">
-                <li>Overview</li>
-                <li>Major Technological Transitions</li>
-                <li>Macrohistorical Developmental Process
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#macrohistory">Major Technological Transitions</a></li>
+                <li><a href="#macrohistorical-developmental-process">Macrohistorical Developmental Process</a>
                   <ul class="dash-list live-sub">
-                    <li>Constraints &amp; Affordances</li>
-                    <li>Structural &amp; Superstructural Changes</li>
-                    <li>Evolutionary &amp; Game-Theoretic Pressures</li>
-                    <li>Multi-Agent Model</li>
-                    <li>State &amp; Transition Risks</li>
-                    <li>Problems, Solutions &amp; Externalities</li>
+                    <li><a href="#constraints-affordances">Constraints &amp; Affordances</a></li>
+                    <li><a href="#structural-superstructural-changes">Structural &amp; Superstructural Changes</a></li>
+                    <li><a href="#evolutionary-game-theoretic-pressures">Evolutionary &amp; Game-Theoretic Pressures</a></li>
+                    <li><a href="#multi-agent-model">Multi-Agent Model</a></li>
+                    <li><a href="#state-transition-risks">State &amp; Transition Risks</a></li>
+                    <li><a href="#problems-solutions-externalities">Problems, Solutions &amp; Externalities</a></li>
                   </ul>
                 </li>
                 <li>The Agricultural Revolution</li>
@@ -2600,7 +2614,7 @@
             <section id="macrohistorical-developmental-process">
               <h2><a class="heading-link" href="#macrohistorical-developmental-process">Macrohistorical Developmental Process</a></h2>
 
-              <p>Before running through how this first revolution and those that succeeded it unfolded, I’ll first present the theoretical framework that will be employed across them all. Combined it provides a systematic way of tracing how civilisation has elaborated itself across time and place, in other words, of deeply understanding its <em>macrohistorical</em> <em>developmental process</em> (and its internal logic). Aside from serving knowledge, this understanding also represents a grand narrative for situating the human condition inside.</p>
+              <p>Before running through how this first revolution and those that succeeded it unfolded, I’ll first present the theoretical framework that will be employed across them all. Combined it provides a systematic way of tracing how civilisation has elaborated itself across time and place, in other words, of deeply understanding its <em>macrohistorical</em> <em>developmental process</em> (the internal logic or <em>civilisational mechanics</em>). Aside from serving knowledge, this understanding also represents a grand narrative for situating the human condition inside.</p>
 
               <h3 id="constraints-affordances"><a class="heading-link" href="#constraints-affordances">Constraints <span class="amp">&amp;</span> Affordances</a></h3>
 
