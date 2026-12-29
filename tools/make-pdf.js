@@ -68,7 +68,7 @@ const CSS = `
   hr + p.forthcoming { margin-top: 16pt; }
   p.forthcoming span { display: inline-block; padding: 3pt 9pt 3.5pt; border: 0.75pt solid #888; border-radius: 99pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
   .rev-label { display: flex; align-items: center; justify-content: center; margin: 0; padding-right: 11pt; border-right: 1.5pt solid #000; }
-  .rev-label span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #000; }
+  .rev-label span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: 'IBM Plex Sans', sans-serif; font-size: 9.5pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #000; }
   .rev-body > :first-child { margin-top: 0; }
   .rev-body > :last-child { margin-bottom: 0; }
   p { margin: 0 0 9pt; orphans: 3; widows: 3; }
