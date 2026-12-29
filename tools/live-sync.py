@@ -187,6 +187,11 @@ def main(path):
     end = site.rindex('</div>', start, end)
     site = site[:start] + '<div class="article-body">\n' + new_body + '          ' + site[end:]
 
+    # the site's title may run on past the doc's (a further line set on the
+    # site itself): left as it is while it begins with the doc's title
+    cur = re.search(r'<h1 class="article-title"><a class="heading-link title-top" href="#">(.*?)</a></h1>', site, re.S)
+    if 'title' in head and cur and key(cur.group(1)).startswith(key(head['title'])):
+        del head['title']
     if 'title' in head:
         t = text_of(head['title'])
         m = re.match(r'(.*?\bof)\s+(.+)$', t)
@@ -197,8 +202,10 @@ def main(path):
     if 'subtitle' in head:
         site = re.sub(r'(<p class="article-subtitle">).*?(</p>)',
                       lambda m: m.group(1) + inline(head['subtitle']) + m.group(2), site, count=1, flags=re.S)
+    # (the author line is the site's own when it says more than the name, as
+    # "Part of ... by ..." with a status beside it: only a bare name is set)
     if 'author' in head:
-        site = re.sub(r'(<p class="article-author"><a class="author-link"[^>]*>).*?(</a></p>)',
+        site = re.sub(r'(<p class="article-author"><a class="author-link"[^>]*>)[^<]*(</a></p>)',
                       lambda m: m.group(1) + html.escape(text_of(head['author']), quote=False) + m.group(2), site, count=1, flags=re.S)
     # the header's arrow continues to the first section
     if sections:
