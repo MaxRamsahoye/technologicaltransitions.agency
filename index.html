@@ -1274,6 +1274,112 @@
       margin: 52px 0 14px;
     }
 
+    /* a quotation: set in, beside a thin rule in the accent */
+    .article-body blockquote {
+      max-width: 760px;
+      margin: 26px 0;
+      padding: 2px 0 2px 24px;
+      border-left: 2px solid color-mix(in srgb, var(--link-blue) 45%, transparent);
+    }
+
+    .article-body blockquote p {
+      margin: 0;
+      font-size: 0.92em;
+      line-height: 1.4;
+    }
+
+    /* a heading within a subsection (Constraint → Affordance): small, in Inter */
+    .article-body h4 {
+      max-width: 760px;
+      margin: 48px 0 12px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.78em;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+
+    /* the headings of a pair (a constraint and its affordance) */
+    .article-body h5 {
+      max-width: 760px;
+      margin: 26px 0 6px;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1em;
+      line-height: 1.3;
+    }
+
+    /* the arrow between the two terms, set larger */
+    .article-body :is(h4, h5) .arrow {
+      display: inline-block;
+      margin: 0 0.12em;
+      font-size: 1.4em;
+      line-height: 0;
+      vertical-align: -0.08em;
+    }
+
+    /* a pointer to elsewhere on the site, in Inter */
+    .article-body p.see-also {
+      margin-top: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7em;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .article-body p.see-also a {
+      font-weight: 500;
+    }
+
+    /* a group (one revolution's pairs): set in, with the revolution's name
+       running up the left side, the full height of the group, beside a rule */
+    .rev-group {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      column-gap: 24px;
+      max-width: 760px;
+      margin: 34px 0 0;
+    }
+
+    .rev-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      border-right: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    }
+
+    .article-body p.rev-label {
+      margin: 0;
+    }
+
+    .rev-label span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .rev-body > :first-child {
+      margin-top: 0;
+    }
+
+    .rev-body > :last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+      .rev-group {
+        grid-template-columns: 22px minmax(0, 1fr);
+        column-gap: 16px;
+      }
+    }
+
     /* a full-width grey band behind the Overview; text stays in the column */
     #overview {
       position: relative;
@@ -2468,6 +2574,60 @@
               <h2><a class="heading-link" href="#macrohistorical-developmental-process">Macrohistorical Developmental Process</a></h2>
 
               <p>Before running through how this first revolution and those that succeeded it unfolded, I’ll first present the theoretical framework that will be employed across them all. Combined it provides a systematic way of tracing how civilisation has elaborated itself across time and place, in other words, of deeply understanding its <em>macrohistorical</em> <em>developmental process</em> (and its internal logic). Aside from serving knowledge, this understanding also represents a grand narrative for situating the human condition inside.</p>
+
+              <h3 id="constraints-affordances"><a class="heading-link" href="#constraints-affordances">Constraints <span class="amp">&amp;</span> Affordances</a></h3>
+
+              <p>A fundamental way to understand the history of technological revolutions – what precisely made them revolutionary – is through <em>constraints and affordances</em>. Whilst originating in the <em>ecological psychology</em> of Gibson, in the wider literature, the main reference material is <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2192196" target="_blank" rel="noopener"><em>Technology Affordances and Constraints Theory (of MIS)</em></a> or TACT for short which defines these concepts as follow:</p>
+
+              <blockquote><p>…<strong>technology affordance</strong> refers to an action potential, that is, to what an individual or organization with a particular purpose can do with a technology; <strong>technology constraint</strong> refers to ways in which an individual or organization can be held back from accomplishing a particular goal when using a technology or system. Affordances and constraints are understood as relational concepts, that is, as potential interactions between people and technology, rather than as properties of either people or technology.</p></blockquote>
+
+              <p>Beyond any single agent (individual or organisational), we can extend constraints and affordances to populations as a whole. That is, we can identify the limiting factors of a certain technological stage and then also the characteristics of a new technology stack that allows for overcoming them.</p>
+
+              <h4 id="constraint-affordance"><a class="heading-link" href="#constraint-affordance">Constraint <span class="arrow">→</span> Affordance</a></h4>
+
+              <p>As cases in point, we can briefly run through this framework for the four major technological transitions (to be explained in more detail in their individual sections).</p>
+
+              <p class="see-also">See also: the diagram <a href="diagram/#sequences-four-transitions"><em>The Sequences</em></a>.</p>
+
+              <div class="rev-group">
+                <p class="rev-label"><span>Agricultural Revolution</span></p>
+                <div class="rev-body">
+                  <h5 id="natural-perishability-storable-surplus"><a class="heading-link" href="#natural-perishability-storable-surplus">Natural Perishability <span class="arrow">→</span> Storable Surplus</a></h5>
+                  <p>Before farming, food spoiled and could not be accumulated, which kept bands small, mobile and broadly equal; grain and livestock made a surplus that could be stored, owned and taxed, and with it came private property, hierarchy and the state.</p>
+                  <h5 id="common-land-enclosed-property"><a class="heading-link" href="#common-land-enclosed-property">Common Land <span class="arrow">→</span> Enclosed Property</a></h5>
+                  <p>Among foragers, land was held in common and used by all; with farming it became private property – owned, inherited and fenced – affording a surplus, power and the protection of the state to the few who held it, and closing it to the many who did not.</p>
+                </div>
+              </div>
+
+              <div class="rev-group">
+                <p class="rev-label"><span>Industrial Revolution</span></p>
+                <div class="rev-body">
+                  <h5 id="malthusian-trap-mass-food-production"><a class="heading-link" href="#malthusian-trap-mass-food-production">Malthusian Trap <span class="arrow">→</span> Mass-Food Production</a></h5>
+                  <p>For most of history, every gain in the food supply was swallowed by population growth, keeping most people near subsistence; mechanised farming, fossil fuels and synthetic fertiliser broke the trap, feeding populations many times larger.</p>
+                  <h5 id="muscle-power-fossil-energy"><a class="heading-link" href="#muscle-power-fossil-energy">Muscle Power <span class="arrow">→</span> Fossil Energy</a></h5>
+                  <p>Work was limited by the strength of people and animals and the reach of wind and water; coal and steam released the stored sunlight of millions of years, multiplying the energy at a society’s command.</p>
+                </div>
+              </div>
+
+              <div class="rev-group">
+                <p class="rev-label"><span>Digital Revolution</span></p>
+                <div class="rev-body">
+                  <h5 id="physical-distance-instant-connection"><a class="heading-link" href="#physical-distance-instant-connection">Physical Distance <span class="arrow">→</span> Instant Connection</a></h5>
+                  <p>Communication was bound by the speed of travel and the post; networked computers put anyone in reach of anyone, instantly and across the world.</p>
+                  <h5 id="human-calculation-machine-computation"><a class="heading-link" href="#human-calculation-machine-computation">Human Calculation <span class="arrow">→</span> Machine Computation</a></h5>
+                  <p>What could be calculated, modelled or controlled was limited by the speed of human thought and arithmetic; the computer made calculation effectively unlimited – the ground on which artificial intelligence is built.</p>
+                </div>
+              </div>
+
+              <div class="rev-group">
+                <p class="rev-label"><span>Intelligence Revolution</span></p>
+                <div class="rev-body">
+                  <h5 id="human-labour-ai-agents"><a class="heading-link" href="#human-labour-ai-agents">Human Labour <span class="arrow">→</span> AI Agents</a></h5>
+                  <p>Every economy until now has depended on human labour, physical and cognitive, which has given working people a measure of bargaining power; AI agents able to do cognitive work threaten to lift that constraint, and with it that power.</p>
+                  <h5 id="human-oversight-autonomous-systems"><a class="heading-link" href="#human-oversight-autonomous-systems">Human Oversight <span class="arrow">→</span> Autonomous Systems</a></h5>
+                  <p>Decisions in war, markets and government were made, or at least checked, by people; autonomous AI systems act faster than any person can follow, removing human judgement from the loop.</p>
+                </div>
+              </div>
             </section>
           </div>
         </article>

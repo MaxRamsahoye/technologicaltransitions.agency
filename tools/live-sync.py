@@ -24,6 +24,12 @@ The doc and the site differ in places, and this is where they are bridged:
 - a section headed Contents is left out of the sidebar contents menu and
   the Overviews page
 - list items (li, li2) become dash lists, sub-items nested
+- a quotation (quote) becomes a blockquote
+- a group label (rev) and the items after it, to the next label or to a
+  heading above the group's own headings, become an indented group with
+  the label running down its left side
+- a paragraph that starts "See also:" is set apart, as a pointer elsewhere
+- an arrow between two terms in a heading is set larger
 - outside links open in a new tab, as they do elsewhere on the site
 - the sections shaded in the doc that follow the Overview, one after
   another, join it in its band; other shading has no counterpart on the
@@ -55,12 +61,79 @@ def slug(h):
 
 def heading_html(h):
     t = html.escape(text_of(h), quote=False)
-    return t.replace(' &amp; ', ' <span class="amp">&amp;</span> ')
+    t = t.replace(' &amp; ', ' <span class="amp">&amp;</span> ')
+    # (an arrow between two terms, as in "Constraint → Affordance", set larger)
+    return t.replace(' → ', ' <span class="arrow">→</span> ')
 
 
 def inline(h):
     # outside links open in a new tab
     return re.sub(r'<a href="(https?:[^"]*)">', r'<a href="\1" target="_blank" rel="noopener">', h.strip())
+
+
+def emit(items, I):
+    """The lines of HTML for a run of a section's items, indented by I."""
+    out, j = [], 0
+    while j < len(items):
+        t, v = items[j]
+        out.append('')
+        if t == 'rev':
+            # a group label: the items after it, to the next label or to a
+            # heading above the group's own, set in from the left with the
+            # label running down beside them
+            k = j + 1
+            first = next((x[1][0] for x in items[k:] if x[0] == 'h'), None)
+            while k < len(items) and items[k][0] != 'rev' and not (items[k][0] == 'h' and first and items[k][1][0] < first):
+                k += 1
+            out.append(I + '<div class="rev-group">')
+            out.append(I + '  <p class="rev-label"><span>%s</span></p>' % html.escape(text_of(v), quote=False))
+            out.append(I + '  <div class="rev-body">')
+            out.extend(l for l in emit(items[j + 1:k], I + '    ') if l)
+            out.append(I + '  </div>')
+            out.append(I + '</div>')
+            j = k
+            continue
+        if t == 'h':
+            level, sid, h = v
+            out.append(I + '<h%d id="%s"><a class="heading-link" href="#%s">%s</a></h%d>' % (level, sid, sid, heading_html(h), level))
+        elif t == 'quote':
+            out.append(I + '<blockquote><p>%s</p></blockquote>' % inline(v))
+        elif t == 'kw':
+            out.append(I + '<p class="overview-keywords">%s</p>' % inline(v))
+        elif t == 'hr':
+            out.append(I + '<hr class="article-rule">')
+        elif t in ('li', 'li2'):
+            # a run of list items, sub-items nested in the item before them
+            lines, open_item, open_sub = [I + '<ul class="dash-list live-list">'], False, False
+            while j < len(items) and items[j][0] in ('li', 'li2'):
+                lt, lh = items[j]
+                if lt == 'li':
+                    if open_sub:
+                        lines.append(I + '    </ul>'); lines.append(I + '  </li>'); open_sub = False
+                    elif open_item:
+                        lines[-1] += '</li>'
+                    lines.append(I + '  <li>' + inline(lh)); open_item = True
+                else:
+                    if not open_item:
+                        lines.append(I + '  <li>'); open_item = True
+                    if not open_sub:
+                        lines.append(I + '    <ul class="dash-list live-sub">'); open_sub = True
+                    lines.append(I + '      <li>%s</li>' % inline(lh))
+                j += 1
+            if open_sub:
+                lines.append(I + '    </ul>'); lines.append(I + '  </li>')
+            else:
+                lines[-1] += '</li>'
+            lines.append(I + '</ul>')
+            out.extend(lines)
+            continue
+        elif text_of(v).startswith('See also:'):
+            # a pointer to elsewhere on the site, set apart from the text
+            out.append(I + '<p class="see-also">%s</p>' % inline(v))
+        else:
+            out.append(I + '<p>%s</p>' % inline(v))
+        j += 1
+    return out
 
 
 def main(path):
@@ -139,45 +212,7 @@ def main(path):
             out.append(I + '</button>')
             out.append('')
         out.append(I + '<h2><a class="heading-link" href="#%s">%s</a></h2>' % (s['id'], heading_html(s['title'])))
-        items, j = s['items'], 0
-        while j < len(items):
-            t, v = items[j]
-            out.append('')
-            if t == 'h':
-                level, sid, h = v
-                out.append(I + '<h%d id="%s"><a class="heading-link" href="#%s">%s</a></h%d>' % (level, sid, sid, heading_html(h), level))
-            elif t == 'kw':
-                out.append(I + '<p class="overview-keywords">%s</p>' % inline(v))
-            elif t == 'hr':
-                out.append(I + '<hr class="article-rule">')
-            elif t in ('li', 'li2'):
-                # a run of list items, sub-items nested in the item before them
-                lines, open_item, open_sub = [I + '<ul class="dash-list live-list">'], False, False
-                while j < len(items) and items[j][0] in ('li', 'li2'):
-                    lt, lh = items[j]
-                    if lt == 'li':
-                        if open_sub:
-                            lines.append(I + '    </ul>'); lines.append(I + '  </li>'); open_sub = False
-                        elif open_item:
-                            lines[-1] += '</li>'
-                        lines.append(I + '  <li>' + inline(lh)); open_item = True
-                    else:
-                        if not open_item:
-                            lines.append(I + '  <li>'); open_item = True
-                        if not open_sub:
-                            lines.append(I + '    <ul class="dash-list live-sub">'); open_sub = True
-                        lines.append(I + '      <li>%s</li>' % inline(lh))
-                    j += 1
-                if open_sub:
-                    lines.append(I + '    </ul>'); lines.append(I + '  </li>')
-                else:
-                    lines[-1] += '</li>'
-                lines.append(I + '</ul>')
-                out.extend(lines)
-                continue
-            else:
-                out.append(I + '<p>%s</p>' % inline(v))
-            j += 1
+        out.extend(emit(s['items'], I))
         out.append('            </section>')
         out.append('')
     new_body = '\n'.join(out).rstrip() + '\n'
