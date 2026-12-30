@@ -477,12 +477,9 @@
       opacity: 1;
     }
 
-    /* as on The Civilisational Papers: the old page lifts away as the new one
-       rises in */
-    ::view-transition-old(root) { animation: vt-page-out 0.22s cubic-bezier(0.4, 0, 1, 1) both; }
-    ::view-transition-new(root) { animation: vt-page-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
-    @keyframes vt-page-out { to { opacity: 0; transform: translateY(-10px); } }
-    @keyframes vt-page-in { from { opacity: 0; transform: translateY(16px); } }
+    /* the old page and the new one crossfade, with no movement */
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation-duration: 0.3s; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
     @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
     @keyframes page-in {
