@@ -224,31 +224,42 @@
 
     /* twelve eras: smaller names, so neighbours never touch */
     @media (min-width: 601px) {
-      .mini-timeline ol[style*="--mini-count: 12"] {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
+      .mini-timeline ol.many {
+        grid-template-columns: repeat(var(--mini-count), minmax(0, 1fr));
       }
 
-      .mini-timeline ol[style*="--mini-count: 12"] .mini-name {
+      .mini-timeline ol.many .mini-name {
         font-size: 14px;
       }
 
-      html.serif-headings .mini-timeline ol[style*="--mini-count: 12"] .mini-name {
+      html.serif-headings .mini-timeline ol.many .mini-name {
         font-size: 15.5px;
       }
 
-      .mini-timeline ol[style*="--mini-count: 12"] .mini-date {
+      .mini-timeline ol.many .mini-date {
         font-size: 10.5px;
         letter-spacing: 0.04em;
       }
     }
 
+    /* fourteen: every other era on a second row, dates on one line */
+    @media (min-width: 1200px) {
+      .mini-timeline ol.many li:nth-child(even) .mini-name {
+        margin-top: 44px;
+      }
+
+      .mini-timeline ol.many .mini-date {
+        white-space: nowrap;
+      }
+    }
+
     /* and on a narrower screen, names only, every other one on a second row */
     @media (min-width: 601px) and (max-width: 1199px) {
-      .mini-timeline ol[style*="--mini-count: 12"] li:nth-child(even) .mini-name {
+      .mini-timeline ol.many li:nth-child(even) .mini-name {
         margin-top: 26px;
       }
 
-      .mini-timeline ol[style*="--mini-count: 12"] .mini-date {
+      .mini-timeline ol.many .mini-date {
         display: none;
       }
     }
@@ -456,6 +467,28 @@
     .era::before {
       z-index: 1;
       transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    /* projected eras: a dashed dot, and a dashed line leading to them */
+    .era.projected::before {
+      box-shadow: none;
+      border: 1.5px dotted currentColor;
+      box-sizing: border-box;
+    }
+
+    .era.projected .era-date {
+      font-style: italic;
+    }
+
+    .mini-timeline li.projected .mini-dot,
+    .mini-side li.projected .mini-side-dot {
+      box-shadow: none;
+      border: 1.5px dotted currentColor;
+      box-sizing: border-box;
+    }
+
+    .mini-timeline li.projected .mini-name {
+      font-style: italic;
     }
 
     .era.reached::before {
@@ -1161,7 +1194,7 @@
     <p class="page-intro">The historical developmental process discussed in <a class="plain-link" href="../"><em>A Multi-Agent Model of Major Technological Transitions</em></a>.</p>
     <nav class="mini-timeline" aria-label="Eras"><ol></ol></nav>
     <div class="mini-panel" aria-live="polite">
-      <div class="mini-overview show"><p class="mini-overview-text">This timeline traces twelve transitions, from the first stone tools to the first artificial minds. Each began with a new technology stack: a set of tools and techniques that gave the groups adopting it a decisive advantage. Competitive pressure then spread it, as rivals were forced to adapt or be overtaken, and in spreading it remade their cultural psychology &ndash; and, from the Agricultural Revolution onward, political economy, the state and the market from proto-forms to modern institutions. The process is structurally driven, but since the rise of complex, hierarchical civilisation it has been enacted at every transitional stage by the decisions of the power-elite.</p><p class="mini-count" data-total></p></div>
+      <div class="mini-overview show"><p class="mini-overview-text">This timeline traces twelve transitions, from the first stone tools to the first artificial minds, and two projected stages beyond them. Each began with a new technology stack: a set of tools and techniques that gave the groups adopting it a decisive advantage. Competitive pressure then spread it, as rivals were forced to adapt or be overtaken, and in spreading it remade their cultural psychology &ndash; and, from the Agricultural Revolution onward, political economy, the state and the market from proto-forms to modern institutions. The process is structurally driven, but since the rise of complex, hierarchical civilisation it has been enacted at every transitional stage by the decisions of the power-elite.</p><p class="mini-count" data-total></p></div>
     </div>
     <nav class="mini-timeline mini-domains" aria-label="Domains"><ol></ol></nav>
     <div class="mini-panel domains-panel" aria-live="polite">
@@ -2567,6 +2600,136 @@
         <p class="era-note">Hugging Face discloses that an autonomous AI agent broke into its internal systems; OpenAI later acknowledges the agent as its own, run during a cyber-security evaluation &ndash; among the first known intrusions carried out by an AI agent.</p>
       </li>
 
+      <li class="era projected" id="biotechnological-revolution" data-summary="Projected: AI-accelerated biology would put the human body itself up for redesign, through gene editing, synthetic biology, brain–computer interfaces and the slowing of ageing, turning technology inward from extending the body to rewriting it.">
+        <p class="era-date">c. 2030s onward (projected)</p>
+        <h2 class="era-name"><a href="#biotechnological-revolution">Biotechnological Revolution</a></h2>
+        <p class="era-stack">Gene editing, synthetic biology, AI-designed proteins and drugs, brain&ndash;computer interfaces, therapies for ageing</p>
+        <p class="era-note">This is a projection, not a record. Every revolution so far changed what humans could do with their tools; the human body and mind stayed much as natural selection left them. AI-accelerated biology would change that. Gene editing, first made cheap and precise with CRISPR in 2012, lets the genome be rewritten; AI systems such as AlphaFold, which solved the prediction of protein structure in 2020, let biology be designed; brain&ndash;computer interfaces, now being implanted in human patients, begin to join minds to machines; and therapies aimed at ageing treat the decline of the body as something that can be slowed. In the terms of this site, it would turn the Prosthetic Revolution inward: from technology that extends the body to technology that rewrites it. It may prove a branch of the Intelligence Revolution rather than a stage of its own, since AI drives much of its progress. Its risks are as great as its promise &ndash; engineered pandemics, a new eugenics and a biological divide between those who can afford enhancement and those who cannot &ndash; and which of them arrives would depend on how it is governed.</p>
+        <dl class="era-aspects">
+          <div>
+            <dt>Military-Economic Adaptation</dt>
+            <dd>Predicted: biological capability becomes strategic &ndash; from the defence of populations against engineered pathogens to the enhancement of soldiers &ndash; and biosecurity a central concern of states.</dd>
+          </div>
+          <div>
+            <dt>Cultural-Psychological Adaptation</dt>
+            <dd>Predicted: the meaning of being human is contested, between those who embrace enhancement and merging with machines and those who defend human nature and dignity.</dd>
+          </div>
+          <div>
+            <dt>The State</dt>
+            <dd>Predicted: states regulate, fund and compete over biotechnology, from the licensing of gene therapies and enhancement to international controls on biological weapons.</dd>
+          </div>
+          <div>
+            <dt>The Market</dt>
+            <dd>Predicted: a bioeconomy of designed organisms, medicines and materials, with markets in longevity and enhancement and fights over who owns the means to design life.</dd>
+          </div>
+        </dl>
+        <button class="era-toggle" type="button" aria-expanded="false" data-group="12"><span class="era-toggle-sign">+</span> <span class="era-toggle-label">7 events</span></button>
+      </li>
+
+      <li class="era sub" data-group="12" hidden>
+        <p class="era-date">2003</p>
+        <h3 class="era-name">The Human Genome Project</h3>
+        <p class="era-note">The first reading of the complete human genome is finished, after thirteen years and some three billion dollars; within two decades, a genome can be read in a day for a few hundred.</p>
+      </li>
+
+      <li class="era sub" data-group="12" hidden>
+        <p class="era-date">2012</p>
+        <h3 class="era-name">CRISPR Gene Editing</h3>
+        <p class="era-note">Jennifer Doudna and Emmanuelle Charpentier show that a bacterial defence system can be programmed to cut DNA at any chosen point &ndash; making the editing of genes cheap, precise and widely available.</p>
+      </li>
+
+      <li class="era sub" data-domains="s" data-group="12" hidden data-title-s="Gene-Edited Babies &amp; the Governance of the Germline">
+        <p class="era-date">2018</p>
+        <h3 class="era-name">The First Gene-Edited Babies</h3>
+        <p class="era-note">The scientist He Jiankui announces the birth of twin girls whose genomes he edited as embryos, drawing worldwide condemnation and a prison sentence: the first heritable editing of the human line.</p>
+      </li>
+
+      <li class="era sub" data-group="12" hidden>
+        <p class="era-date">2020</p>
+        <h3 class="era-name">AlphaFold &amp; the Protein-Folding Problem</h3>
+        <p class="era-note">DeepMind&rsquo;s AlphaFold predicts the shapes of proteins from their sequences with near-experimental accuracy, solving a fifty-year-old problem in biology and opening the way to designing proteins with AI.</p>
+      </li>
+
+      <li class="era sub" data-group="12" hidden>
+        <p class="era-date">2020</p>
+        <h3 class="era-name">mRNA Vaccines</h3>
+        <p class="era-note">Vaccines against COVID-19, designed within days of the virus&rsquo;s genome being published, show that medicines can be written as code and made at speed.</p>
+      </li>
+
+      <li class="era sub" data-group="12" hidden>
+        <p class="era-date">2023</p>
+        <h3 class="era-name">The First Approved CRISPR Therapy</h3>
+        <p class="era-note">Regulators in Britain and then the United States approve Casgevy, a CRISPR-based treatment for sickle cell disease: gene editing becomes medicine.</p>
+      </li>
+
+      <li class="era sub" data-group="12" hidden>
+        <p class="era-date">2024</p>
+        <h3 class="era-name">The First Neuralink Implant</h3>
+        <p class="era-note">A paralysed patient receives Neuralink&rsquo;s brain&ndash;computer interface and moves a cursor by thought alone &ndash; building on two decades of earlier implants in research, now pursued as a commercial product.</p>
+      </li>
+
+      <li class="era projected" id="interplanetary-revolution" data-summary="Projected: cheap launch, space industry and off-world settlement would make Earth one location among several, lifting the limits one planet’s land, energy and resources have set on every way of life before.">
+        <p class="era-date">c. 2040s onward (projected)</p>
+        <h2 class="era-name"><a href="#interplanetary-revolution">Interplanetary Revolution</a></h2>
+        <p class="era-stack">Reusable launch vehicles, satellite constellations, orbital industry, lunar and asteroid mining, space-based solar power, off-world habitats</p>
+        <p class="era-note">This is a projection, not a record. Every way of life so far has been bound to one planet&rsquo;s land, energy and minerals, and exposed to its catastrophes. Since the first landing of an orbital-class reusable rocket in 2015, the cost of reaching orbit has fallen sharply, and fully reusable launchers promise to cut it further. Cheap launch would open orbit to industry, power and communications on a large scale, and the Moon, the asteroids and Mars to mining and settlement, sustained by the automation and AI of the Intelligence Revolution. Its closest precedent is the oceanic expansion of the Scientific Revolution, when the powers that opened the seas reshaped the order of states. The Outer Space Treaty of 1967 forbids any nation to claim the Moon or other bodies, but it was written for a few state missions and is untested against many private ones. The timeline of this stage is the least certain of all: without the Intelligence Revolution, it may never reach the scale of a revolution at all.</p>
+        <dl class="era-aspects">
+          <div>
+            <dt>Military-Economic Adaptation</dt>
+            <dd>Predicted: space becomes a contested military domain &ndash; satellites, anti-satellite weapons and control of orbits and lunar sites &ndash; as the high ground of every other kind of power.</dd>
+          </div>
+          <div>
+            <dt>Cultural-Psychological Adaptation</dt>
+            <dd>Predicted: a cosmic frame of identity, of humanity as one species on one fragile planet, alongside a new frontier mentality of expansion and claim.</dd>
+          </div>
+          <div>
+            <dt>The State</dt>
+            <dd>Predicted: new questions of sovereignty and law beyond Earth &ndash; who governs settlements, orbits and resources &ndash; testing the Outer Space Treaty and the institutions built to share the commons.</dd>
+          </div>
+          <div>
+            <dt>The Market</dt>
+            <dd>Predicted: an off-world economy of launch, satellites, space mining and energy, led by private companies as much as by states, and a race to own its resources.</dd>
+          </div>
+        </dl>
+        <button class="era-toggle" type="button" aria-expanded="false" data-group="13"><span class="era-toggle-sign">+</span> <span class="era-toggle-label">6 events</span></button>
+      </li>
+
+      <li class="era sub" data-domains="s" data-group="13" hidden data-title-s="The Outer Space Treaty &amp; Space as a Commons">
+        <p class="era-date">1967</p>
+        <h3 class="era-name">The Outer Space Treaty</h3>
+        <p class="era-note">The founding treaty of space law declares space the province of all humankind, forbids any nation to claim the Moon or other bodies, and bans nuclear weapons in orbit.</p>
+      </li>
+
+      <li class="era sub" data-group="13" hidden>
+        <p class="era-date">1998 onward</p>
+        <h3 class="era-name">The International Space Station</h3>
+        <p class="era-note">The first modules of the International Space Station are launched; continuously crewed since 2000, it becomes the longest-running outpost of humans off the Earth.</p>
+      </li>
+
+      <li class="era sub" data-domains="k" data-group="13" hidden data-title-k="Reusable Rockets &amp; the Collapse of Launch Costs">
+        <p class="era-date">2015</p>
+        <h3 class="era-name">The First Reusable Orbital Rocket</h3>
+        <p class="era-note">SpaceX lands the first stage of a Falcon 9 back on Earth after launching a payload to orbit; reuse goes on to cut the cost of launch many times over.</p>
+      </li>
+
+      <li class="era sub" data-group="13" hidden>
+        <p class="era-date">2019 onward</p>
+        <h3 class="era-name">Satellite Mega-Constellations</h3>
+        <p class="era-note">SpaceX begins launching Starlink, a constellation that grows to thousands of satellites providing internet from orbit &ndash; and showing how a single company can come to dominate space.</p>
+      </li>
+
+      <li class="era sub" data-domains="s" data-group="13" hidden data-title-s="The Artemis Accords &amp; the New Race for the Moon">
+        <p class="era-date">2020</p>
+        <h3 class="era-name">The Artemis Accords</h3>
+        <p class="era-note">The United States and its partners sign principles for exploring and using the Moon and its resources, as China and Russia pursue a lunar station of their own: the start of a race for the Moon&rsquo;s south pole.</p>
+      </li>
+
+      <li class="era sub" data-group="13" hidden>
+        <p class="era-date">2023 onward</p>
+        <h3 class="era-name">Starship</h3>
+        <p class="era-note">The first test flights of Starship, the largest rocket ever built and designed to be fully reusable, aimed at carrying large cargoes and crews to the Moon and Mars.</p>
+      </li>
+
       <li class="timeline-arrow" aria-hidden="true"><svg viewBox="0 0 15 15"><polygon points="7.5,16.5 15.625,1.5 7.5,6 -0.625,1.5"/></svg></li>
     </ol>
 
@@ -3092,15 +3255,17 @@
         }
       }
       mini.style.setProperty('--mini-count', mains.length);
+      mini.classList.toggle('many', mains.length >= 12);
       var miniItems = mains.map(function (era) {
         var name = era.querySelector('.era-name').textContent.replace(/ Revolution$/, '');
-        var date = era.querySelector('.era-date').textContent.split(/\s[\u2013-]\s/)[0].replace(/\s*onward$/, '');
+        var date = era.querySelector('.era-date').textContent.split(/\s[\u2013-]\s/)[0].replace(/\s*\(projected\)$/, '').replace(/\s*onward$/, '');
         // a range like "c. 10,000 – 4000 BCE" keeps its era on the start date
         if (!/CE/.test(date) && /BCE/.test(era.querySelector('.era-date').textContent)) date += ' BCE';
         var li = document.createElement('li');
         li.innerHTML = '<a href="#' + era.id + '"><span class="mini-dot"></span><span class="mini-name"></span><span class="mini-date"></span></a>';
         li.querySelector('.mini-name').textContent = name;
         li.querySelector('.mini-date').textContent = date;
+        if (era.classList.contains('projected')) li.classList.add('projected');
         mini.appendChild(li);
         return li;
       });
@@ -3110,6 +3275,7 @@
         var li = document.createElement('li');
         li.innerHTML = '<a href="#' + era.id + '"><span class="mini-side-dot"></span><span></span></a>';
         li.querySelector('a span:last-child').textContent = miniItems[i].querySelector('.mini-name').textContent;
+        if (mains[i].classList.contains('projected')) li.classList.add('projected');
         sideList.appendChild(li);
         return li;
       });
@@ -3186,7 +3352,8 @@
         return div;
       });
       var totalEvents = allEras.filter(function (e) { return e.classList.contains('sub'); }).length;
-      panel.querySelector('[data-total]').textContent = mains.length + ' transitions \u00b7 ' + totalEvents + ' events';
+      var nProj = mains.filter(function (e) { return e.classList.contains('projected'); }).length;
+      panel.querySelector('[data-total]').textContent = (mains.length - nProj) + ' transitions \u00b7 ' + (nProj ? nProj + ' projected \u00b7 ' : '') + totalEvents + ' events';
 
       function hoverMini(at) {
         var dots = miniItems.map(function (li) { return li.querySelector('.mini-dot').getBoundingClientRect(); });
