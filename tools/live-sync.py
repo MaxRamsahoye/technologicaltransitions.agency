@@ -61,7 +61,33 @@ def slug(h):
     return re.sub(r'[^a-z0-9]+', '-', key(h).replace('&', ' ')).strip('-') or 'section'
 
 
-def heading_html(h):
+ROLES = ('Constraint', 'Bypass', 'Affordance', 'Transition')
+
+# the framework drawn once, above its group: a line held beneath a hatched
+# ceiling (the constraint, an upper bound) slips past its end and climbs above
+# it (the bypass), opens out (the affordance) and runs on at a new level (the
+# transition), the old ceiling left behind as a dotted line
+CHAIN_DIAGRAM = """<div class="chain-diagram" aria-hidden="true">
+  <div class="chain-diagram-body">
+    <svg viewBox="0 0 760 56" preserveAspectRatio="none" focusable="false">
+      <defs><pattern id="chain-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
+      <rect class="ceiling" x="0" y="22" width="176" height="10"/>
+      <line x1="0" y1="42" x2="156" y2="42"/>
+      <path d="M156,42 C192,42 184,12 214,12"/>
+      <line x1="214" y1="12" x2="380" y2="12"/>
+      <line class="ghost" x1="176" y1="27" x2="740" y2="27"/>
+      <polygon class="cone" points="380,12 550,2 550,22"/>
+      <line x1="380" y1="12" x2="550" y2="2"/>
+      <line class="faint" x1="380" y1="12" x2="550" y2="22"/>
+      <line class="bold" x1="550" y1="2" x2="748" y2="2"/>
+      <path class="bold" d="M740,-4 L752,2 L740,8"/>
+    </svg>
+    <div class="chain-diagram-roles">%s</div>
+  </div>
+</div>""" % ''.join('<span>%s</span>' % r for r in ROLES)
+
+
+def heading_html(h, roles=False):
     t = html.escape(text_of(h), quote=False)
     t = t.replace(' &amp; ', ' <span class="amp">&amp;</span> ')
     # a chain of terms with arrows between, as in "Constraint → Bypass →
@@ -70,6 +96,14 @@ def heading_html(h):
     parts = t.split(' → ')
     if len(parts) == 1:
         return t
+    if roles and len(parts) == len(ROLES):
+        # (a pair's four terms, each under its role in the framework, with an
+        # arrow between each and the next)
+        # (each arrow kept with the step after it, so a line breaks before one)
+        steps = ['<span class="chain-step"><span class="chain-role">%s</span><span class="chain-term">%s</span></span>' % (r, p)
+                 for r, p in zip(ROLES, parts)]
+        return '<span class="chain-row">%s</span>' % (steps[0] + ''.join(
+            '<span class="chain-link"><span class="arrow">→</span>%s</span>' % s for s in steps[1:]))
     return '<span class="chain-part">%s</span>' % parts[0] + ''.join(
         ' <span class="chain-part"><span class="arrow">→</span>&nbsp;%s</span>' % p for p in parts[1:])
 
@@ -85,7 +119,7 @@ def is_forthcoming(item):
     return item[0] == 'p' and '<' not in item[1] and text_of(item[1]).strip().strip('()').lower() == 'forthcoming'
 
 
-def emit(items, I):
+def emit(items, I, in_group=False):
     """The lines of HTML for a run of a section's items, indented by I."""
     out, j = [], 0
     while j < len(items):
@@ -99,17 +133,19 @@ def emit(items, I):
             first = next((x[1][0] for x in items[k:] if x[0] == 'h'), None)
             while k < len(items) and items[k][0] != 'rev' and items[k][0] != 'hr' and not is_forthcoming(items[k]) and not (items[k][0] == 'h' and first and items[k][1][0] < first):
                 k += 1
+            if text_of(v).strip() == 'Framework':
+                out.extend(I + l for l in CHAIN_DIAGRAM.split('\n'))
             out.append(I + '<div class="rev-group">')
             out.append(I + '  <p class="rev-label"><span>%s</span></p>' % html.escape(text_of(v), quote=False))
             out.append(I + '  <div class="rev-body">')
-            out.extend(l for l in emit(items[j + 1:k], I + '    ') if l)
+            out.extend(l for l in emit(items[j + 1:k], I + '    ', True) if l)
             out.append(I + '  </div>')
             out.append(I + '</div>')
             j = k
             continue
         if t == 'h':
             level, sid, h = v
-            out.append(I + '<h%d id="%s"><a class="heading-link" href="#%s">%s</a></h%d>' % (level, sid, sid, heading_html(h), level))
+            out.append(I + '<h%d id="%s"><a class="heading-link" href="#%s">%s</a></h%d>' % (level, sid, sid, heading_html(h, in_group), level))
         elif t == 'quote':
             out.append(I + '<blockquote><p>%s</p></blockquote>' % inline(v))
         elif t == 'kw':
