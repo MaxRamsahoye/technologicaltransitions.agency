@@ -964,14 +964,78 @@
 
     .diagram-seq {
       display: grid;
-      grid-template-columns: 210px minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: 210px minmax(0, 1fr);
       column-gap: 28px;
       row-gap: 30px;
       animation: view-in 0.4s ease;
     }
 
+    /* the framework drawn once above the boxes, its four stages over their
+       four columns: a line held beneath a ceiling (the constraint) slips past
+       it (the bypass), opens out (the affordance) and runs on at a new level
+       (the transition) */
+    .seq-legend {
+      margin: 0 0 34px calc(210px + 28px);
+      padding: 0 25.5px;
+    }
+
+    .seq-legend svg {
+      display: block;
+      width: 100%;
+      height: 40px;
+      overflow: visible;
+    }
+
+    .seq-legend :is(line, path) {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .seq-legend .bold {
+      stroke-width: 2.4;
+    }
+
+    .seq-legend .head {
+      stroke-width: 1.7;
+    }
+
+    .seq-legend .faint,
+    .seq-legend .ghost {
+      stroke: var(--muted);
+    }
+
+    .seq-legend .ghost {
+      stroke-dasharray: 2 4;
+    }
+
+    .seq-legend .cone {
+      fill: currentColor;
+      opacity: 0.1;
+    }
+
+    .seq-legend .ceiling {
+      fill: url(#seq-hatch);
+      stroke: currentColor;
+      stroke-width: 1.2;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .seq-legend pattern line {
+      stroke: currentColor;
+      stroke-width: 1.4;
+    }
+
+    /* a revolution's two sequences, one above the other */
+    .seq-cell {
+      grid-column: 2;
+      display: grid;
+      row-gap: 12px;
+    }
+
     .seq-pair {
-      padding: 22px 24px 24px;
+      padding: 20px 24px 22px;
       border: 1.5px solid color-mix(in srgb, currentColor 28%, transparent);
       cursor: pointer;
       transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -984,7 +1048,7 @@
       outline: none;
     }
 
-    /* turned: the affordance, in the selected blue */
+    /* opened: in the selected blue */
     .seq-pair.open {
       border-color: var(--link-blue);
       background: color-mix(in srgb, var(--link-blue) 8%, transparent);
@@ -999,11 +1063,16 @@
       border-style: dashed;
     }
 
+    /* the four moments across the box, an arrow in the gap before each after
+       the first */
     .seq-move {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
-      align-items: start;
-      column-gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 28px;
+    }
+
+    .seq-step {
+      position: relative;
     }
 
     .seq-label {
@@ -1020,20 +1089,27 @@
     .seq-name {
       display: block;
       font-family: var(--serif);
-      font-size: 22px;
+      font-size: 20px;
       line-height: 1.2;
     }
 
-    /* first the constraint stands out; once turned, the arrow and the
-       affordance do, and the constraint falls back */
+    .seq-arrow {
+      position: absolute;
+      right: calc(100% + 6px);
+      top: 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* at first the constraint stands out; once opened, the bypass, the
+       affordance and the transition come in one after another */
     .seq-name,
-    .seq-arrow,
-    .seq-move .seq-label {
+    .seq-arrow {
       transition: color 0.4s ease, opacity 0.4s ease;
     }
 
-    .seq-name.seq-to,
-    .seq-pair:not(.open) .seq-move .seq-label:nth-child(3) {
+    .seq-pair:not(.open) .seq-step:not(:first-child) .seq-name {
       color: var(--muted);
     }
 
@@ -1041,27 +1117,16 @@
       opacity: 0.3;
     }
 
-    .seq-pair.open .seq-name.seq-from {
-      color: var(--muted);
+    .seq-pair.open .seq-step:nth-child(2) :is(.seq-name, .seq-arrow) {
+      transition-delay: 0.12s;
     }
 
-    .seq-pair.open .seq-name.seq-to {
-      color: var(--canvas-ink);
+    .seq-pair.open .seq-step:nth-child(3) :is(.seq-name, .seq-arrow) {
+      transition-delay: 0.24s;
     }
 
-    .seq-pair.open .seq-move .seq-label:first-child {
-      opacity: 0.6;
-    }
-
-    .seq-arrow {
-      width: 22px;
-      height: 14px;
-      margin-top: 7px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .seq-pair.open .seq-step:nth-child(4) :is(.seq-name, .seq-arrow) {
+      transition-delay: 0.36s;
     }
 
     .seq-desc {
@@ -1089,6 +1154,26 @@
 
       .diagram-seq .v-head::before {
         display: none;
+      }
+
+      /* (the drawing's stages no longer stand over columns, so it goes, and
+         each box's four moments stack, each arrow before its moment) */
+      .seq-legend {
+        display: none;
+      }
+
+      .seq-move {
+        grid-template-columns: 1fr;
+        row-gap: 12px;
+      }
+
+      .seq-step {
+        padding-left: 30px;
+      }
+
+      .seq-arrow {
+        right: auto;
+        left: 0;
       }
     }
 
@@ -2459,7 +2544,7 @@
     <section class="selection-view" aria-label="The Selection Process"><div class="diagram-sel" role="figure" aria-label="For each revolution, the new forms, the selection pressures that favoured them, and how they proliferated"></div>
       <div class="d-more d-more-sel" aria-live="polite"><div class="d-more-inner"></div></div></section>
 
-    <section class="sequences-view" aria-label="The Sequences"><div class="diagram-seq" role="figure" aria-label="For each revolution, the constraints it lifted and the affordances it opened"></div>
+    <section class="sequences-view" aria-label="The Sequences"><div class="seq-wrap" role="figure" aria-label="For each revolution, the constraints it lifted, the technologies that bypassed them, the affordances they opened and the transitions that followed"><div class="seq-legend" aria-hidden="true"><svg viewBox="0 0 760 56" preserveAspectRatio="none" focusable="false"><defs><pattern id="seq-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs><line class="ghost" x1="176" y1="27" x2="740" y2="27"/><rect class="ceiling" x="0" y="22" width="176" height="10"/><line x1="0" y1="42" x2="156" y2="42"/><path class="head" d="M144,36 L156,42 L144,48"/><path d="M156,42 C192,42 184,12 214,12"/><line x1="214" y1="12" x2="380" y2="12"/><path class="head" d="M368,6 L380,12 L368,18"/><polygon class="cone" points="380,12 550,2 550,22"/><line x1="380" y1="12" x2="550" y2="2"/><line class="faint" x1="380" y1="12" x2="550" y2="22"/><path class="head" d="M538,-4 L550,2 L538,8"/><line class="bold" x1="550" y1="2" x2="748" y2="2"/><path class="bold" d="M740,-4 L752,2 L740,8"/></svg></div><div class="diagram-seq"></div></div>
       <div class="d-more d-more-seq" aria-live="polite"><div class="d-more-inner"></div></div></section>
 
     <section class="stages-view" aria-label="The Stages"><div class="stg-fig" role="figure" aria-label="The stages of cultural worldview on a spiral, from primitivism at its centre out to metamodernism"></div>
@@ -2630,7 +2715,7 @@
         },
         sequences: {
           title: 'The Sequences',
-          desc: 'The developmental mechanics of <em>constraints and affordances</em>: the limits a way of life imposes, and the new possibilities a technology stack opens up to overcome them &ndash; each major technological transition lifting a constraint that had bound every society before it.'
+          desc: 'The developmental mechanics of <em>constraints and affordances</em>, as a sequence of four moments: the limit a way of life imposes (the constraint), the new technology that circumvents it (the bypass), the action potential it opens (the affordance), and the wider changes that follow as it is adopted (the transition) &ndash; each major technological transition lifting a constraint that had bound every society before it.'
         },
         structures: {
           title: 'The Structures',
@@ -3058,7 +3143,7 @@
         var sec = function (h, p) { return '<div class="d-more-sec"><h4>' + h + '</h4><p>' + p + '</p></div>'; };
         var stage = layer === 'selrow' || layer === 'seqrow' ? 0 : -1;
         var body = layer === 'seqrow' ? SEQ[key].map(function (pr) {
-            return '<div class="d-more-sec d-more-wide"><h4>Constraint &rarr; Affordance</h4><p class="d-more-pair">' + pr.from + ' <span aria-hidden="true">&rarr;</span> ' + pr.to + '</p><p>' + pr.desc + '</p></div>';
+            return '<div class="d-more-sec d-more-wide"><h4>Constraint &rarr; Bypass &rarr; Affordance &rarr; Transition</h4><p class="d-more-pair">' + [pr.c, pr.b, pr.a, pr.t].join(' <span aria-hidden="true">&rarr;</span> ') + '</p><p>' + pr.desc + '</p></div>';
           }).join('')
           : stage >= 0 ? SEL_HEADS.map(function (h, j) { return sec(h, SEL_LONG[key][j]); }).join('')
           : layer === 'head' ? '<div class="d-more-sec d-more-wide"><p>' + m.note + '</p></div>'
@@ -3227,26 +3312,33 @@
       });
       setAxis(axis);
 
-      // The Sequences: for each revolution, the constraints that bound every
-      // society before it, and the affordances that lifted them
-      var SEQ = {"cognitive": [{"from": "Kinship Bonds", "to": "Shared Myth", "desc": "Before abstract thought, cooperation reached only as far as kinship and personal acquaintance &ndash; the small band anyone could know; shared myths, gods and stories let strangers trust and cooperate with one another in far larger numbers."}, {"from": "Individual Experience", "to": "Cumulative Culture", "desc": "What each person knew died with them, and every generation had to learn for itself; language let knowledge be taught, kept and built on from one generation to the next, so that culture could accumulate."}], "agricultural": [{"from": "Natural Perishability", "to": "Storable Surplus", "desc": "Before farming, food spoiled and could not be accumulated, which kept bands small, mobile and broadly equal; grain and livestock made a surplus that could be stored, owned and taxed, and with it came private property, hierarchy and the state."}, {"from": "Common Land", "to": "Enclosed Property", "desc": "Among foragers, land was held in common and used by all; with farming it was enclosed as property &ndash; owned, inherited and fenced &ndash; affording a surplus, power and the protection of the state to the few who held it, and closing it to the many who did not."}], "urban": [{"from": "Human Cognition", "to": "Written Record", "desc": "What a society could know, count and command was limited by what its people could hold in mind and remember; writing kept taxes, laws, debts and accounts beyond any one memory, and so made administration on the scale of a state possible."}, {"from": "Kin Loyalty", "to": "Codified Law", "desc": "Order was kept by custom and obligations of family and clan; written law, courts and kings bound strangers to a common authority, making possible societies far larger than any kin group."}], "scientific": [{"from": "Human Senses", "to": "Scientific Instruments", "desc": "Knowledge of nature was limited to what the unaided eye and hand could perceive; the telescope, microscope, clock and thermometer extended perception into the very distant, the very small and the precisely measured."}, {"from": "Scribal Copying", "to": "Printed Knowledge", "desc": "Knowledge copied by hand was scarce, slow to spread and easily corrupted; the printing press made it standardised, widely shared and cumulative &ndash; the precondition of a scientific community."}], "industrial": [{"from": "Malthusian Trap", "to": "Mass-Food Production", "desc": "For most of history, every gain in the food supply was swallowed by population growth, keeping most people near subsistence; mechanised farming, fossil fuels and synthetic fertiliser broke the trap, feeding populations many times larger."}, {"from": "Muscle Power", "to": "Fossil Energy", "desc": "Work was limited by the strength of people and animals and the reach of wind and water; coal and steam released the stored sunlight of millions of years, multiplying the energy at a society&rsquo;s command."}], "technological": [{"from": "Innate Needs", "to": "Manufactured Desires", "desc": "Human needs are finite, and an economy that only met them would soon reach its limits; but mass production requires mass consumption, so the Technological Revolution brought advertising, branding and consumer credit to manufacture desire &ndash; turning finite needs into the artificially infinite wants of consumerism."}, {"from": "Pitched Battles", "to": "Total War", "desc": "War was fought by professional armies in set engagements, with limited means and aims; industrialised war mobilised every factory, citizen and resource of a nation, and made the whole of society a target."}], "digital": [{"from": "Physical Distance", "to": "Instant Connection", "desc": "Communication was bound by the speed of travel and the post; networked computers put anyone in reach of anyone, instantly and across the world."}, {"from": "Human Calculation", "to": "Machine Computation", "desc": "What could be calculated, modelled or controlled was limited by the speed of human thought and arithmetic; the computer made calculation effectively unlimited &ndash; the ground on which artificial intelligence is built."}], "intelligence": [{"from": "Human Labour", "to": "AI Agents", "desc": "Every economy until now has depended on human labour, physical and cognitive, which has given working people a measure of bargaining power; AI agents able to do cognitive work threaten to lift that constraint, and with it that power."}, {"from": "Human Oversight", "to": "Autonomous Systems", "desc": "Decisions in war, markets and government were made, or at least checked, by people; autonomous AI systems act faster than any person can follow, removing human judgement from the loop."}]};
+      // The Sequences: for each revolution, two sequences of four moments: the
+      // constraint that bound every society before it, the new technology that
+      // bypassed it, the affordance that opened, and the transition that
+      // followed as it was adopted
+      var SEQ = {"cognitive": [{"c": "Kinship Bonds", "b": "Shared Myth", "a": "Cooperation Among Strangers", "t": "Tribes &amp; Peoples", "desc": "Before abstract thought, cooperation reached only as far as kinship and personal acquaintance &ndash; the small band anyone could know; shared myths, gods and stories let strangers trust and cooperate with one another in far larger numbers."}, {"c": "Individual Experience", "b": "Language", "a": "Teachable Knowledge", "t": "Cumulative Culture", "desc": "What each person knew died with them, and every generation had to learn for itself; language let knowledge be taught, kept and built on from one generation to the next, so that culture could accumulate."}], "agricultural": [{"c": "Natural Perishability", "b": "Grain &amp; Livestock", "a": "Storable Surplus", "t": "Property, Hierarchy &amp; the State", "desc": "Before farming, food spoiled and could not be accumulated, which kept bands small, mobile and broadly equal; grain and livestock made a surplus that could be stored, owned and taxed, and with it came private property, hierarchy and the state."}, {"c": "Common Land", "b": "Settled Fields", "a": "Exclusive Ownership", "t": "Enclosed Property", "desc": "Among foragers, land was held in common and used by all; with farming it became private property – owned, inherited and fenced – affording a surplus, power and the protection of the state to the few who held it, and closing it to the many who did not."}], "urban": [{"c": "Human Cognition", "b": "Writing &amp; Numeracy", "a": "Written Record", "t": "State Administration", "desc": "What a society could know, count and command was limited by what its people could hold in mind and remember; writing kept taxes, laws, debts and accounts beyond any one memory, and so made administration on the scale of a state possible."}, {"c": "Kin Loyalty", "b": "Codified Law", "a": "Authority Over Strangers", "t": "Kingdoms &amp; Empires", "desc": "Order was kept by custom and obligations of family and clan; written law, courts and kings bound strangers to a common authority, making possible societies far larger than any kin group."}], "scientific": [{"c": "Human Senses", "b": "Scientific Instruments", "a": "Extended Perception", "t": "The Scientific Worldview", "desc": "Knowledge of nature was limited to what the unaided eye and hand could perceive; the telescope, microscope, clock and thermometer extended perception into the very distant, the very small and the precisely measured."}, {"c": "Scribal Copying", "b": "The Printing Press", "a": "Printed Knowledge", "t": "The Scientific Community", "desc": "Knowledge copied by hand was scarce, slow to spread and easily corrupted; the printing press made it standardised, widely shared and cumulative &ndash; the precondition of a scientific community."}], "industrial": [{"c": "Malthusian Trap", "b": "Mechanisation &amp; Fertiliser", "a": "Food Outpacing Population", "t": "Mass Populations", "desc": "For most of history, every gain in the food supply was swallowed by population growth, keeping most people near subsistence; mechanised farming, fossil fuels and synthetic fertiliser broke the trap, feeding populations many times larger."}, {"c": "Muscle Power", "b": "Fossil Energy × Steam Power", "a": "Mechanised Work", "t": "Industrial Production", "desc": "Work was limited by the strength of people and animals and the reach of wind and water; coal and steam released the stored sunlight of millions of years, multiplying the energy at a society’s command."}], "technological": [{"c": "Innate Needs", "b": "Advertising &amp; Consumer Credit", "a": "Manufactured Desires", "t": "Consumerism", "desc": "Human needs are finite, and an economy that only met them would soon reach its limits; but mass production requires mass consumption, so the Technological Revolution brought advertising, branding and consumer credit to manufacture desire &ndash; turning finite needs into the artificially infinite wants of consumerism."}, {"c": "Pitched Battles", "b": "Industrialised War", "a": "Total Mobilisation", "t": "Total War", "desc": "War was fought by professional armies in set engagements, with limited means and aims; industrialised war mobilised every factory, citizen and resource of a nation, and made the whole of society a target."}], "digital": [{"c": "Physical Distance", "b": "Networked Computers", "a": "Instant Communication", "t": "Global Society", "desc": "Communication was bound by the speed of travel and the post; networked computers put anyone in reach of anyone, instantly and across the world."}, {"c": "Human Calculation", "b": "The Computer", "a": "Machine Computation", "t": "The Information Economy", "desc": "What could be calculated, modelled or controlled was limited by the speed of human thought and arithmetic; the computer made calculation effectively unlimited – the ground on which artificial intelligence is built."}], "intelligence": [{"c": "Human Labour", "b": "AI Agents", "a": "Workerless Cognitive Work", "t": "Labour Disempowered", "desc": "Every economy until now has depended on human labour, physical and cognitive, which has given working people a measure of bargaining power; AI agents able to do cognitive work threaten to lift that constraint, and with it that power."}, {"c": "Human Oversight", "b": "Autonomous Systems", "a": "Decisions at Machine Speed", "t": "Humans Out of the Loop", "desc": "Decisions in war, markets and government were made, or at least checked, by people; autonomous AI systems act faster than any person can follow, removing human judgement from the loop."}]};
       var seqTable = document.querySelector('.diagram-seq');
       var SEQ_ARROW = '<svg class="seq-arrow" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6H19M14 1.5L19 6L14 10.5"/></svg>';
+      var SEQ_ROLES = ['Constraint', 'Bypass', 'Affordance', 'Transition'];
       function buildSequences() {
         var revs = revolutions(), html = '';
         revs.forEach(function (t, k) {
           var row = k + 1, now = t.key === 'intelligence' ? ' now' : '';
           html += '<a class="v-head' + now + (k === 0 ? ' first' : '') + (k === revs.length - 1 ? ' last' : '') + '" href="../timeline/#' + t.key + '-revolution" style="grid-row: ' + row + '"><span class="d-dot"></span><span class="d-name">' + t.name + '</span><span class="d-date">' + dateOf(t) + '</span></a>';
-          SEQ[t.key].forEach(function (pr, j) {
-            html += '<div class="seq-pair' + now + '" data-key="' + t.key + '" style="grid-row: ' + row + '; grid-column: ' + (2 + j) + '">' +
-              '<div class="seq-move"><span class="seq-label">Constraint</span><span></span><span class="seq-label">Affordance</span>' +
-              '<span class="seq-name seq-from">' + pr.from + '</span>' + SEQ_ARROW + '<span class="seq-name seq-to">' + pr.to + '</span></div></div>';
+          html += '<div class="seq-cell" style="grid-row: ' + row + '">';
+          SEQ[t.key].forEach(function (pr) {
+            html += '<div class="seq-pair' + now + '" data-key="' + t.key + '"><div class="seq-move">' +
+              [pr.c, pr.b, pr.a, pr.t].map(function (name, i) {
+                return '<div class="seq-step">' + (i ? '<span class="seq-arrow" aria-hidden="true">&rarr;</span>' : '') +
+                  '<span class="seq-label">' + SEQ_ROLES[i] + '</span><span class="seq-name">' + name + '</span></div>';
+              }).join('') + '</div></div>';
           });
+          html += '</div>';
         });
         seqTable.innerHTML = html;
-        // each box opens on its constraint; selecting a row turns both its
-        // boxes to the affordances that lifted them, and opens the two pairs
-        // one after the other below
+        // each box opens on its constraint; selecting a row brings out both its
+        // boxes' four moments, one after another, and opens the two sequences
+        // below
         var drawer = document.querySelector('.d-more-seq');
         drawer._id = 'seq';
         rowBoxes(seqTable, '.seq-pair', 'seqrow', drawer);
@@ -3574,7 +3666,7 @@
       var OVERVIEW = [
         ['stack', 'The Stack', 'The Civilisational Stack', 'Each revolution a new layer of the civilisational tech stack, from abstract thought to artificial intelligence, and what it brought.'],
         ['structures', 'The Structures', 'The Structures', 'Infrastructure, social structure and superstructure: how each transition remade all three, and how each acts on the others.'],
-        ['sequences', 'The Sequences', 'The Sequences', 'The constraints each way of life imposed, and the affordances each new technology stack opened to overcome them.'],
+        ['sequences', 'The Sequences', 'The Sequences', 'The constraint each way of life imposed, the technology that bypassed it, the affordance it opened, and the transition that followed.'],
         ['selection', 'The Selections', 'The Selection Process', 'For each transition, the new forms it produced, the selection pressures that favoured them, and how they proliferated.'],
         ['stages', 'The Stages', 'The Stages', 'The stages of cultural worldview, from primitivism to metamodernism, rising one above another.']
       ];
@@ -3590,8 +3682,10 @@
         if (key === 'stack') [[130, 128, 13], [116, 94, 13], [100, 64, 13], [84, 38, 13]].forEach(function (s) { g += ovSlab(150, s[1], s[0], s[2]); });
         if (key === 'structures') [[136, 122], [136, 84], [136, 46]].forEach(function (s) { g += ovSlab(150, s[1], s[0], 13); });
         if (key === 'sequences') [32, 76, 120].forEach(function (y, i) {
-          g += '<rect class="bx' + (i === 0 ? ' on' : '') + '" x="40" y="' + y + '" width="86" height="30"/><rect class="bx' + (i === 0 ? ' on' : '') + '" x="174" y="' + y + '" width="86" height="30"/>' +
-            '<path class="ln" d="M134 ' + (y + 15) + 'H166M160 ' + (y + 10) + 'L166 ' + (y + 15) + 'L160 ' + (y + 20) + '"/>';
+          [24, 94, 164, 234].forEach(function (x, j) {
+            g += '<rect class="bx' + (i === 0 ? ' on' : '') + '" x="' + x + '" y="' + y + '" width="50" height="30"/>';
+            if (j < 3) g += '<path class="ln" d="M' + (x + 54) + ' ' + (y + 15) + 'H' + (x + 66) + 'M' + (x + 62) + ' ' + (y + 11) + 'L' + (x + 66) + ' ' + (y + 15) + 'L' + (x + 62) + ' ' + (y + 19) + '"/>';
+          });
         });
         if (key === 'selection') [32, 76, 120].forEach(function (y, i) {
           [24, 112, 200].forEach(function (x, j) {
