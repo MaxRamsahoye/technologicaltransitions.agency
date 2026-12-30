@@ -90,17 +90,17 @@ CHAIN_DIAGRAM = """<div class="chain-diagram">
       </g>
       <g class="chain-stage" data-stage="2">
         <rect class="hit" fill="transparent" x="380" y="-12" width="190" height="72"/>
-        <polygon class="cone" points="380,12 550,-7.4 550,20.3"/>
-        <line class="faint" x1="380" y1="12" x2="550" y2="-7.4"/>
-        <line class="faint" x1="380" y1="12" x2="550" y2="20.3"/>
+        <polygon class="cone" points="380,12 550,-10 550,14"/>
+        <line class="faint" x1="380" y1="12" x2="550" y2="-10"/>
+        <line class="faint" x1="380" y1="12" x2="550" y2="14"/>
         <line x1="380" y1="12" x2="550" y2="2"/>
         <path class="head" d="M538,-4 L550,2 L538,8"/>
       </g>
       <g class="chain-stage" data-stage="3">
         <rect class="hit" fill="transparent" x="570" y="-12" width="190" height="72"/>
-        <polygon class="cone" points="550,-7.4 748,-30 748,30 550,20.3"/>
-<line class="faint" x1="550" y1="-7.4" x2="748" y2="-30"/>
-<line class="faint" x1="550" y1="20.3" x2="748" y2="30"/>
+        <polygon class="cone" points="550,-10 748,-24 748,28 550,14"/>
+<line class="faint" x1="550" y1="-10" x2="748" y2="-24"/>
+<line class="faint" x1="550" y1="14" x2="748" y2="28"/>
 <line class="bold" x1="550" y1="2" x2="748" y2="2"/>
         <path class="bold" d="M740,-4 L752,2 L740,8"/>
       </g>
