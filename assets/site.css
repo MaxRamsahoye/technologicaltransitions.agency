@@ -132,11 +132,16 @@ html.vt body.page-leaving:not(.reloading) {
   opacity: 1;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.3s;
-  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-}
+/* as on The Civilisational Papers: the old page lifts away as the new one
+   rises in, while the site's name and the back arrow hold still */
+::view-transition-old(root) { animation: vt-page-out 0.22s cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-page-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
+@keyframes vt-page-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes vt-page-in { from { opacity: 0; transform: translateY(16px); } }
+.site-title { view-transition-name: vt-title; }
+.back-arrow { view-transition-name: vt-back; }
+::view-transition-group(vt-title), ::view-transition-group(vt-back) { animation-duration: 0.3s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 @keyframes page-in {
   from { opacity: 0; }
