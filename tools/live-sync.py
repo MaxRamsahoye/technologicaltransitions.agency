@@ -71,7 +71,7 @@ def heading_html(h):
     if len(parts) == 1:
         return t
     return '<span class="chain-part">%s</span>' % parts[0] + ''.join(
-        ' <span class="chain-part"><span class="arrow">→</span> %s</span>' % p for p in parts[1:])
+        ' <span class="chain-part"><span class="arrow">→</span>&nbsp;%s</span>' % p for p in parts[1:])
 
 
 def inline(h):

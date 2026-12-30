@@ -1480,6 +1480,20 @@
       white-space: nowrap;
     }
 
+    /* (on a phone a long term may wrap within itself; its arrow stays with
+       its first word) */
+    @media (max-width: 600px) {
+      .article-body .chain-part {
+        white-space: normal;
+      }
+
+      .article-body .chain-part .arrow {
+        display: inline;
+        line-height: 1;
+        vertical-align: -0.06em;
+      }
+    }
+
     .article-body .rev-body h5 {
       line-height: 1.5;
     }
@@ -2899,18 +2913,32 @@
 
               <p>Beyond any single agent (individual or organisational), we can extend constraints and affordances to populations as a whole. That is, we can identify the limiting factors of a certain technological stage and then also the characteristics of a new technology stack that allows for overcoming them.</p>
 
-              <h4 id="constraint-bypass-affordance-transition"><a class="heading-link" href="#constraint-bypass-affordance-transition"><span class="chain-part">Constraint</span> <span class="chain-part"><span class="arrow">→</span> Bypass</span> <span class="chain-part"><span class="arrow">→</span> Affordance</span> <span class="chain-part"><span class="arrow">→</span> Transition</span></a></h4>
+              <h4 id="constraint-bypass-affordance-transition"><a class="heading-link" href="#constraint-bypass-affordance-transition"><span class="chain-part">Constraint</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Bypass</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Affordance</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Transition</span></a></h4>
 
               <p>As cases in point, we can briefly run through this framework for the four major technological transitions. This will be explained in more detail in their individual sections (forthcoming).</p>
 
               <p class="see-also">See also: the diagram <a href="diagram/#sequences-four-transitions"><em>The Sequences</em></a>.</p>
 
               <div class="rev-group">
+                <p class="rev-label"><span>Framework</span></p>
+                <div class="rev-body">
+                  <h5 id="constraint"><a class="heading-link" href="#constraint">Constraint</a></h5>
+                  <p>A limiting factor of a technological stage: a ceiling on what a population can do.</p>
+                  <h5 id="bypass"><a class="heading-link" href="#bypass">Bypass</a></h5>
+                  <p>The new technology that gets around the constraint – routing past the limit rather than abolishing it.</p>
+                  <h5 id="affordance"><a class="heading-link" href="#affordance">Affordance</a></h5>
+                  <p>The action potential the bypass opens up: what a population can now do that it could not before.</p>
+                  <h5 id="transition"><a class="heading-link" href="#transition">Transition</a></h5>
+                  <p>What follows as the affordance is taken up: the changes to the political economy (structures) and cultural psychology (superstructures) of the populations that deploy it.</p>
+                </div>
+              </div>
+
+              <div class="rev-group">
                 <p class="rev-label"><span>Agricultural Revolution</span></p>
                 <div class="rev-body">
-                  <h5 id="natural-perishability-grain-livestock-storable-surplus-property-hierarchy-the-state"><a class="heading-link" href="#natural-perishability-grain-livestock-storable-surplus-property-hierarchy-the-state"><span class="chain-part">Natural Perishability</span> <span class="chain-part"><span class="arrow">→</span> Grain <span class="amp">&amp;</span> Livestock</span> <span class="chain-part"><span class="arrow">→</span> Storable Surplus</span> <span class="chain-part"><span class="arrow">→</span> Property, Hierarchy <span class="amp">&amp;</span> the State</span></a></h5>
+                  <h5 id="natural-perishability-grain-livestock-storable-surplus-property-hierarchy-the-state"><a class="heading-link" href="#natural-perishability-grain-livestock-storable-surplus-property-hierarchy-the-state"><span class="chain-part">Natural Perishability</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Grain <span class="amp">&amp;</span> Livestock</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Storable Surplus</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Property, Hierarchy <span class="amp">&amp;</span> the State</span></a></h5>
                   <p>Before farming, food spoiled and could not be accumulated, which kept bands small, mobile and broadly equal; grain and livestock made a surplus that could be stored, owned and taxed, and with it came private property, hierarchy and the state.</p>
-                  <h5 id="common-land-settled-fields-exclusive-ownership-enclosure"><a class="heading-link" href="#common-land-settled-fields-exclusive-ownership-enclosure"><span class="chain-part">Common Land</span> <span class="chain-part"><span class="arrow">→</span> Settled Fields</span> <span class="chain-part"><span class="arrow">→</span> Exclusive Ownership</span> <span class="chain-part"><span class="arrow">→</span> Enclosure</span></a></h5>
+                  <h5 id="common-land-settled-fields-exclusive-ownership-enclosure"><a class="heading-link" href="#common-land-settled-fields-exclusive-ownership-enclosure"><span class="chain-part">Common Land</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Settled Fields</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Exclusive Ownership</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Enclosure</span></a></h5>
                   <p>Among foragers, land was held in common and used by all; with farming it became private property – owned, inherited and fenced – affording a surplus, power and the protection of the state to the few who held it, and closing it to the many who did not.</p>
                 </div>
               </div>
@@ -2918,9 +2946,9 @@
               <div class="rev-group">
                 <p class="rev-label"><span>Industrial Revolution</span></p>
                 <div class="rev-body">
-                  <h5 id="malthusian-trap-mechanisation-fertiliser-food-outpacing-population-mass-populations"><a class="heading-link" href="#malthusian-trap-mechanisation-fertiliser-food-outpacing-population-mass-populations"><span class="chain-part">Malthusian Trap</span> <span class="chain-part"><span class="arrow">→</span> Mechanisation <span class="amp">&amp;</span> Fertiliser</span> <span class="chain-part"><span class="arrow">→</span> Food Outpacing Population</span> <span class="chain-part"><span class="arrow">→</span> Mass Populations</span></a></h5>
+                  <h5 id="malthusian-trap-mechanisation-fertiliser-food-outpacing-population-mass-populations"><a class="heading-link" href="#malthusian-trap-mechanisation-fertiliser-food-outpacing-population-mass-populations"><span class="chain-part">Malthusian Trap</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Mechanisation <span class="amp">&amp;</span> Fertiliser</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Food Outpacing Population</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Mass Populations</span></a></h5>
                   <p>For most of history, every gain in the food supply was swallowed by population growth, keeping most people near subsistence; mechanised farming, fossil fuels and synthetic fertiliser broke the trap, feeding populations many times larger.</p>
-                  <h5 id="muscle-power-coal-steam-work-beyond-muscle-industrial-production"><a class="heading-link" href="#muscle-power-coal-steam-work-beyond-muscle-industrial-production"><span class="chain-part">Muscle Power</span> <span class="chain-part"><span class="arrow">→</span> Coal <span class="amp">&amp;</span> Steam</span> <span class="chain-part"><span class="arrow">→</span> Work Beyond Muscle</span> <span class="chain-part"><span class="arrow">→</span> Industrial Production</span></a></h5>
+                  <h5 id="muscle-power-coal-steam-mechanised-work-industrial-production"><a class="heading-link" href="#muscle-power-coal-steam-mechanised-work-industrial-production"><span class="chain-part">Muscle Power</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Coal <span class="amp">&amp;</span> Steam</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Mechanised Work</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Industrial Production</span></a></h5>
                   <p>Work was limited by the strength of people and animals and the reach of wind and water; coal and steam released the stored sunlight of millions of years, multiplying the energy at a society’s command.</p>
                 </div>
               </div>
@@ -2928,9 +2956,9 @@
               <div class="rev-group">
                 <p class="rev-label"><span>Digital Revolution</span></p>
                 <div class="rev-body">
-                  <h5 id="physical-distance-networked-computers-instant-connection-global-society"><a class="heading-link" href="#physical-distance-networked-computers-instant-connection-global-society"><span class="chain-part">Physical Distance</span> <span class="chain-part"><span class="arrow">→</span> Networked Computers</span> <span class="chain-part"><span class="arrow">→</span> Instant Connection</span> <span class="chain-part"><span class="arrow">→</span> Global Society</span></a></h5>
+                  <h5 id="physical-distance-networked-computers-instant-connection-global-society"><a class="heading-link" href="#physical-distance-networked-computers-instant-connection-global-society"><span class="chain-part">Physical Distance</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Networked Computers</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Instant Connection</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Global Society</span></a></h5>
                   <p>Communication was bound by the speed of travel and the post; networked computers put anyone in reach of anyone, instantly and across the world.</p>
-                  <h5 id="human-calculation-the-computer-unlimited-calculation-the-ground-for-ai"><a class="heading-link" href="#human-calculation-the-computer-unlimited-calculation-the-ground-for-ai"><span class="chain-part">Human Calculation</span> <span class="chain-part"><span class="arrow">→</span> The Computer</span> <span class="chain-part"><span class="arrow">→</span> Unlimited Calculation</span> <span class="chain-part"><span class="arrow">→</span> The Ground for AI</span></a></h5>
+                  <h5 id="human-calculation-the-computer-unlimited-calculation-the-information-economy"><a class="heading-link" href="#human-calculation-the-computer-unlimited-calculation-the-information-economy"><span class="chain-part">Human Calculation</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;The Computer</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Unlimited Calculation</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;The Information Economy</span></a></h5>
                   <p>What could be calculated, modelled or controlled was limited by the speed of human thought and arithmetic; the computer made calculation effectively unlimited – the ground on which artificial intelligence is built.</p>
                 </div>
               </div>
@@ -2938,9 +2966,9 @@
               <div class="rev-group">
                 <p class="rev-label"><span>Intelligence Revolution</span></p>
                 <div class="rev-body">
-                  <h5 id="human-labour-ai-agents-workerless-cognitive-work-labour-disempowered"><a class="heading-link" href="#human-labour-ai-agents-workerless-cognitive-work-labour-disempowered"><span class="chain-part">Human Labour</span> <span class="chain-part"><span class="arrow">→</span> AI Agents</span> <span class="chain-part"><span class="arrow">→</span> Workerless Cognitive Work</span> <span class="chain-part"><span class="arrow">→</span> Labour Disempowered</span></a></h5>
+                  <h5 id="human-labour-ai-agents-workerless-cognitive-work-labour-disempowered"><a class="heading-link" href="#human-labour-ai-agents-workerless-cognitive-work-labour-disempowered"><span class="chain-part">Human Labour</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;AI Agents</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Workerless Cognitive Work</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Labour Disempowered</span></a></h5>
                   <p>Every economy until now has depended on human labour, physical and cognitive, which has given working people a measure of bargaining power; AI agents able to do cognitive work threaten to lift that constraint, and with it that power.</p>
-                  <h5 id="human-oversight-autonomous-systems-decisions-at-machine-speed-humans-out-of-the-loop"><a class="heading-link" href="#human-oversight-autonomous-systems-decisions-at-machine-speed-humans-out-of-the-loop"><span class="chain-part">Human Oversight</span> <span class="chain-part"><span class="arrow">→</span> Autonomous Systems</span> <span class="chain-part"><span class="arrow">→</span> Decisions at Machine Speed</span> <span class="chain-part"><span class="arrow">→</span> Humans Out of the Loop</span></a></h5>
+                  <h5 id="human-oversight-autonomous-systems-decisions-at-machine-speed-humans-out-of-the-loop"><a class="heading-link" href="#human-oversight-autonomous-systems-decisions-at-machine-speed-humans-out-of-the-loop"><span class="chain-part">Human Oversight</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Autonomous Systems</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Decisions at Machine Speed</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Humans Out of the Loop</span></a></h5>
                   <p>Decisions in war, markets and government were made, or at least checked, by people; autonomous AI systems act faster than any person can follow, removing human judgement from the loop.</p>
                 </div>
               </div>
