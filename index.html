@@ -1814,7 +1814,7 @@
       .article-body {
         /* (the gap from the text to the chevrons and chains: wider where
            the window has room) */
-        --cb-gap: clamp(40px, (100vw - 1280px) * 0.35 + 40px, 128px);
+        --cb-gap: clamp(40px, (100vw - 1280px) * 0.45 + 40px, 160px);
       }
 
       /* (each chain and its paragraph share a row; the chain takes no
@@ -1872,30 +1872,51 @@
         position: relative;
       }
 
-      .article-body .rev-body:has(> h5 .chain-row) > h5 + p::before {
+      .article-body .rev-body:has(> h5 .chain-row) > h5 + p > .pair-bracket {
         content: '';
         position: absolute;
         top: 0.3em;
         bottom: 0.3em;
         width: 7px;
         border: 1.2px solid var(--muted);
-        pointer-events: none;
+        cursor: pointer;
         transition: border-color 0.25s ease;
       }
 
-      .article-body .rev-body:has(> h5 .chain-row) > h5:nth-of-type(odd) + p::before {
+      .article-body .rev-body:has(> h5 .chain-row) > h5:nth-of-type(odd) + p > .pair-bracket {
         right: calc(100% + var(--cb-gap) / 2 - 4px);
         border-right: none;
       }
 
-      .article-body .rev-body:has(> h5 .chain-row) > h5:nth-of-type(even) + p::before {
+      .article-body .rev-body:has(> h5 .chain-row) > h5:nth-of-type(even) + p > .pair-bracket {
         left: calc(100% + var(--cb-gap) / 2 - 4px);
         border-left: none;
       }
 
-      .article-body .rev-body:has(> h5 .chain-row) > h5:hover + p::before,
-      .article-body .rev-body:has(> h5 .chain-row) > h5 + p.has-focus::before {
+      .article-body .rev-body:has(> h5 .chain-row) > h5:hover + p > .pair-bracket,
+      .article-body .rev-body:has(> h5 .chain-row) > h5 + p.has-focus > .pair-bracket,
+      .article-body .rev-body:has(> h5 .chain-row) > h5 + p.is-pair > .pair-bracket {
         border-color: var(--canvas-ink);
+      }
+
+      /* (a wider target round the bracket's line) */
+      .article-body .pair-bracket::after {
+        content: '';
+        position: absolute;
+        top: -6px;
+        bottom: -6px;
+        left: -14px;
+        right: -14px;
+      }
+
+      /* pointing at a bracket brings its pair into focus, the rest of the
+         band's text fading */
+      .article-body .cbat-band :is(.rev-body > h5, .rev-body > p, .rev-intro, .rev-label, .see-also) {
+        transition: opacity 0.25s ease;
+      }
+
+      .article-body .cbat-band.pair-focus :is(.rev-body > h5, .rev-body > p, .rev-intro, .rev-label, .see-also):not(.is-pair) {
+        opacity: 0.3;
       }
 
       /* (the pairs follow their group's introduction as any paragraph
@@ -4614,6 +4635,21 @@
         var steps = row.querySelectorAll('.chain-step'), sents = p.querySelectorAll('.part-sent');
         if (steps.length !== 4 || sents.length !== 4) return;
         var pair = { row: row, p: p, steps: steps, sents: sents, current: -1 };
+        // the square bracket beside the paragraph (on wider windows):
+        // pointing at it brings the pair into focus
+        var br = document.createElement('span');
+        br.className = 'pair-bracket';
+        br.setAttribute('aria-hidden', 'true');
+        p.insertBefore(br, p.firstChild);
+        var band = p.closest('.cbat-band');
+        br.addEventListener('pointerenter', function () {
+          if (band) band.classList.add('pair-focus');
+          h.classList.add('is-pair'); p.classList.add('is-pair');
+        });
+        br.addEventListener('pointerleave', function () {
+          if (band) band.classList.remove('pair-focus');
+          h.classList.remove('is-pair'); p.classList.remove('is-pair');
+        });
         pairs.push(pair);
         [steps, sents].forEach(function (list) {
           for (var i = 0; i < list.length; i++) (function (i, el) {
