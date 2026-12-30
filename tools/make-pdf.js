@@ -88,7 +88,7 @@ const CSS = `
   .framework-grid .arrow { top: -3.5pt; font-size: 1.4em; }
   .framework-col h5 { margin: 0 0 7pt; }
   .framework-col p { margin: 0; font-size: 0.82em; line-height: 1.4; }
-  .rev-body > h5 { line-height: 1.45; margin-top: 20pt; margin-bottom: 11pt; }
+  .rev-body > h5 { line-height: 1.45; margin-top: 30pt; margin-bottom: 11pt; }
   .rev-body > h5:first-child { margin-top: 0; }
   p.forthcoming { margin: 26pt 0 22pt; line-height: 1; text-align: center; }
   .rev-group + hr { margin: 30pt 0 0; }
