@@ -1419,39 +1419,28 @@
       color: var(--link-blue);
     }
 
-    /* a group (one revolution's pairs): set in, with the revolution's name
-       running up the left side, the full height of the group, beside a rule */
+    /* a group (the framework, or one revolution's pairs): its name as a
+       header, then a paragraph introducing it, then its pairs */
     .rev-group {
-      display: grid;
-      grid-template-columns: 58px minmax(0, 1fr);
-      column-gap: 26px;
       max-width: 760px;
-      margin: 60px 0 0;
-    }
-
-    .rev-label {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0;
-      /* (room between the name and the rule) */
-      padding-right: 22px;
-      border-right: 2px solid currentColor;
+      margin: 64px 0 0;
     }
 
     .article-body p.rev-label {
-      margin: 0;
+      margin: 0 0 14px;
+      line-height: 1.2;
     }
 
     .rev-label span {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      white-space: nowrap;
       font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 17px;
+      font-size: 22px;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       color: var(--canvas-ink);
+    }
+
+    .article-body p.rev-intro {
+      margin: 0 0 34px;
     }
 
     /* a label for what is still to come, set like the WIP tag */
@@ -1510,9 +1499,6 @@
 
     /* the framework drawn once, above its group, in line with the group's text */
     .article-body .chain-diagram {
-      display: grid;
-      grid-template-columns: 58px minmax(0, 1fr);
-      column-gap: 26px;
       max-width: 760px;
       margin: 64px 0 56px;
     }
@@ -1521,9 +1507,6 @@
       margin-top: 22px;
     }
 
-    .chain-diagram-body {
-      grid-column: 2;
-    }
 
     .chain-diagram svg {
       display: block;
@@ -1684,16 +1667,6 @@
     }
 
     @media (max-width: 600px) {
-      .article-body .chain-diagram {
-        grid-template-columns: 40px minmax(0, 1fr);
-        column-gap: 16px;
-      }
-
-      /* (on a phone the drawing takes the full width, so its labels fit) */
-      .chain-diagram-body {
-        grid-column: 1 / -1;
-      }
-
       /* (on a phone the terms stack, one to a line, each arrow before its
          term) */
       .article-body :is(.chain-row, .framework-grid) {
@@ -1740,9 +1713,8 @@
     }
 
     @media (max-width: 600px) {
-      .rev-group {
-        grid-template-columns: 40px minmax(0, 1fr);
-        column-gap: 16px;
+      .rev-label span {
+        font-size: 19px;
       }
     }
 
@@ -3154,26 +3126,26 @@
                     <defs><pattern id="chain-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
                     <line class="ghost" x1="176" y1="27" x2="740" y2="27"/>
                     <g class="chain-stage" data-stage="0">
-                      <rect class="hit" x="0" y="-12" width="190" height="72"/>
+                      <rect class="hit" fill="transparent" x="0" y="-12" width="190" height="72"/>
                       <rect class="ceiling" x="0" y="22" width="176" height="10"/>
                       <line x1="0" y1="42" x2="156" y2="42"/>
                       <path class="head" d="M144,36 L156,42 L144,48"/>
                     </g>
                     <g class="chain-stage" data-stage="1">
-                      <rect class="hit" x="190" y="-12" width="190" height="72"/>
+                      <rect class="hit" fill="transparent" x="190" y="-12" width="190" height="72"/>
                       <path d="M156,42 C192,42 184,12 214,12"/>
                       <line x1="214" y1="12" x2="380" y2="12"/>
                       <path class="head" d="M368,6 L380,12 L368,18"/>
                     </g>
                     <g class="chain-stage" data-stage="2">
-                      <rect class="hit" x="380" y="-12" width="190" height="72"/>
+                      <rect class="hit" fill="transparent" x="380" y="-12" width="190" height="72"/>
                       <polygon class="cone" points="380,12 550,2 550,22"/>
                       <line x1="380" y1="12" x2="550" y2="2"/>
                       <line class="faint" x1="380" y1="12" x2="550" y2="22"/>
                       <path class="head" d="M538,-4 L550,2 L538,8"/>
                     </g>
                     <g class="chain-stage" data-stage="3">
-                      <rect class="hit" x="570" y="-12" width="190" height="72"/>
+                      <rect class="hit" fill="transparent" x="570" y="-12" width="190" height="72"/>
                       <line class="bold" x1="550" y1="2" x2="748" y2="2"/>
                       <path class="bold" d="M740,-4 L752,2 L740,8"/>
                     </g>
@@ -3182,6 +3154,7 @@
               </div>
               <div class="rev-group">
                 <p class="rev-label"><span>Framework</span></p>
+                <p class="rev-intro">Each technological transition can be read as a sequence of four moments: a limit, a way around it, what that opens up, and what follows from it.</p>
                 <div class="rev-body">
                   <div class="framework-grid">
                     <div class="framework-col">
@@ -3209,6 +3182,7 @@
 
               <div class="rev-group">
                 <p class="rev-label"><span>Agricultural Revolution</span></p>
+                <p class="rev-intro">From around 10,000 BCE, the domestication of plants and animals turned foragers into farmers, settling populations on the land and making possible the first surpluses, towns and states.</p>
                 <div class="rev-body">
                   <h5 id="natural-perishability-grain-livestock-storable-surplus-property-hierarchy-the-state"><a class="heading-link" href="#natural-perishability-grain-livestock-storable-surplus-property-hierarchy-the-state"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Natural Perishability</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">Grain <span class="amp">&amp;</span> Livestock</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Storable Surplus</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Property, Hierarchy <span class="amp">&amp;</span> the State</span></span></span></span></a></h5>
                   <p>Before farming, food spoiled and could not be accumulated, which kept bands small, mobile and broadly equal; grain and livestock made a surplus that could be stored, owned and taxed, and with it came private property, hierarchy and the state.</p>
@@ -3219,6 +3193,7 @@
 
               <div class="rev-group">
                 <p class="rev-label"><span>Industrial Revolution</span></p>
+                <p class="rev-intro">From the late eighteenth century, fossil fuels and machines replaced muscle as the main source of work, lifting the ceiling on both food and production.</p>
                 <div class="rev-body">
                   <h5 id="malthusian-trap-mechanisation-fertiliser-food-outpacing-population-mass-populations"><a class="heading-link" href="#malthusian-trap-mechanisation-fertiliser-food-outpacing-population-mass-populations"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Malthusian Trap</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">Mechanisation <span class="amp">&amp;</span> Fertiliser</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Food Outpacing Population</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Mass Populations</span></span></span></span></a></h5>
                   <p>For most of history, every gain in the food supply was swallowed by population growth, keeping most people near subsistence; mechanised farming, fossil fuels and synthetic fertiliser broke the trap, feeding populations many times larger.</p>
@@ -3229,6 +3204,7 @@
 
               <div class="rev-group">
                 <p class="rev-label"><span>Digital Revolution</span></p>
+                <p class="rev-intro">From the mid-twentieth century, electronic computers and their networks carried information at the speed of light, collapsing both the distance between people and the time it takes to calculate.</p>
                 <div class="rev-body">
                   <h5 id="physical-distance-networked-computers-instant-communication-global-society"><a class="heading-link" href="#physical-distance-networked-computers-instant-communication-global-society"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Physical Distance</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">Networked Computers</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Instant Communication</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Global Society</span></span></span></span></a></h5>
                   <p>Communication was bound by the speed of travel and the post; networked computers put anyone in reach of anyone, instantly and across the world.</p>
@@ -3239,6 +3215,7 @@
 
               <div class="rev-group">
                 <p class="rev-label"><span>Intelligence Revolution</span></p>
+                <p class="rev-intro">Now under way, machines that can reason and act are beginning to take on cognitive work itself, and with it decisions once reserved for people.</p>
                 <div class="rev-body">
                   <h5 id="human-labour-ai-agents-workerless-cognitive-work-labour-disempowered"><a class="heading-link" href="#human-labour-ai-agents-workerless-cognitive-work-labour-disempowered"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Human Labour</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">AI Agents</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Workerless Cognitive Work</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Labour Disempowered</span></span></span></span></a></h5>
                   <p>Every economy until now has depended on human labour, physical and cognitive, which has given working people a measure of bargaining power; AI agents able to do cognitive work threaten to lift that constraint, and with it that power.</p>
