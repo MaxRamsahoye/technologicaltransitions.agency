@@ -1422,8 +1422,11 @@
     /* a group (the framework, or one revolution's pairs): its name as a
        header, then a paragraph introducing it, then its pairs */
     .rev-group {
+      box-sizing: border-box;
       max-width: 760px;
       margin: 64px 0 0;
+      padding-left: 32px;
+      border-left: 1.5px solid color-mix(in srgb, currentColor 30%, transparent);
     }
 
     .article-body p.rev-label {
@@ -1440,7 +1443,7 @@
     }
 
     .article-body p.rev-intro {
-      margin: 0 0 34px;
+      margin: 0 0 46px;
     }
 
     /* a label for what is still to come, set like the WIP tag */
@@ -1494,11 +1497,18 @@
 
     .article-body .rev-body h5 {
       line-height: 1.5;
-      margin-bottom: 16px;
+      margin-top: 56px;
+      margin-bottom: 26px;
+    }
+
+    .article-body .rev-body > h5:first-child {
+      margin-top: 0;
     }
 
     /* the framework drawn once, above its group, in line with the group's text */
     .article-body .chain-diagram {
+      box-sizing: border-box;
+      padding-left: 33.5px;
       max-width: 760px;
       margin: 64px 0 56px;
     }
@@ -1715,6 +1725,14 @@
     @media (max-width: 600px) {
       .rev-label span {
         font-size: 19px;
+      }
+
+      .rev-group {
+        padding-left: 18px;
+      }
+
+      .article-body .chain-diagram {
+        padding-left: 19.5px;
       }
     }
 
