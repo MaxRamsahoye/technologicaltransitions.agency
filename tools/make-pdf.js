@@ -52,6 +52,7 @@ const CSS = `
   h4, h5 { margin: 16pt 0 5pt; font-size: 13.5pt; font-weight: 600; break-after: avoid; }
   /* a heading within a subsection (Constraint → Affordance), small and in Inter */
   h4 { margin: 20pt 0 7pt; font-family: 'Inter', sans-serif; font-size: 13pt; }
+  h4:has(.chain-part) { font-size: 16pt; font-weight: 700; letter-spacing: 0; line-height: 1.25; }
   h5 { margin: 14pt 0 3pt; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10.5pt; }
   .arrow { display: inline-block; margin: 0 0.14em; font-size: 2.1em; line-height: 0; vertical-align: -0.12em; -webkit-text-stroke: 0.3pt currentColor; }
   /* a quotation, set in beside a thin rule */
@@ -61,10 +62,10 @@ const CSS = `
   p.see-also { margin: 10pt 0 20pt; font-family: 'Inter', sans-serif; font-size: 9pt; color: #777; }
   p.see-also a { color: #1a3a9c; }
   /* a revolution's pairs, set in, its name running up the left beside a rule */
-  .rev-group { margin: 26pt 0 0; padding-left: 14pt; border-left: 0.75pt solid #bbb; }
+  .rev-group { margin: 26pt 0 0 34pt; padding-left: 14pt; border-left: 0.75pt solid #bbb; }
   .see-also + .rev-group { margin-top: 0; }
   .chain-part { white-space: nowrap; }
-  .chain-diagram { box-sizing: border-box; padding-left: 14.75pt; margin: 18pt 0 22pt; break-inside: avoid; break-after: avoid; }
+  .chain-diagram { box-sizing: border-box; padding-left: 48.75pt; margin: 40pt 0 30pt; break-inside: avoid; break-after: avoid; }
   .chain-diagram svg { display: block; width: 100%; height: 26pt; overflow: visible; color: #000; }
   .chain-diagram line, .chain-diagram path { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
   .chain-diagram .bold { stroke-width: 1.7; }
@@ -93,7 +94,8 @@ const CSS = `
   .rev-group + hr { margin: 30pt 0 0; }
   hr + p.forthcoming { margin-top: 16pt; }
   p.forthcoming span { display: inline-block; padding: 3pt 9pt 3.5pt; border: 0.75pt solid #888; border-radius: 99pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
-  .rev-label { margin: 0 0 6pt; line-height: 1.2; break-after: avoid; }
+  .rev-label { position: relative; margin: 0 0 6pt; line-height: 1.2; break-after: avoid; }
+  .rev-label .rev-mark { position: absolute; right: calc(100% + 14pt + 0.75pt + 9pt); top: 0; white-space: nowrap; letter-spacing: 0.04em; color: #888; }
   .rev-label span { font-family: 'IBM Plex Sans', sans-serif; font-size: 13pt; font-weight: 600; letter-spacing: 0.01em; color: #000; }
   .rev-intro { margin: 0 0 18pt; break-after: avoid; }
   .rev-body > :first-child { margin-top: 0; }
