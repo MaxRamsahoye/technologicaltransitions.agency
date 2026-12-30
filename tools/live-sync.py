@@ -230,7 +230,16 @@ def emit(items, I, in_group=False):
             # a pointer to elsewhere on the site, set apart from the text
             out.append(I + '<p class="see-also">%s</p>' % inline(v))
         else:
-            out.append(I + '<p>%s</p>' % inline(v))
+            body = inline(v)
+            # (a pair's paragraph, a sentence for each part of the heading
+            # above it: each sentence marked, to be brought into focus with
+            # its part)
+            prev = items[j - 1] if j else None
+            if in_group and prev and prev[0] == 'h' and len(prev[1][2].split(' → ')) == 4:
+                sents = re.split(r'(?<=[.!?])\s+(?=[A-Z])', body)
+                if len(sents) == 4:
+                    body = ' '.join('<span class="part-sent">%s</span>' % x for x in sents)
+            out.append(I + '<p>%s</p>' % body)
         j += 1
     return out
 

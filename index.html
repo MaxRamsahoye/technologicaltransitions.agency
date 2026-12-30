@@ -1597,6 +1597,28 @@
       opacity: 0.3;
     }
 
+    /* a pair: pointing at a part of its heading brings the sentence on
+       it into focus, and pointing at a sentence its part */
+    .article-body .part-sent,
+    .article-body .chain-row .chain-step {
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .article-body p.has-focus .part-sent:not(.is-focus),
+    .article-body .chain-row.has-focus .chain-step:not(.is-focus) {
+      opacity: 0.3;
+    }
+
+    /* (the pair's heading is pointed at for its parts, so it drops the
+       underline other headings take on hover) */
+    .article-body .heading-link:has(.chain-row):hover {
+      text-decoration: none;
+    }
+
+    .article-body .chain-row .chain-step.is-focus .chain-term {
+      color: var(--link-blue);
+    }
+
     .article-body .framework-col.is-focus h5 {
       color: var(--link-blue);
     }
@@ -3230,9 +3252,9 @@
                 <p class="rev-intro">From around 10,000 BCE, the domestication of plants and animals turned foragers into farmers, settling populations on the land and making possible the first surpluses, towns and states.</p>
                 <div class="rev-body">
                   <h5 id="natural-perishability-grain-livestock-storable-surplus-property-hierarchy-the-state"><a class="heading-link" href="#natural-perishability-grain-livestock-storable-surplus-property-hierarchy-the-state"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Natural Perishability</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">Grain <span class="amp">&amp;</span> Livestock</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Storable Surplus</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Property, Hierarchy <span class="amp">&amp;</span> the State</span></span></span></span></a></h5>
-                  <p>Before farming, food spoiled and could not be accumulated, which kept bands small, mobile and broadly equal. The domestication of grain and livestock produced food that could be kept. A surplus could now be stored, owned and taxed. With it came private property, hierarchy and the state.</p>
+                  <p><span class="part-sent">Before farming, food spoiled and could not be accumulated, so foraging bands lived from day to day, and stayed small, mobile and broadly equal.</span> <span class="part-sent">The domestication of grain and livestock changed this, giving people food that could be harvested in bulk and kept through the year.</span> <span class="part-sent">For the first time, a surplus could be stored, and so also owned, traded and taxed by those who controlled it.</span> <span class="part-sent">From that surplus grew private property, a hierarchy of those who held it over those who did not, and the state to defend and administer it.</span></p>
                   <h5 id="common-land-settled-fields-exclusive-ownership-enclosed-property"><a class="heading-link" href="#common-land-settled-fields-exclusive-ownership-enclosed-property"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Common Land</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">Settled Fields</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Exclusive Ownership</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Enclosed Property</span></span></span></span></a></h5>
-                  <p>Among foragers, land was held in common and used by all. Farming tied people to settled fields, worked year after year. Land could now be owned, inherited and fenced, affording a surplus, power and the protection of the state to the few who held it. Enclosed as property, it was closed to the many who did not.</p>
+                  <p><span class="part-sent">Among foragers, land was held in common, and its plants and game were open to all who lived on it.</span> <span class="part-sent">With farming, people settled on fields that they cleared, worked and returned to year after year, tying each family to a particular plot.</span> <span class="part-sent">Land could now be held exclusively – owned, inherited and fenced – affording a surplus, power and the protection of the state to the few who held it.</span> <span class="part-sent">Enclosed as property, it was closed to the many who did not, dividing societies into those who owned the land and those who worked it for them.</span></p>
                 </div>
               </div>
 
@@ -3241,9 +3263,9 @@
                 <p class="rev-intro">From the late eighteenth century, fossil fuels and machines replaced muscle as the main source of work, lifting the ceiling on both food and production.</p>
                 <div class="rev-body">
                   <h5 id="malthusian-trap-mechanisation-fertiliser-food-outpacing-population-mass-populations"><a class="heading-link" href="#malthusian-trap-mechanisation-fertiliser-food-outpacing-population-mass-populations"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Malthusian Trap</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">Mechanisation <span class="amp">&amp;</span> Fertiliser</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Food Outpacing Population</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Mass Populations</span></span></span></span></a></h5>
-                  <p>For most of history, every gain in the food supply was swallowed by population growth, keeping most people near subsistence. Mechanised farming, fossil fuels and synthetic fertiliser multiplied the yield of the land. For the first time, the food supply grew faster than the population. Populations grew many times larger, and moved off the land into the cities.</p>
+                  <p><span class="part-sent">For most of history, every gain in the food supply was soon swallowed by population growth, keeping most people close to subsistence.</span> <span class="part-sent">Mechanised farming, powered by fossil fuels and fed with synthetic fertiliser, multiplied what the same land could yield.</span> <span class="part-sent">For the first time, the food supply could grow faster than the population, and go on growing.</span> <span class="part-sent">Populations grew many times larger than any before them, and moved off the land and into the cities to work in the new industries.</span></p>
                   <h5 id="muscle-power-fossil-energy-steam-power-mechanised-work-industrial-production"><a class="heading-link" href="#muscle-power-fossil-energy-steam-power-mechanised-work-industrial-production"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Muscle Power</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">Fossil Energy × Steam Power</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Mechanised Work</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Industrial Production</span></span></span></span></a></h5>
-                  <p>Work was limited by the strength of people and animals and the reach of wind and water. Coal and steam released the stored sunlight of millions of years. Machines could now do work far beyond any muscle, multiplying the energy at a society’s command. Production moved into the factory, remaking work, the city and class.</p>
+                  <p><span class="part-sent">Work was limited by the strength of people and animals, and by the reach of wind and water where they could be harnessed.</span> <span class="part-sent">Coal and the steam engine released the stored sunlight of millions of years, turning it into motion wherever it was needed.</span> <span class="part-sent">Machines could now do work far beyond the power of any muscle, multiplying the energy at a society’s command.</span> <span class="part-sent">Production moved from the home and the workshop into the factory, remaking the nature of work, the shape of the city and the structure of class.</span></p>
                 </div>
               </div>
 
@@ -3252,9 +3274,9 @@
                 <p class="rev-intro">From the mid-twentieth century, electronic computers and their networks carried information at the speed of light, collapsing both the distance between people and the time it takes to calculate.</p>
                 <div class="rev-body">
                   <h5 id="physical-distance-networked-computers-instant-communication-global-society"><a class="heading-link" href="#physical-distance-networked-computers-instant-communication-global-society"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Physical Distance</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">Networked Computers</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Instant Communication</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Global Society</span></span></span></span></a></h5>
-                  <p>Communication was bound by the speed of travel and the post. Networked computers linked people and machines across the world. Anyone could now reach anyone, instantly. Societies were drawn together into a single global society of shared markets, media and culture.</p>
+                  <p><span class="part-sent">Communication was bound by the speed of travel, so that news, letters and orders moved only as fast as a messenger, a ship or the post.</span> <span class="part-sent">Networked computers connected people and machines across the world, carrying messages as signals rather than as objects.</span> <span class="part-sent">Anyone could now reach anyone, instantly and at almost no cost, wherever they were.</span> <span class="part-sent">Societies once separated by distance were drawn into a single global society, with shared markets, media and culture.</span></p>
                   <h5 id="human-calculation-the-computer-machine-computation-the-information-economy"><a class="heading-link" href="#human-calculation-the-computer-machine-computation-the-information-economy"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Human Calculation</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">The Computer</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Machine Computation</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">The Information Economy</span></span></span></span></a></h5>
-                  <p>What could be calculated, modelled or controlled was limited by the speed of human thought and arithmetic. The computer carried out calculation electronically, at speeds no person could match. Computation became effectively unlimited – the ground on which artificial intelligence is built. Information became the central resource of the economy.</p>
+                  <p><span class="part-sent">What could be calculated, modelled or controlled was limited by the speed of human thought and the labour of arithmetic by hand.</span> <span class="part-sent">The computer carried out calculation electronically, at speeds and on scales that no person, or team of people, could match.</span> <span class="part-sent">Computation became, in effect, unlimited – the ground on which artificial intelligence would later be built.</span> <span class="part-sent">Information became the central resource of the economy, as industry after industry was reorganised around its collection, processing and sale.</span></p>
                 </div>
               </div>
 
@@ -3263,9 +3285,9 @@
                 <p class="rev-intro">Now under way, machines that can reason and act are beginning to take on cognitive work itself, and with it decisions once reserved for people.</p>
                 <div class="rev-body">
                   <h5 id="human-labour-ai-agents-workerless-cognitive-work-labour-disempowered"><a class="heading-link" href="#human-labour-ai-agents-workerless-cognitive-work-labour-disempowered"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Human Labour</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">AI Agents</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Workerless Cognitive Work</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Labour Disempowered</span></span></span></span></a></h5>
-                  <p>Every economy until now has depended on human labour, physical and cognitive, which has given working people a measure of bargaining power. AI agents are able to carry out cognitive work themselves. Cognitive work can now be done without workers. As their labour ceases to be needed, working people lose the power it gave them.</p>
+                  <p><span class="part-sent">Every economy until now has depended on human labour, physical and cognitive, and that dependence has given working people a measure of bargaining power.</span> <span class="part-sent">AI agents are now able to carry out cognitive work themselves, planning, writing, analysing and acting with little or no human direction.</span> <span class="part-sent">Work that once required people can then be done without them, at a scale limited only by computing power.</span> <span class="part-sent">As their labour ceases to be needed, working people stand to lose the bargaining power it gave them, and with it their hold on the political economy.</span></p>
                   <h5 id="human-oversight-autonomous-systems-decisions-at-machine-speed-humans-out-of-the-loop"><a class="heading-link" href="#human-oversight-autonomous-systems-decisions-at-machine-speed-humans-out-of-the-loop"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Human Oversight</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">Autonomous Systems</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Decisions at Machine Speed</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Humans Out of the Loop</span></span></span></span></a></h5>
-                  <p>Decisions in war, markets and government were made, or at least checked, by people. Autonomous AI systems act on their own. Decisions are now made faster than any person can follow. Human judgement is removed from the loop.</p>
+                  <p><span class="part-sent">Decisions in war, markets and government have always been made, or at least checked, by people.</span> <span class="part-sent">Autonomous AI systems are able to perceive, decide and act on their own, without waiting for human approval.</span> <span class="part-sent">Decisions can now be made at machine speed, faster than any person can follow, let alone review.</span> <span class="part-sent">Human judgement is progressively removed from the loop, as those who keep it there are outpaced by those who do not.</span></p>
                 </div>
               </div>
 
@@ -4290,6 +4312,47 @@
       // (a tap anywhere else clears it)
       document.addEventListener('click', function (e) {
         if (current >= 0 && !e.target.closest('.chain-stage, .framework-col')) focus(-1);
+      });
+    })();
+
+    // and each pair's heading linked to its paragraph: pointing at a part
+    // (constraint, bypass, affordance or transition) brings its sentence
+    // into focus, pointing at a sentence its part; tapping a sentence does
+    // the same, and tapping anywhere else clears it
+    (function () {
+      var pairs = [];
+      document.querySelectorAll('.rev-body h5 .chain-row').forEach(function (row) {
+        var h = row.closest('h5'), p = h.nextElementSibling;
+        if (!p || p.tagName !== 'P') return;
+        var steps = row.querySelectorAll('.chain-step'), sents = p.querySelectorAll('.part-sent');
+        if (steps.length !== 4 || sents.length !== 4) return;
+        var pair = { row: row, p: p, steps: steps, sents: sents, current: -1 };
+        pairs.push(pair);
+        [steps, sents].forEach(function (list) {
+          for (var i = 0; i < list.length; i++) (function (i, el) {
+            el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') focus(pair, i); });
+            el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') focus(pair, -1); });
+          })(i, list[i]);
+        });
+        for (var i = 0; i < sents.length; i++) (function (i, el) {
+          el.addEventListener('click', function (e) {
+            if (e.target.closest('a')) return;
+            focus(pair, pair.current === i ? -1 : i);
+          });
+        })(i, sents[i]);
+      });
+      function focus(pair, n) {
+        if (n === pair.current) return;
+        pair.current = n;
+        [pair.row, pair.p].forEach(function (el) { el.classList.toggle('has-focus', n >= 0); });
+        [pair.steps, pair.sents].forEach(function (list) {
+          for (var i = 0; i < list.length; i++) list[i].classList.toggle('is-focus', i === n);
+        });
+      }
+      document.addEventListener('click', function (e) {
+        pairs.forEach(function (pair) {
+          if (pair.current >= 0 && !pair.p.contains(e.target)) focus(pair, -1);
+        });
       });
     })();
   </script>
