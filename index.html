@@ -1804,13 +1804,19 @@
        chevrons), the next on the right, and so on, the paragraphs spaced as
        any others */
     @media (min-width: 1280px) {
+      .article-body {
+        /* (the gap from the text to the chevrons and chains: wider where
+           the window has room) */
+        --cb-gap: clamp(40px, (100vw - 1280px) / 2 + 40px, 80px);
+      }
+
       .article-body .rev-body:has(> h5 .chain-row) {
         position: relative;
       }
 
       .article-body .rev-body:has(> h5 .chain-row) > h5 {
         position: absolute;
-        right: calc(100% + 40px);
+        right: calc(100% + var(--cb-gap));
         width: max-content;
         margin: 0;
         text-align: right;
@@ -1818,7 +1824,7 @@
 
       .article-body .rev-body:has(> h5 .chain-row) > h5:nth-of-type(even) {
         right: auto;
-        left: calc(100% + 40px);
+        left: calc(100% + var(--cb-gap));
         text-align: left;
       }
 
@@ -1842,7 +1848,7 @@
 
       /* the groups' chevrons in the same column, as far from the text */
       .rev-label .rev-mark {
-        right: calc(100% + 40px);
+        right: calc(100% + var(--cb-gap));
       }
 
       .article-body .rev-body > h5 .chain-row {
