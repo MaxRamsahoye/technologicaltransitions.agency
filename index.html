@@ -1799,26 +1799,40 @@
       margin-top: 0;
     }
 
-    /* wider windows: each pair's chain stands upright in the margin to the
-       left of its paragraph, in the column of the groups' chevrons */
+    /* wider windows: each pair's chain stands upright in a margin beside its
+       paragraph, the first on the left (in the column of the groups'
+       chevrons), the next on the right, and so on, the paragraphs spaced as
+       any others */
     @media (min-width: 1280px) {
       .article-body .rev-body:has(> h5 .chain-row) {
-        display: grid;
-        grid-template-columns: 0 minmax(0, 1fr);
-        column-gap: 40px;
-        row-gap: 84px;
-        margin-left: -40px;
-        align-items: start;
+        position: relative;
       }
 
-      /* (as wide as its longest term, each term on one line, reaching left
-         from the column's edge) */
       .article-body .rev-body:has(> h5 .chain-row) > h5 {
-        grid-column: 1;
-        justify-self: end;
+        position: absolute;
+        right: calc(100% + 40px);
         width: max-content;
         margin: 0;
         text-align: right;
+      }
+
+      .article-body .rev-body:has(> h5 .chain-row) > h5:nth-of-type(even) {
+        right: auto;
+        left: calc(100% + 40px);
+        text-align: left;
+      }
+
+      .article-body .rev-body:has(> h5 .chain-row) > p {
+        margin: 15px 0 0;
+      }
+
+      .article-body .rev-body:has(> h5 .chain-row) > h5:first-child + p {
+        margin-top: 0;
+      }
+
+      /* (and each starts level with its paragraph) */
+      .article-body .rev-body:has(> h5 .chain-row) > h5:not(:first-child) {
+        margin-top: 15px;
       }
 
       .article-body .rev-body > h5 .chain-term,
@@ -1829,11 +1843,6 @@
       /* the groups' chevrons in the same column, as far from the text */
       .rev-label .rev-mark {
         right: calc(100% + 40px);
-      }
-
-      .article-body .rev-body:has(> h5 .chain-row) > p {
-        grid-column: 2;
-        margin: 0;
       }
 
       .article-body .rev-body > h5 .chain-row {
@@ -1852,6 +1861,10 @@
 
       .article-body .rev-body > h5 .chain-step {
         align-items: flex-end;
+      }
+
+      .article-body .rev-body > h5:nth-of-type(even) :is(.chain-row, .chain-link, .chain-step) {
+        align-items: flex-start;
       }
 
       /* (each arrow points down, to the next part, above it) */
