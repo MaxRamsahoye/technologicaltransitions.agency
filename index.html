@@ -1076,6 +1076,20 @@
       border-bottom-color: var(--canvas-ink);
     }
 
+    /* over a band: in the band's own (light) colours */
+    body.toc-on-band .toc {
+      --canvas-ink: var(--inverse-ink);
+      --canvas-accent: var(--inverse-ink);
+      --muted: color-mix(in srgb, var(--inverse-ink) 55%, transparent);
+    }
+
+    .toc .toc-label,
+    .toc li::before,
+    .toc a,
+    .toc-upcoming {
+      transition: color 0.3s ease;
+    }
+
     .main-area {
       grid-column: 2;
     }
@@ -3563,6 +3577,21 @@
         return e;
       }
       var tocNav = document.querySelector('.toc');
+      // the contents in the bands' colours while a band is behind most of it
+      (function () {
+        var bands = document.querySelectorAll('#overview, .in-band');
+        function onBand() {
+          var t = tocNav.getBoundingClientRect(), h = Math.max(1, t.height), on = false;
+          Array.prototype.forEach.call(bands, function (b) {
+            var r = b.getBoundingClientRect();
+            if (Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top) > h / 2) on = true;
+          });
+          document.body.classList.toggle('toc-on-band', on);
+        }
+        window.addEventListener('scroll', onBand, { passive: true });
+        window.addEventListener('resize', onBand);
+        onBand();
+      })();
       var tocList = tocNav.querySelector('ol');
       var tocItemCount = 0;
       document.querySelectorAll('.article-body > section[id]:not([data-toc="off"])').forEach(function (section) {
