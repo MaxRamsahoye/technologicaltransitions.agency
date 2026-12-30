@@ -1785,6 +1785,60 @@
       margin-top: 0;
     }
 
+    /* wider windows: each pair's chain stands upright in the margin to the
+       left of its paragraph, in the column of the groups' chevrons */
+    @media (min-width: 1200px) {
+      .article-body .rev-body:has(> h5 .chain-row) {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        column-gap: 18px;
+        row-gap: 84px;
+        margin-left: -218px;
+        align-items: start;
+      }
+
+      .article-body .rev-body:has(> h5 .chain-row) > h5 {
+        grid-column: 1;
+        margin: 0;
+        text-align: right;
+      }
+
+      .article-body .rev-body:has(> h5 .chain-row) > p {
+        grid-column: 2;
+        margin: 0;
+      }
+
+      .article-body .rev-body > h5 .chain-row {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+        font-size: 0.82em;
+      }
+
+      .article-body .rev-body > h5 .chain-link {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .article-body .rev-body > h5 .chain-step {
+        align-items: flex-end;
+      }
+
+      /* (each arrow points down, to the next part, above it) */
+      .article-body .rev-body > h5 .chain-row .arrow {
+        position: static;
+        display: block;
+        margin: 0 0 4px;
+        font-size: 1.3em;
+        transform: rotate(90deg);
+        transform-origin: center;
+        width: 1em;
+        text-align: center;
+      }
+    }
+
     .rev-body > :first-child {
       margin-top: 0;
     }
