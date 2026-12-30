@@ -4617,6 +4617,41 @@
       }
       link(stages);
       link(cols);
+      // the first time the drawing comes into view, it steps through its
+      // four stages in turn, then clears; any pointing or tapping stops it
+      var tour = null, touring = false;
+      function stopTour() {
+        if (!touring) return;
+        touring = false;
+        clearTimeout(tour);
+      }
+      function startTour() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        touring = true;
+        var i = 0;
+        (function step() {
+          if (!touring) return;
+          if (i < stages.length) {
+            focus(i++);
+            tour = setTimeout(step, 1300);
+          } else {
+            focus(-1);
+            touring = false;
+          }
+        })();
+      }
+      [diagram, grid].forEach(function (el) {
+        el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && touring) { stopTour(); focus(-1); } });
+        el.addEventListener('pointerdown', stopTour);
+      });
+      if ('IntersectionObserver' in window) {
+        var seen = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (e) { return e.isIntersecting; })) return;
+          seen.disconnect();
+          setTimeout(startTour, 500);
+        }, { rootMargin: '0px 0px -25% 0px', threshold: 1 });
+        seen.observe(diagram);
+      }
       // (a tap anywhere else clears it)
       document.addEventListener('click', function (e) {
         if (current >= 0 && !e.target.closest('.chain-stage, .framework-col')) focus(-1);
