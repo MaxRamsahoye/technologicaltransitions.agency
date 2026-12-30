@@ -4,7 +4,7 @@
 (function () {
   var THEMES = ['light', 'dark'];  // sepia and midnight hidden for now
   var DARK = ['dark', 'midnight'];
-  var NAV_DELAY = 220;
+  var NAV_DELAY = 210;
   var root = document.documentElement;
   var base = document.currentScript.getAttribute('data-base') || '../';
 
@@ -40,8 +40,7 @@
     var g = audioCtx.ttMaster.gain, now = audioCtx.currentTime;
     g.cancelScheduledValues(now);
     g.setValueAtTime(g.value, now);
-    // (held until a click's short note has rung out, so it is heard in full)
-        if (document.body.classList.contains('page-leaving')) { g.setValueAtTime(g.value, now + 0.16); g.linearRampToValueAtTime(0, now + 0.21); }
+    if (document.body.classList.contains('page-leaving')) g.linearRampToValueAtTime(0, now + 0.2);
     else g.linearRampToValueAtTime(1, now + 0.05);
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
@@ -112,8 +111,8 @@
       if (next < 0 || next >= pianoNotes.length) next = noteIndex - (next - noteIndex);
       noteIndex = next;
       var now = audioCtx.currentTime;
-          if (window.__leaving) short = true;
-          if (window.__soundTone) window.__soundTone(audioCtx, now + (short ? 0.18 : 2.8));
+          // (a click that leaves for another page: no sound, as the page change would cut it off)
+          if (short || window.__leaving) return;
       var decay = short ? 0.18 : 2.8;
       playSoftTone(pianoNotes[noteIndex], now, short ? 0.08 : 0.045, decay);
       var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];

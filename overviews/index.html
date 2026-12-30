@@ -291,21 +291,10 @@
     }
   </style>
   <script>
-    /* a page switch waits until the click's sound has rung out (by the audio's
-       own clock, its output delay included; at most 1.4 s), so it is never cut
-       off; a click that leaves plays the click's shorter note */
+    /* a click that leaves for another page makes no sound (the page change
+       would only cut it off); __leaving marks it for the click's note */
     (function () {
-      var end = 0, ac = null;
-      window.__soundTone = function (c, t) { ac = c; if (t > end) end = t; };
-      window.__afterSound = function (fn, min) {
-        var since = Date.now();
-        (function check() {
-          var w = Date.now() - since, lat = ac ? (ac.outputLatency || ac.baseLatency || 0) : 0;
-          if (w >= min && (!ac || ac.state === 'closed' || w > 1400 || (ac.state !== 'running' && w > 600) ||
-              (ac.state === 'running' && ac.currentTime >= end + lat + 0.02))) fn();
-          else setTimeout(check, 30);
-        })();
-      };
+      window.__afterSound = function (fn, ms) { return setTimeout(fn, ms); };
       document.addEventListener('click', function (e) {
         window.__leaving = false;
         var a = e.target.closest && e.target.closest('a[href]');
@@ -471,7 +460,7 @@
 
   <a class="site-title" href="../">Technological<br>Transitions</a>
 
-  <script src="../assets/site.js?v=aea2080d" data-base="../"></script>
-  <script src="../assets/tools.js?v=569063eb" data-search-scope=".ov-sections" data-hide-until=".ov-top"></script>
+  <script src="../assets/site.js?v=b7135ed5" data-base="../"></script>
+  <script src="../assets/tools.js?v=ecd2d503" data-search-scope=".ov-sections" data-hide-until=".ov-top"></script>
 </body>
 </html>
