@@ -1514,7 +1514,11 @@
       grid-template-columns: 58px minmax(0, 1fr);
       column-gap: 26px;
       max-width: 760px;
-      margin: 0 0 30px;
+      margin: 64px 0 56px;
+    }
+
+    .see-also + .chain-diagram {
+      margin-top: 22px;
     }
 
     .chain-diagram-body {
@@ -1538,6 +1542,41 @@
 
     .chain-diagram .bold {
       stroke-width: 2.6;
+    }
+
+    .chain-diagram .head {
+      stroke-width: 1.8;
+    }
+
+    /* each stage linked to its column below: pointing at either brings the
+       pair into focus and fades the rest */
+    .chain-diagram .hit {
+      fill: transparent;
+      stroke: none;
+      cursor: pointer;
+    }
+
+    .chain-diagram .chain-stage,
+    .chain-diagram .ghost,
+    .article-body .framework-col {
+      transition: opacity 0.25s ease;
+    }
+
+    .chain-diagram.has-focus .chain-stage:not(.is-focus),
+    .chain-diagram.has-focus .ghost {
+      opacity: 0.18;
+    }
+
+    .article-body .framework-grid.has-focus .framework-col:not(.is-focus) {
+      opacity: 0.3;
+    }
+
+    .article-body .framework-col.is-focus h5 {
+      color: var(--link-blue);
+    }
+
+    .chain-diagram .chain-stage.is-focus {
+      color: var(--link-blue);
     }
 
     .chain-diagram .faint,
@@ -3109,20 +3148,35 @@
 
               <p class="see-also">See also: the diagram <a href="diagram/#sequences-four-transitions"><em>The Sequences</em></a>.</p>
 
-              <div class="chain-diagram" aria-hidden="true">
+              <div class="chain-diagram">
                 <div class="chain-diagram-body">
-                  <svg viewBox="0 0 760 56" preserveAspectRatio="none" focusable="false">
+                  <svg viewBox="0 0 760 56" preserveAspectRatio="none" focusable="false" aria-hidden="true">
                     <defs><pattern id="chain-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
-                    <rect class="ceiling" x="0" y="22" width="176" height="10"/>
-                    <line x1="0" y1="42" x2="156" y2="42"/>
-                    <path d="M156,42 C192,42 184,12 214,12"/>
-                    <line x1="214" y1="12" x2="380" y2="12"/>
                     <line class="ghost" x1="176" y1="27" x2="740" y2="27"/>
-                    <polygon class="cone" points="380,12 550,2 550,22"/>
-                    <line x1="380" y1="12" x2="550" y2="2"/>
-                    <line class="faint" x1="380" y1="12" x2="550" y2="22"/>
-                    <line class="bold" x1="550" y1="2" x2="748" y2="2"/>
-                    <path class="bold" d="M740,-4 L752,2 L740,8"/>
+                    <g class="chain-stage" data-stage="0">
+                      <rect class="hit" x="0" y="-12" width="190" height="72"/>
+                      <rect class="ceiling" x="0" y="22" width="176" height="10"/>
+                      <line x1="0" y1="42" x2="156" y2="42"/>
+                      <path class="head" d="M144,36 L156,42 L144,48"/>
+                    </g>
+                    <g class="chain-stage" data-stage="1">
+                      <rect class="hit" x="190" y="-12" width="190" height="72"/>
+                      <path d="M156,42 C192,42 184,12 214,12"/>
+                      <line x1="214" y1="12" x2="380" y2="12"/>
+                      <path class="head" d="M368,6 L380,12 L368,18"/>
+                    </g>
+                    <g class="chain-stage" data-stage="2">
+                      <rect class="hit" x="380" y="-12" width="190" height="72"/>
+                      <polygon class="cone" points="380,12 550,2 550,22"/>
+                      <line x1="380" y1="12" x2="550" y2="2"/>
+                      <line class="faint" x1="380" y1="12" x2="550" y2="22"/>
+                      <path class="head" d="M538,-4 L550,2 L538,8"/>
+                    </g>
+                    <g class="chain-stage" data-stage="3">
+                      <rect class="hit" x="570" y="-12" width="190" height="72"/>
+                      <line class="bold" x1="550" y1="2" x2="748" y2="2"/>
+                      <path class="bold" d="M740,-4 L752,2 L740,8"/>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -3142,7 +3196,7 @@
                     <div class="framework-col">
                       <span class="arrow" aria-hidden="true">→</span>
                       <h5 id="affordance"><a class="heading-link" href="#affordance">Affordance</a></h5>
-                      <p>The action potential the bypass opens: what a population is newly enabled to do that was not possible previously.</p>
+                      <p>The action potential the bypass opens: what a population is enabled to do that was not previously possible.</p>
                     </div>
                     <div class="framework-col">
                       <span class="arrow" aria-hidden="true">→</span>
@@ -4177,6 +4231,47 @@
         document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) set(false); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
       })();
+  </script>
+  <script>
+    // Constraints & Affordances: each stage of the drawing linked to its
+    // column in the Framework group below it. Pointing at (or tapping, or
+    // tabbing to) either brings that pair into focus and fades the rest.
+    (function () {
+      var diagram = document.querySelector('.chain-diagram');
+      if (!diagram) return;
+      var group = diagram.nextElementSibling;
+      var grid = group && group.querySelector('.framework-grid');
+      if (!grid) return;
+      var stages = diagram.querySelectorAll('.chain-stage');
+      var cols = grid.querySelectorAll('.framework-col');
+      var current = -1;
+      function focus(n) {
+        if (n === current) return;
+        current = n;
+        [diagram, grid].forEach(function (el) { el.classList.toggle('has-focus', n >= 0); });
+        [stages, cols].forEach(function (list) {
+          for (var i = 0; i < list.length; i++) list[i].classList.toggle('is-focus', i === n);
+        });
+      }
+      function link(list) {
+        for (var i = 0; i < list.length; i++) (function (i, el) {
+          el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') focus(i); });
+          el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') focus(-1); });
+          el.addEventListener('click', function (e) {
+            if (e.target.closest('a')) return;
+            focus(current === i ? -1 : i);
+          });
+          el.addEventListener('focusin', function () { focus(i); });
+          el.addEventListener('focusout', function () { focus(-1); });
+        })(i, list[i]);
+      }
+      link(stages);
+      link(cols);
+      // (a tap anywhere else clears it)
+      document.addEventListener('click', function (e) {
+        if (current >= 0 && !e.target.closest('.chain-stage, .framework-col')) focus(-1);
+      });
+    })();
   </script>
 </body>
 </html>

@@ -67,21 +67,39 @@ ROLES = ('Constraint', 'Bypass', 'Affordance', 'Transition')
 # label it): a line held beneath a hatched
 # ceiling (the constraint, an upper bound) slips past its end and climbs above
 # it (the bypass), opens out (the affordance) and runs on at a new level (the
-# transition), the old ceiling left behind as a dotted line
-CHAIN_DIAGRAM = """<div class="chain-diagram" aria-hidden="true">
+# transition), the old ceiling left behind as a dotted line; an arrowhead
+# ends each stage. Each stage is linked to its column in the group below:
+# pointing at either brings both into focus (the script at the end of the
+# article page)
+CHAIN_DIAGRAM = """<div class="chain-diagram">
   <div class="chain-diagram-body">
-    <svg viewBox="0 0 760 56" preserveAspectRatio="none" focusable="false">
+    <svg viewBox="0 0 760 56" preserveAspectRatio="none" focusable="false" aria-hidden="true">
       <defs><pattern id="chain-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
-      <rect class="ceiling" x="0" y="22" width="176" height="10"/>
-      <line x1="0" y1="42" x2="156" y2="42"/>
-      <path d="M156,42 C192,42 184,12 214,12"/>
-      <line x1="214" y1="12" x2="380" y2="12"/>
       <line class="ghost" x1="176" y1="27" x2="740" y2="27"/>
-      <polygon class="cone" points="380,12 550,2 550,22"/>
-      <line x1="380" y1="12" x2="550" y2="2"/>
-      <line class="faint" x1="380" y1="12" x2="550" y2="22"/>
-      <line class="bold" x1="550" y1="2" x2="748" y2="2"/>
-      <path class="bold" d="M740,-4 L752,2 L740,8"/>
+      <g class="chain-stage" data-stage="0">
+        <rect class="hit" x="0" y="-12" width="190" height="72"/>
+        <rect class="ceiling" x="0" y="22" width="176" height="10"/>
+        <line x1="0" y1="42" x2="156" y2="42"/>
+        <path class="head" d="M144,36 L156,42 L144,48"/>
+      </g>
+      <g class="chain-stage" data-stage="1">
+        <rect class="hit" x="190" y="-12" width="190" height="72"/>
+        <path d="M156,42 C192,42 184,12 214,12"/>
+        <line x1="214" y1="12" x2="380" y2="12"/>
+        <path class="head" d="M368,6 L380,12 L368,18"/>
+      </g>
+      <g class="chain-stage" data-stage="2">
+        <rect class="hit" x="380" y="-12" width="190" height="72"/>
+        <polygon class="cone" points="380,12 550,2 550,22"/>
+        <line x1="380" y1="12" x2="550" y2="2"/>
+        <line class="faint" x1="380" y1="12" x2="550" y2="22"/>
+        <path class="head" d="M538,-4 L550,2 L538,8"/>
+      </g>
+      <g class="chain-stage" data-stage="3">
+        <rect class="hit" x="570" y="-12" width="190" height="72"/>
+        <line class="bold" x1="550" y1="2" x2="748" y2="2"/>
+        <path class="bold" d="M740,-4 L752,2 L740,8"/>
+      </g>
     </svg>
   </div>
 </div>"""

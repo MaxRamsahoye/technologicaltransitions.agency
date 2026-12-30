@@ -64,11 +64,12 @@ const CSS = `
   .rev-group { display: grid; grid-template-columns: 30pt 1fr; column-gap: 13pt; margin: 22pt 0 0; break-inside: avoid; }
   .see-also + .rev-group { margin-top: 0; }
   .chain-part { white-space: nowrap; }
-  .chain-diagram { display: grid; grid-template-columns: 30pt 1fr; column-gap: 13pt; margin: 0 0 14pt; break-inside: avoid; }
+  .chain-diagram { display: grid; grid-template-columns: 30pt 1fr; column-gap: 13pt; margin: 18pt 0 22pt; break-inside: avoid; }
   .chain-diagram-body { grid-column: 2; }
   .chain-diagram svg { display: block; width: 100%; height: 26pt; overflow: visible; color: #000; }
   .chain-diagram line, .chain-diagram path { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
   .chain-diagram .bold { stroke-width: 1.7; }
+  .chain-diagram .head { stroke-width: 1.2; }
   .chain-diagram .faint, .chain-diagram .ghost { stroke: #999; }
   .chain-diagram .ghost { stroke-dasharray: 1.5 3; }
   .chain-diagram .cone { fill: #000; opacity: 0.1; }
