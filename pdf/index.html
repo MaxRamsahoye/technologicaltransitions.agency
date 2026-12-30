@@ -304,6 +304,34 @@
       --inverse-bg-alt: #ffffff !important;
     }
   </style>
+  <script>
+    /* a page switch waits until the click's sound has rung out (by the audio's
+       own clock, its output delay included; at most 1.4 s), so it is never cut
+       off; a click that leaves plays the click's shorter note */
+    (function () {
+      var end = 0, ac = null;
+      window.__soundTone = function (c, t) { ac = c; if (t > end) end = t; };
+      window.__afterSound = function (fn, min) {
+        var since = Date.now();
+        (function check() {
+          var w = Date.now() - since, lat = ac ? (ac.outputLatency || ac.baseLatency || 0) : 0;
+          if (w >= min && (!ac || ac.state === 'closed' || w > 1400 || (ac.state !== 'running' && w > 600) ||
+              (ac.state === 'running' && ac.currentTime >= end + lat + 0.05))) fn();
+          else setTimeout(check, 30);
+        })();
+      };
+      document.addEventListener('click', function (e) {
+        window.__leaving = false;
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if ((a.target && a.target !== '_self') || a.hasAttribute('download') || (a.getAttribute('href') || '').charAt(0) === '#') return;
+        var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+        if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+        window.__leaving = true;
+        setTimeout(function () { window.__leaving = false; }, 0);
+      }, true);
+    })();
+  </script>
 </head>
 <body class="no-band">
   <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
@@ -501,7 +529,7 @@
 
   <a class="site-title" href="../">Technological<br>Transitions</a>
 
-  <script src="../assets/site.js?v=9061a168" data-base="../"></script>
-  <script src="../assets/tools.js?v=40a7d5a2"></script>
+  <script src="../assets/site.js?v=6a441e46" data-base="../"></script>
+  <script src="../assets/tools.js?v=d5cf2795"></script>
 </body>
 </html>

@@ -3055,6 +3055,34 @@
       --inverse-bg-alt: #ffffff !important;
     }
   </style>
+  <script>
+    /* a page switch waits until the click's sound has rung out (by the audio's
+       own clock, its output delay included; at most 1.4 s), so it is never cut
+       off; a click that leaves plays the click's shorter note */
+    (function () {
+      var end = 0, ac = null;
+      window.__soundTone = function (c, t) { ac = c; if (t > end) end = t; };
+      window.__afterSound = function (fn, min) {
+        var since = Date.now();
+        (function check() {
+          var w = Date.now() - since, lat = ac ? (ac.outputLatency || ac.baseLatency || 0) : 0;
+          if (w >= min && (!ac || ac.state === 'closed' || w > 1400 || (ac.state !== 'running' && w > 600) ||
+              (ac.state === 'running' && ac.currentTime >= end + lat + 0.05))) fn();
+          else setTimeout(check, 30);
+        })();
+      };
+      document.addEventListener('click', function (e) {
+        window.__leaving = false;
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if ((a.target && a.target !== '_self') || a.hasAttribute('download') || (a.getAttribute('href') || '').charAt(0) === '#') return;
+        var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+        if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+        window.__leaving = true;
+        setTimeout(function () { window.__leaving = false; }, 0);
+      }, true);
+    })();
+  </script>
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -3671,7 +3699,7 @@
         if (url.pathname === location.pathname && url.hash) return;
         e.preventDefault();
         document.body.classList.add('page-leaving');
-        setTimeout(function () {
+        (window.__afterSound || setTimeout)(function () {
           location.href = link.href;
         }, 350);
       });
@@ -4415,10 +4443,12 @@
           if (next < 0 || next >= pianoNotes.length) next = noteIndex - (next - noteIndex);
           noteIndex = next;
           var now = audioCtx.currentTime;
-          playSoftTone(pianoNotes[noteIndex], now, 0.045, short ? 0.6 : 2.8);
+          if (window.__leaving) short = true;
+          if (window.__soundTone) window.__soundTone(audioCtx, now + (short ? 0.46 : 2.8));
+          playSoftTone(pianoNotes[noteIndex], now, 0.045, short ? 0.45 : 2.8);
           // A quieter answering note two scale steps above.
           var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];
-          if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + 0.16, 0.018, short ? 0.4 : 2.4);
+          if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + 0.16, 0.018, short ? 0.3 : 2.4);
         } catch (e) {}
       }
 
@@ -4565,7 +4595,7 @@
       });
     })();
   </script>
-  <script src="assets/tools.js?v=40a7d5a2" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
+  <script src="assets/tools.js?v=d5cf2795" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
   <script>
       // the footer's menu: the hamburger opens the pages above it; a click
       // elsewhere, Escape or a choice closes it. ?footer=full shows the
