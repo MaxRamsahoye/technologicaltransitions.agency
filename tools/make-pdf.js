@@ -85,9 +85,9 @@ const CSS = `
   .chain-row .arrow, .framework-grid .arrow { position: absolute; right: calc(100% + 3pt); margin: 0; font-size: 1.6em; line-height: 1; text-align: center; vertical-align: 0; }
   .chain-row .arrow { top: 5pt; }
   .framework-grid .arrow { top: -3.5pt; font-size: 1.4em; }
-  .framework-col h5 { margin: 0 0 4pt; }
+  .framework-col h5 { margin: 0 0 7pt; }
   .framework-col p { margin: 0; font-size: 0.82em; line-height: 1.4; }
-  .rev-body h5 { line-height: 1.45; }
+  .rev-body h5 { line-height: 1.45; margin-bottom: 8pt; }
   p.forthcoming { margin: 26pt 0 22pt; line-height: 1; text-align: center; }
   .rev-group + hr { margin: 30pt 0 0; }
   hr + p.forthcoming { margin-top: 16pt; }

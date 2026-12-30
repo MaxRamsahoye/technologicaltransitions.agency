@@ -826,7 +826,7 @@
 
     .progress-ring {
       position: fixed;
-      /* the top left corner while reading, the site's name in the right */
+      /* the top left corner while reading, the site's name beside it */
       top: 31px;
       left: calc(var(--frame-margin) + 40px);
       width: 28px;
@@ -873,7 +873,8 @@
     .corner-title {
       position: fixed;
       top: 24px;
-      right: calc(var(--frame-margin) + 40px);
+      /* beside the progress ring, to its right */
+      left: calc(var(--frame-margin) + 82px);
       z-index: 40;
       font-family: 'IBM Plex Sans', sans-serif;
       font-size: 18px;
@@ -881,7 +882,7 @@
       line-height: 1.15;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      text-align: right;
+      text-align: left;
       white-space: nowrap;
       color: var(--canvas-ink);
       text-decoration: none;
@@ -903,7 +904,7 @@
     @media (max-width: 600px) {
       .corner-title {
         top: 18px;
-        right: 24px;
+        left: 64px;
         font-size: 15px;
       }
     }
@@ -915,6 +916,14 @@
     @media (max-width: 1079px) {
       .corner-title,
       .progress-ring {
+        display: none;
+      }
+    }
+
+    /* (the name, beside the ring, needs a little more room than the ring
+       alone before the text would pass beneath it) */
+    @media (max-width: 1269px) {
+      .corner-title {
         display: none;
       }
     }
@@ -1496,6 +1505,7 @@
 
     .article-body .rev-body h5 {
       line-height: 1.5;
+      margin-bottom: 16px;
     }
 
     /* the framework drawn once, above its group, in line with the group's text */
@@ -1625,7 +1635,7 @@
     }
 
     .article-body .framework-col h5 {
-      margin: 0 0 8px;
+      margin: 0 0 14px;
     }
 
     .article-body .framework-col p {
