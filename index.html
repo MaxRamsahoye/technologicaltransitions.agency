@@ -901,6 +901,22 @@
       pointer-events: none;
     }
 
+    body.past-overview.band-under-corner .corner-title,
+    body.past-overview.band-under-corner .progress-ring {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* the parts brought into focus: in the band's link colour */
+    .article-body .cbat-band {
+      --link-blue: var(--inverse-link);
+    }
+
+    /* a link in the framework's band, in the band's own colours */
+    .article-body .cbat-band .see-also a {
+      color: inherit;
+    }
+
     @media (max-width: 600px) {
       .corner-title {
         top: 18px;
@@ -1890,6 +1906,30 @@
 
     .article-body section.in-band + section:not(.in-band) {
       margin-top: 104px;
+    }
+
+    /* the framework, Constraint → Bypass → Affordance → Transition, and the
+       transitions it runs through: a band of its own within its section */
+    .article-body .cbat-band {
+      position: relative;
+      z-index: 0;
+      margin: 104px 0 112px;
+      padding: 112px 0 120px;
+    }
+
+    .article-body .cbat-band > h4:first-child {
+      margin-top: 0;
+    }
+
+    .article-body .cbat-band > :last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+      .article-body .cbat-band {
+        margin: 72px 0 80px;
+        padding: 72px 0 80px;
+      }
     }
 
     /* every other section in the band a shade darker, in its own band (as
@@ -3047,7 +3087,7 @@
       // the canvas: from the end of the last band at the top to the footer
       function range() {
         var footer = document.querySelector('.site-footer');
-        var bands = document.querySelectorAll('.article-header, #overview, .in-band'), top = 0;
+        var bands = document.querySelectorAll('.article-header, #overview, section.in-band'), top = 0;
         Array.prototype.forEach.call(bands, function (b) { top = Math.max(top, b.getBoundingClientRect().bottom + window.scrollY); });
         var bottom = footer ? footer.getBoundingClientRect().top + window.scrollY : document.documentElement.scrollHeight;
         // empty as the canvas's top reaches the top of the window, full as
@@ -3181,6 +3221,7 @@
 
               <p>Beyond any single agent (individual or organisational), we can extend constraints and affordances to populations as a whole. That is, we can identify the limiting factors of a certain technological stage and then also the characteristics of a new technology stack that allows for overcoming them.</p>
 
+              <div class="in-band cbat-band">
               <h4 id="constraint-bypass-affordance-transition"><a class="heading-link" href="#constraint-bypass-affordance-transition"><span class="chain-part">Constraint</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Bypass</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Affordance</span> <span class="chain-part"><span class="arrow">→</span>&nbsp;Transition</span></a></h4>
 
               <p>As cases in point, we can briefly run through this framework for the four major technological transitions. This will be explained in more detail in their individual sections (forthcoming).</p>
@@ -3289,6 +3330,8 @@
                   <h5 id="human-oversight-autonomous-systems-decisions-at-machine-speed-humans-out-of-the-loop"><a class="heading-link" href="#human-oversight-autonomous-systems-decisions-at-machine-speed-humans-out-of-the-loop"><span class="chain-row"><span class="chain-step"><span class="chain-role">Constraint</span><span class="chain-term">Human Oversight</span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Bypass</span><span class="chain-term">Autonomous Systems</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Affordance</span><span class="chain-term">Decisions at Machine Speed</span></span></span><span class="chain-link"><span class="arrow">→</span><span class="chain-step"><span class="chain-role">Transition</span><span class="chain-term">Humans Out of the Loop</span></span></span></span></a></h5>
                   <p><span class="part-sent">Decisions in war, markets and government have always been made, or at least checked, by people.</span> <span class="part-sent">Autonomous AI systems are able to perceive, decide and act on their own, without waiting for human approval.</span> <span class="part-sent">Decisions can now be made at machine speed, faster than any person can follow, let alone review.</span> <span class="part-sent">Human judgement is progressively removed from the loop, as those who keep it there are outpaced by those who do not.</span></p>
                 </div>
+              </div>
+
               </div>
 
               <hr class="article-rule">
@@ -3725,6 +3768,11 @@
         document.body.classList.toggle('wide', isWide);
         document.body.classList.toggle('past-overview', pastOverviewRule);
         document.body.classList.toggle('footer-in-view', footerInView);
+        // (and over a band further down, behind the corner, as over the footer)
+        var underCorner = Array.prototype.some.call(document.querySelectorAll('.cbat-band'), function (b) {
+          var r = b.getBoundingClientRect(); return r.top < 80 && r.bottom > 16;
+        });
+        document.body.classList.toggle('band-under-corner', underCorner);
       }
 
       window.addEventListener('scroll', update, { passive: true });

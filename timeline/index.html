@@ -222,10 +222,81 @@
       color: var(--muted);
     }
 
-    /* twelve eras: smaller names, so neighbours never touch */
+    /* twelve eras or more: the row wider than the text, and the labels
+       alternately above and below the line, so each has two columns' room */
     @media (min-width: 601px) {
+      .timeline-top > .mini-timeline:not(.mini-domains):has(ol.many) {
+        margin-left: calc((100% - min(100vw - 120px, 1560px)) / 2);
+        margin-right: calc((100% - min(100vw - 120px, 1560px)) / 2);
+      }
+
       .mini-timeline ol.many {
+        --above: 62px;
         grid-template-columns: repeat(var(--mini-count), minmax(0, 1fr));
+      }
+
+      .mini-timeline ol.many::before,
+      .mini-timeline ol.many::after {
+        top: calc(var(--above) + 9.25px);
+      }
+
+      /* each label in fixed rows either side of its dot, so every dot sits
+         on the line: date, name, dot, name, date */
+      .mini-timeline ol.many a {
+        display: grid;
+        grid-template-rows: 22px var(--name-h, 30px) 20px var(--name-h, 30px) 22px;
+        grid-template-columns: max-content;
+        justify-content: center;
+        justify-items: center;
+        align-items: center;
+        gap: 0;
+        margin-top: calc(var(--above) - 22px - var(--name-h, 30px));
+      }
+
+      .mini-timeline ol.many .mini-dot {
+        grid-row: 3;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+      }
+
+      .mini-timeline ol.many .mini-name,
+      .mini-timeline ol.many .mini-date {
+        white-space: nowrap;
+      }
+
+      .mini-timeline ol.many li:nth-child(odd) .mini-name { grid-row: 4; align-self: end; }
+      .mini-timeline ol.many li:nth-child(odd) .mini-date { grid-row: 5; align-self: start; }
+      .mini-timeline ol.many li:nth-child(even) .mini-name { grid-row: 2; align-self: start; }
+      .mini-timeline ol.many li:nth-child(even) .mini-date { grid-row: 1; align-self: end; }
+
+      .mini-timeline ol.many .mini-name {
+        font-size: 17px;
+      }
+
+      html.serif-headings .mini-timeline ol.many .mini-name {
+        font-size: 20px;
+      }
+
+      .mini-timeline ol.many .mini-date {
+        font-size: 11.5px;
+        letter-spacing: 0.05em;
+      }
+    }
+
+    /* a narrower screen: smaller, and names only */
+    @media (min-width: 601px) and (max-width: 1199px) {
+      .mini-timeline ol.many {
+        --above: 34px;
+      }
+
+      .mini-timeline ol.many a {
+        grid-template-rows: 0 var(--name-h, 26px) 20px var(--name-h, 26px) 0;
+        margin-top: calc(var(--above) - var(--name-h, 26px));
+      }
+
+      .mini-timeline ol.many .mini-date {
+        display: none;
       }
 
       .mini-timeline ol.many .mini-name {
@@ -233,34 +304,30 @@
       }
 
       html.serif-headings .mini-timeline ol.many .mini-name {
-        font-size: 15.5px;
-      }
-
-      .mini-timeline ol.many .mini-date {
-        font-size: 10.5px;
-        letter-spacing: 0.04em;
+        font-size: 16px;
       }
     }
 
-    /* fourteen: every other era on a second row, dates on one line */
-    @media (min-width: 1200px) {
-      .mini-timeline ol.many li:nth-child(even) .mini-name {
-        margin-top: 44px;
-      }
-
-      .mini-timeline ol.many .mini-date {
-        white-space: nowrap;
+    @media (min-width: 601px) and (max-width: 800px) {
+      .mini-timeline ol.many .mini-name,
+      html.serif-headings .mini-timeline ol.many .mini-name {
+        font-size: 13.5px;
       }
     }
 
-    /* and on a narrower screen, names only, every other one on a second row */
-    @media (min-width: 601px) and (max-width: 1199px) {
-      .mini-timeline ol.many li:nth-child(even) .mini-name {
-        margin-top: 26px;
+    /* (clear of the view tabs in the left margin) */
+    @media (min-width: 1280px) {
+      .timeline-top > .mini-timeline:not(.mini-domains):has(ol.many) {
+        margin-left: calc((100% - min(100vw - 360px, 1560px)) / 2);
+        margin-right: calc((100% - min(100vw - 360px, 1560px)) / 2);
       }
+    }
 
-      .mini-timeline ol.many .mini-date {
-        display: none;
+    /* by era: the title and intro centred over the timeline and the panel */
+    @media (min-width: 601px) {
+      body:not(.view-domains) .timeline-top > .page-title,
+      body:not(.view-domains) .timeline-top > .page-intro {
+        text-align: center;
       }
     }
 
@@ -474,6 +541,11 @@
       box-shadow: none;
       border: 1.5px dotted currentColor;
       box-sizing: border-box;
+    }
+
+    .era-alt {
+      color: var(--muted);
+      font-weight: 400;
     }
 
     .era.projected .era-date {
@@ -2600,9 +2672,9 @@
         <p class="era-note">Hugging Face discloses that an autonomous AI agent broke into its internal systems; OpenAI later acknowledges the agent as its own, run during a cyber-security evaluation &ndash; among the first known intrusions carried out by an AI agent.</p>
       </li>
 
-      <li class="era projected" id="biotechnological-revolution" data-summary="Projected: AI-accelerated biology would put the human body itself up for redesign, through gene editing, synthetic biology, brain–computer interfaces and the slowing of ageing, turning technology inward from extending the body to rewriting it.">
+      <li class="era projected" id="trans-human-revolution" data-summary="Projected: AI-accelerated biology would put the human body itself up for redesign, through gene editing, synthetic biology, brain–computer interfaces and the slowing of ageing, turning technology inward from extending the body to rewriting it.">
         <p class="era-date">c. 2030s onward (projected)</p>
-        <h2 class="era-name"><a href="#biotechnological-revolution">Biotechnological Revolution</a></h2>
+        <h2 class="era-name"><a href="#trans-human-revolution">Trans-Human Revolution <span class="era-alt">(Biotechnological)</span></a></h2>
         <p class="era-stack">Gene editing, synthetic biology, AI-designed proteins and drugs, brain&ndash;computer interfaces, therapies for ageing</p>
         <p class="era-note">This is a projection, not a record. Every revolution so far changed what humans could do with their tools; the human body and mind stayed much as natural selection left them. AI-accelerated biology would change that. Gene editing, first made cheap and precise with CRISPR in 2012, lets the genome be rewritten; AI systems such as AlphaFold, which solved the prediction of protein structure in 2020, let biology be designed; brain&ndash;computer interfaces, now being implanted in human patients, begin to join minds to machines; and therapies aimed at ageing treat the decline of the body as something that can be slowed. In the terms of this site, it would turn the Prosthetic Revolution inward: from technology that extends the body to technology that rewrites it. It may prove a branch of the Intelligence Revolution rather than a stage of its own, since AI drives much of its progress. Its risks are as great as its promise &ndash; engineered pandemics, a new eugenics and a biological divide between those who can afford enhancement and those who cannot &ndash; and which of them arrives would depend on how it is governed.</p>
         <dl class="era-aspects">
@@ -2668,9 +2740,9 @@
         <p class="era-note">A paralysed patient receives Neuralink&rsquo;s brain&ndash;computer interface and moves a cursor by thought alone &ndash; building on two decades of earlier implants in research, now pursued as a commercial product.</p>
       </li>
 
-      <li class="era projected" id="interplanetary-revolution" data-summary="Projected: cheap launch, space industry and off-world settlement would make Earth one location among several, lifting the limits one planet’s land, energy and resources have set on every way of life before.">
+      <li class="era projected" id="post-planetary-revolution" data-summary="Projected: cheap launch, space industry and off-world settlement would make Earth one location among several, lifting the limits one planet’s land, energy and resources have set on every way of life before.">
         <p class="era-date">c. 2040s onward (projected)</p>
-        <h2 class="era-name"><a href="#interplanetary-revolution">Interplanetary Revolution</a></h2>
+        <h2 class="era-name"><a href="#post-planetary-revolution">Post-Planetary Revolution <span class="era-alt">(Interplanetary)</span></a></h2>
         <p class="era-stack">Reusable launch vehicles, satellite constellations, orbital industry, lunar and asteroid mining, space-based solar power, off-world habitats</p>
         <p class="era-note">This is a projection, not a record. Every way of life so far has been bound to one planet&rsquo;s land, energy and minerals, and exposed to its catastrophes. Since the first landing of an orbital-class reusable rocket in 2015, the cost of reaching orbit has fallen sharply, and fully reusable launchers promise to cut it further. Cheap launch would open orbit to industry, power and communications on a large scale, and the Moon, the asteroids and Mars to mining and settlement, sustained by the automation and AI of the Intelligence Revolution. Its closest precedent is the oceanic expansion of the Scientific Revolution, when the powers that opened the seas reshaped the order of states. The Outer Space Treaty of 1967 forbids any nation to claim the Moon or other bodies, but it was written for a few state missions and is untested against many private ones. The timeline of this stage is the least certain of all: without the Intelligence Revolution, it may never reach the scale of a revolution at all.</p>
         <dl class="era-aspects">
@@ -3257,7 +3329,9 @@
       mini.style.setProperty('--mini-count', mains.length);
       mini.classList.toggle('many', mains.length >= 12);
       var miniItems = mains.map(function (era) {
-        var name = era.querySelector('.era-name').textContent.replace(/ Revolution$/, '');
+        var nameEl = era.querySelector('.era-name').cloneNode(true);
+        nameEl.querySelectorAll('.era-alt').forEach(function (x) { x.remove(); });
+        var name = nameEl.textContent.trim().replace(/ Revolution$/, '');
         var date = era.querySelector('.era-date').textContent.split(/\s[\u2013-]\s/)[0].replace(/\s*\(projected\)$/, '').replace(/\s*onward$/, '');
         // a range like "c. 10,000 – 4000 BCE" keeps its era on the start date
         if (!/CE/.test(date) && /BCE/.test(era.querySelector('.era-date').textContent)) date += ' BCE';
@@ -3314,6 +3388,7 @@
         miniNav.style.marginLeft = '';
         miniNav.style.marginRight = '';
         if (getComputedStyle(mini).gridTemplateColumns.split(' ').length === 1) return;   // phones: vertical
+        if (mini.classList.contains('many')) return;   // the wide row: centred by its own margins
         if (!miniNav.offsetParent) return;
         var box = miniNav.parentNode.getBoundingClientRect();
         var r = document.createRange();

@@ -139,10 +139,19 @@ def is_forthcoming(item):
 
 def emit(items, I, in_group=False):
     """The lines of HTML for a run of a section's items, indented by I."""
-    out, j = [], 0
+    out, j, band = [], 0, False
     while j < len(items):
         t, v = items[j]
         out.append('')
+        # the framework, from its four-part heading to the last of the
+        # transitions it runs through, in a band of its own
+        if band and (t == 'hr' or is_forthcoming((t, v)) or (t == 'h' and v[0] <= 4)):
+            out.append(I + '</div>')
+            out.append('')
+            band = False
+        if t == 'h' and not in_group and v[0] == 4 and len(v[2].split(' → ')) == 4:
+            out.append(I + '<div class="in-band cbat-band">')
+            band = True
         if t == 'rev':
             # a group label: a header over the items after it, to the next
             # label or to a heading above the group's own
@@ -241,6 +250,8 @@ def emit(items, I, in_group=False):
                     body = ' '.join('<span class="part-sent">%s</span>' % x for x in sents)
             out.append(I + '<p>%s</p>' % body)
         j += 1
+    if band:
+        out.append(I + '</div>')
     return out
 
 
