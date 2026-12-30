@@ -63,6 +63,8 @@ const CSS = `
   /* a revolution's pairs, set in, its name running up the left beside a rule */
   .rev-group { display: grid; grid-template-columns: 30pt 1fr; column-gap: 13pt; margin: 22pt 0 0; break-inside: avoid; }
   .see-also + .rev-group { margin-top: 0; }
+  .chain-part { white-space: nowrap; }
+  .rev-body h5 { line-height: 1.45; }
   p.forthcoming { margin: 26pt 0 22pt; line-height: 1; text-align: center; }
   .rev-group + hr { margin: 30pt 0 0; }
   hr + p.forthcoming { margin-top: 16pt; }

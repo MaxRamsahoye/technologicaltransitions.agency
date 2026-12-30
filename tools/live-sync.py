@@ -64,8 +64,14 @@ def slug(h):
 def heading_html(h):
     t = html.escape(text_of(h), quote=False)
     t = t.replace(' &amp; ', ' <span class="amp">&amp;</span> ')
-    # (an arrow between two terms, as in "Constraint → Affordance", set larger)
-    return t.replace(' → ', ' <span class="arrow">→</span> ')
+    # a chain of terms with arrows between, as in "Constraint → Bypass →
+    # Affordance → Transition": each arrow set larger, and kept with the term
+    # after it, so a line breaks only before an arrow
+    parts = t.split(' → ')
+    if len(parts) == 1:
+        return t
+    return '<span class="chain-part">%s</span>' % parts[0] + ''.join(
+        ' <span class="chain-part"><span class="arrow">→</span> %s</span>' % p for p in parts[1:])
 
 
 def inline(h):
