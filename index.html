@@ -1843,6 +1843,38 @@
         margin-top: 0;
       }
 
+      /* a square bracket between each chain and its paragraph, spanning the
+         paragraph, opening toward it */
+      .article-body .rev-body:has(> h5 .chain-row) > h5 + p {
+        position: relative;
+      }
+
+      .article-body .rev-body:has(> h5 .chain-row) > h5 + p::before {
+        content: '';
+        position: absolute;
+        top: 0.3em;
+        bottom: 0.3em;
+        width: 7px;
+        border: 1.2px solid var(--muted);
+        pointer-events: none;
+        transition: border-color 0.25s ease;
+      }
+
+      .article-body .rev-body:has(> h5 .chain-row) > h5:nth-of-type(odd) + p::before {
+        right: calc(100% + var(--cb-gap) / 2 - 4px);
+        border-right: none;
+      }
+
+      .article-body .rev-body:has(> h5 .chain-row) > h5:nth-of-type(even) + p::before {
+        left: calc(100% + var(--cb-gap) / 2 - 4px);
+        border-left: none;
+      }
+
+      .article-body .rev-body:has(> h5 .chain-row) > h5:hover + p::before,
+      .article-body .rev-body:has(> h5 .chain-row) > h5 + p.has-focus::before {
+        border-color: var(--canvas-ink);
+      }
+
       /* (the pairs follow their group's introduction as any paragraph
          would) */
       .article-body .rev-intro:has(+ .rev-body > h5 .chain-row) {
