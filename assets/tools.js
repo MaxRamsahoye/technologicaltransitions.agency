@@ -92,7 +92,7 @@
 
   (function () {
     var base = new URL('../', script.src);
-    var pages = [['Article', ''], ['Overviews', 'overviews/'], ['Civilisational Stack', 'stack/'], ['Diagrams', 'diagram/'], ['Timelines', 'timeline/'], ['Concepts', 'lexicon/'], ['Sources', 'sources/']];
+    var pages = [['Article', ''], ['Civilisational Stack', 'stack/'], ['Diagrams', 'diagram/'], ['Timelines', 'timeline/'], ['Concepts', 'lexicon/'], ['Sources', 'sources/']];
     var nav = document.createElement('nav');
     nav.className = 'top-nav';
     nav.setAttribute('aria-label', 'Pages');
