@@ -122,7 +122,7 @@
     if (!reloadKey || document.body.classList.contains('page-leaving')) return;
     e.preventDefault();
     document.body.classList.add('page-leaving', 'reloading');
-    setTimeout(function () { location.reload(); }, 210);
+    (window.__afterSound || setTimeout)(function () { location.reload(); }, 210);
   });
 
   /* ---------- find bar ---------- */

@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="../assets/site.css?v=64e752fb" rel="stylesheet">
+  <link href="../assets/site.css?v=479bb4aa" rel="stylesheet">
   <style>
     /* light sepia band from the top of the window to just below the intro */
     .timeline-top {
@@ -1250,6 +1250,28 @@
       --inverse-bg-alt: #ffffff !important;
     }
   </style>
+  <script>
+    /* a click that leaves for another page makes no sound (the page change
+       would only cut it off); __leaving marks it for the click's note */
+    (function () {
+      // (where the browser animates the page change itself, at once; otherwise
+      // after the page's own fade, as for a reload)
+      window.__afterSound = function (fn, ms) {
+        var vt = document.documentElement.classList.contains('vt') && !document.body.classList.contains('reloading');
+        return setTimeout(fn, vt ? 0 : ms);
+      };
+      document.addEventListener('click', function (e) {
+        window.__leaving = false;
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if ((a.target && a.target !== '_self') || a.hasAttribute('download') || (a.getAttribute('href') || '').charAt(0) === '#') return;
+        var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+        if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+        window.__leaving = true;
+        setTimeout(function () { window.__leaving = false; }, 0);
+      }, true);
+    })();
+  </script>
 </head>
 <body>
   <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
@@ -3466,7 +3488,7 @@
       track();
     })();
   </script>
-  <script src="../assets/site.js?v=ff3b7813" data-base="../"></script>
-  <script src="../assets/tools.js?v=1a0f1d7b" data-search-scope=".timeline, .aspects" data-hide-until=".timeline-top"></script>
+  <script src="../assets/site.js?v=b7135ed5" data-base="../"></script>
+  <script src="../assets/tools.js?v=ecd2d503" data-search-scope=".timeline, .aspects" data-hide-until=".timeline-top"></script>
 </body>
 </html>

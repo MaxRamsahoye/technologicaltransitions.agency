@@ -477,11 +477,13 @@
       opacity: 1;
     }
 
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation-duration: 0.3s;
-      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-    }
+    /* as on The Civilisational Papers: the old page lifts away as the new one
+       rises in */
+    ::view-transition-old(root) { animation: vt-page-out 0.22s cubic-bezier(0.4, 0, 1, 1) both; }
+    ::view-transition-new(root) { animation: vt-page-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
+    @keyframes vt-page-out { to { opacity: 0; transform: translateY(-10px); } }
+    @keyframes vt-page-in { from { opacity: 0; transform: translateY(16px); } }
+    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
     @keyframes page-in {
       from { opacity: 0; }
@@ -3055,6 +3057,28 @@
       --inverse-bg-alt: #ffffff !important;
     }
   </style>
+  <script>
+    /* a click that leaves for another page makes no sound (the page change
+       would only cut it off); __leaving marks it for the click's note */
+    (function () {
+      // (where the browser animates the page change itself, at once; otherwise
+      // after the page's own fade, as for a reload)
+      window.__afterSound = function (fn, ms) {
+        var vt = document.documentElement.classList.contains('vt') && !document.body.classList.contains('reloading');
+        return setTimeout(fn, vt ? 0 : ms);
+      };
+      document.addEventListener('click', function (e) {
+        window.__leaving = false;
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if ((a.target && a.target !== '_self') || a.hasAttribute('download') || (a.getAttribute('href') || '').charAt(0) === '#') return;
+        var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+        if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+        window.__leaving = true;
+        setTimeout(function () { window.__leaving = false; }, 0);
+      }, true);
+    })();
+  </script>
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -3671,7 +3695,7 @@
         if (url.pathname === location.pathname && url.hash) return;
         e.preventDefault();
         document.body.classList.add('page-leaving');
-        setTimeout(function () {
+        (window.__afterSound || setTimeout)(function () {
           location.href = link.href;
         }, 210);
       });
@@ -4415,15 +4439,17 @@
           if (next < 0 || next >= pianoNotes.length) next = noteIndex - (next - noteIndex);
           noteIndex = next;
           var now = audioCtx.currentTime;
-          playSoftTone(pianoNotes[noteIndex], now, 0.045, short ? 0.6 : 2.8);
+          // (a click that leaves for another page: no sound, as the page change would cut it off)
+          if (short || window.__leaving) return;
+          playSoftTone(pianoNotes[noteIndex], now, short ? 0.08 : 0.045, short ? 0.18 : 2.8);
           // A quieter answering note two scale steps above.
           var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];
-          if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + 0.16, 0.018, short ? 0.4 : 2.4);
+          if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + (short ? 0.04 : 0.16), short ? 0.032 : 0.018, short ? 0.13 : 2.4);
         } catch (e) {}
       }
 
-      // (a click that leaves for another page plays its full note: the next
-      // page picks up its tail)
+      // (a click that leaves for another page makes no sound: playPianoClick
+      // checks window.__leaving)
       document.addEventListener('click', function (e) {
         if (e.target.closest('.theme-toggle')) return;
         playPianoClick();
@@ -4565,7 +4591,7 @@
       });
     })();
   </script>
-  <script src="assets/tools.js?v=1a0f1d7b" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
+  <script src="assets/tools.js?v=ecd2d503" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
   <script>
       // the footer's menu: the hamburger opens the pages above it; a click
       // elsewhere, Escape or a choice closes it. ?footer=full shows the
