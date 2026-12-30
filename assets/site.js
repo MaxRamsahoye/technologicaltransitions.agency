@@ -4,7 +4,7 @@
 (function () {
   var THEMES = ['light', 'dark'];  // sepia and midnight hidden for now
   var DARK = ['dark', 'midnight'];
-  var NAV_DELAY = 200;
+  var NAV_DELAY = 220;
   var root = document.documentElement;
   var base = document.currentScript.getAttribute('data-base') || '../';
 
@@ -40,7 +40,8 @@
     var g = audioCtx.ttMaster.gain, now = audioCtx.currentTime;
     g.cancelScheduledValues(now);
     g.setValueAtTime(g.value, now);
-    if (document.body.classList.contains('page-leaving')) g.linearRampToValueAtTime(0, now + 0.2);
+    // (held until a click's short note has rung out, so it is heard in full)
+        if (document.body.classList.contains('page-leaving')) { g.setValueAtTime(g.value, now + 0.16); g.linearRampToValueAtTime(0, now + 0.21); }
     else g.linearRampToValueAtTime(1, now + 0.05);
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
@@ -114,9 +115,9 @@
           if (window.__leaving) short = true;
           if (window.__soundTone) window.__soundTone(audioCtx, now + (short ? 0.18 : 2.8));
       var decay = short ? 0.18 : 2.8;
-      playSoftTone(pianoNotes[noteIndex], now, 0.045, decay);
+      playSoftTone(pianoNotes[noteIndex], now, short ? 0.08 : 0.045, decay);
       var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];
-      if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + (short ? 0.04 : 0.16), 0.018, short ? 0.13 : 2.4);
+      if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + (short ? 0.04 : 0.16), short ? 0.032 : 0.018, short ? 0.13 : 2.4);
     } catch (e) {}
   }
 
