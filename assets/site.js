@@ -112,11 +112,11 @@
       noteIndex = next;
       var now = audioCtx.currentTime;
           if (window.__leaving) short = true;
-          if (window.__soundTone) window.__soundTone(audioCtx, now + (short ? 0.3 : 2.8));
-      var decay = short ? 0.28 : 2.8;
+          if (window.__soundTone) window.__soundTone(audioCtx, now + (short ? 0.18 : 2.8));
+      var decay = short ? 0.18 : 2.8;
       playSoftTone(pianoNotes[noteIndex], now, 0.045, decay);
       var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];
-      if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + (short ? 0.08 : 0.16), 0.018, short ? 0.2 : 2.4);
+      if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + (short ? 0.04 : 0.16), 0.018, short ? 0.13 : 2.4);
     } catch (e) {}
   }
 
