@@ -63,7 +63,8 @@ def slug(h):
 
 ROLES = ('Constraint', 'Bypass', 'Affordance', 'Transition')
 
-# the framework drawn once, above its group: a line held beneath a hatched
+# the framework drawn once, above its group (whose four terms, in columns,
+# label it): a line held beneath a hatched
 # ceiling (the constraint, an upper bound) slips past its end and climbs above
 # it (the bypass), opens out (the affordance) and runs on at a new level (the
 # transition), the old ceiling left behind as a dotted line
@@ -82,9 +83,8 @@ CHAIN_DIAGRAM = """<div class="chain-diagram" aria-hidden="true">
       <line class="bold" x1="550" y1="2" x2="748" y2="2"/>
       <path class="bold" d="M740,-4 L752,2 L740,8"/>
     </svg>
-    <div class="chain-diagram-roles">%s</div>
   </div>
-</div>""" % ''.join('<span>%s</span>' % r for r in ROLES)
+</div>"""
 
 
 def heading_html(h, roles=False):
@@ -138,7 +138,25 @@ def emit(items, I, in_group=False):
             out.append(I + '<div class="rev-group">')
             out.append(I + '  <p class="rev-label"><span>%s</span></p>' % html.escape(text_of(v), quote=False))
             out.append(I + '  <div class="rev-body">')
-            out.extend(l for l in emit(items[j + 1:k], I + '    ', True) if l)
+            if text_of(v).strip() == 'Framework':
+                # (the framework's terms side by side, one to a column, in
+                # line with the drawing above, each after the first led in by
+                # an arrow)
+                cols = []
+                for it in items[j + 1:k]:
+                    if it[0] == 'h' or not cols:
+                        cols.append([])
+                    cols[-1].append(it)
+                out.append(I + '    <div class="framework-grid">')
+                for n, col in enumerate(cols):
+                    out.append(I + '      <div class="framework-col">')
+                    if n:
+                        out.append(I + '        <span class="arrow" aria-hidden="true">→</span>')
+                    out.extend(l for l in emit(col, I + '        ') if l)
+                    out.append(I + '      </div>')
+                out.append(I + '    </div>')
+            else:
+                out.extend(l for l in emit(items[j + 1:k], I + '    ', True) if l)
             out.append(I + '  </div>')
             out.append(I + '</div>')
             j = k

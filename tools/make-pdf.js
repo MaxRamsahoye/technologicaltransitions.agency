@@ -64,7 +64,7 @@ const CSS = `
   .rev-group { display: grid; grid-template-columns: 30pt 1fr; column-gap: 13pt; margin: 22pt 0 0; break-inside: avoid; }
   .see-also + .rev-group { margin-top: 0; }
   .chain-part { white-space: nowrap; }
-  .chain-diagram { display: grid; grid-template-columns: 30pt 1fr; column-gap: 13pt; margin: 0 0 20pt; break-inside: avoid; }
+  .chain-diagram { display: grid; grid-template-columns: 30pt 1fr; column-gap: 13pt; margin: 0 0 14pt; break-inside: avoid; }
   .chain-diagram-body { grid-column: 2; }
   .chain-diagram svg { display: block; width: 100%; height: 26pt; overflow: visible; color: #000; }
   .chain-diagram line, .chain-diagram path { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -74,15 +74,19 @@ const CSS = `
   .chain-diagram .cone { fill: #000; opacity: 0.1; }
   .chain-diagram .ceiling { fill: url(#chain-hatch); stroke: currentColor; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
   .chain-diagram pattern line { stroke: #000; stroke-width: 1; }
-  .chain-diagram-roles { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 8pt; margin-top: 7pt; }
-  .chain-diagram-roles span, .chain-role { font-family: 'Inter', sans-serif; font-size: 6.5pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
+  .chain-role { font-family: 'Inter', sans-serif; font-size: 6.5pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
   .chain-diagram + .rev-group { margin-top: 0; }
-  .chain-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 5pt 0; }
-  .chain-link { display: inline-flex; align-items: flex-end; }
-  .chain-step { display: inline-flex; flex-direction: column; }
+  .chain-row, .framework-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16pt; }
+  .chain-row { font-size: 0.92em; }
+  .chain-link, .framework-col { position: relative; }
+  .chain-step { display: flex; flex-direction: column; }
   .chain-role { line-height: 1.2; margin-bottom: 1.5pt; }
   .chain-term { line-height: 1.3; }
-  .chain-row .arrow { line-height: 1.3; vertical-align: 0; margin: 0 0.3em; font-size: 1.5em; }
+  .chain-row .arrow, .framework-grid .arrow { position: absolute; right: calc(100% + 3pt); margin: 0; font-size: 1.6em; line-height: 1; text-align: center; vertical-align: 0; }
+  .chain-row .arrow { top: 5pt; }
+  .framework-grid .arrow { top: -3.5pt; font-size: 1.4em; }
+  .framework-col h5 { margin: 0 0 4pt; }
+  .framework-col p { margin: 0; font-size: 0.82em; line-height: 1.4; }
   .rev-body h5 { line-height: 1.45; }
   p.forthcoming { margin: 26pt 0 22pt; line-height: 1; text-align: center; }
   .rev-group + hr { margin: 30pt 0 0; }

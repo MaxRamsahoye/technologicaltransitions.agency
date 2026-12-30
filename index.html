@@ -1504,7 +1504,7 @@
       grid-template-columns: 58px minmax(0, 1fr);
       column-gap: 26px;
       max-width: 760px;
-      margin: 0 0 48px;
+      margin: 0 0 30px;
     }
 
     .chain-diagram-body {
@@ -1556,14 +1556,6 @@
       stroke-width: 1.4;
     }
 
-    .chain-diagram-roles {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      column-gap: 14px;
-      margin-top: 12px;
-    }
-
-    .chain-diagram-roles span,
     .article-body .chain-role {
       font-family: 'Inter', sans-serif;
       font-size: 10px;
@@ -1577,21 +1569,23 @@
       margin-top: 0;
     }
 
-    /* a pair's four terms, each under its role, with arrows between */
+    /* a pair's four terms across one row, each in its column under its role,
+       in line with the drawing; an arrow in the gap before each after the
+       first */
     .article-body .chain-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 10px 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 28px;
+      font-size: 0.92em;
     }
 
-    .article-body .chain-link {
-      display: inline-flex;
-      align-items: flex-end;
+    .article-body .chain-link,
+    .article-body .framework-col {
+      position: relative;
     }
 
     .article-body .chain-step {
-      display: inline-flex;
+      display: flex;
       flex-direction: column;
     }
 
@@ -1604,12 +1598,40 @@
       line-height: 1.3;
     }
 
+    .article-body :is(.chain-row, .framework-grid) .arrow {
+      position: absolute;
+      right: calc(100% + 5px);
+      margin: 0;
+      font-size: 1.7em;
+      line-height: 1;
+      text-align: center;
+      -webkit-text-stroke: 0.4px currentColor;
+    }
+
     .article-body .chain-row .arrow {
-      line-height: 1.3;
-      vertical-align: 0;
-      margin: 0 0.32em;
-      font-size: 1.6em;
-      transform: translateY(0.06em);
+      top: 8px;
+    }
+
+    /* the framework's four terms the same way, each with its definition */
+    .article-body .framework-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 28px;
+    }
+
+    .article-body .framework-grid .arrow {
+      top: -6px;
+      font-size: 1.5em;
+    }
+
+    .article-body .framework-col h5 {
+      margin: 0 0 8px;
+    }
+
+    .article-body .framework-col p {
+      margin: 0;
+      font-size: 0.8em;
+      line-height: 1.4;
     }
 
     @media (max-width: 600px) {
@@ -1623,25 +1645,37 @@
         grid-column: 1 / -1;
       }
 
-      .chain-diagram-roles {
-        column-gap: 6px;
-      }
-
-      .chain-diagram-roles span {
-        font-size: 8.5px;
-        letter-spacing: 0.04em;
-      }
-
-      /* (one term to a line, each arrow before its term) */
-      .article-body .chain-row {
+      /* (on a phone the terms stack, one to a line, each arrow before its
+         term) */
+      .article-body :is(.chain-row, .framework-grid) {
+        display: flex;
         flex-direction: column;
-        align-items: flex-start;
         gap: 8px;
       }
 
-      .article-body .chain-row .arrow {
-        margin: 0 0.3em 0 0;
+      .article-body .framework-grid {
+        gap: 26px;
       }
+
+      .article-body .chain-link {
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .article-body :is(.chain-row, .framework-grid) .arrow {
+        position: static;
+        margin: 8px 0.35em 0 0;
+      }
+
+      .article-body .framework-grid .arrow {
+        display: none;
+      }
+
+      .article-body .framework-col p {
+        font-size: 1em;
+        line-height: inherit;
+      }
+
     }
 
     .see-also + .rev-group {
@@ -3080,20 +3114,32 @@
                     <line class="bold" x1="550" y1="2" x2="748" y2="2"/>
                     <path class="bold" d="M740,-4 L752,2 L740,8"/>
                   </svg>
-                  <div class="chain-diagram-roles"><span>Constraint</span><span>Bypass</span><span>Affordance</span><span>Transition</span></div>
                 </div>
               </div>
               <div class="rev-group">
                 <p class="rev-label"><span>Framework</span></p>
                 <div class="rev-body">
-                  <h5 id="constraint"><a class="heading-link" href="#constraint">Constraint</a></h5>
-                  <p>The limiting factor of a technological stage: an upper bound on what a population is capable of.</p>
-                  <h5 id="bypass"><a class="heading-link" href="#bypass">Bypass</a></h5>
-                  <p>The new technology that circumvents the constraint.</p>
-                  <h5 id="affordance"><a class="heading-link" href="#affordance">Affordance</a></h5>
-                  <p>The action potential the bypass opens: what a population is newly enabled to do that was not possible previously.</p>
-                  <h5 id="transition"><a class="heading-link" href="#transition">Transition</a></h5>
-                  <p>The wider implications as the affordance is adopted: changes to the political economy (structures) and cultural psychology (superstructures) of the populations that deploy it.</p>
+                  <div class="framework-grid">
+                    <div class="framework-col">
+                      <h5 id="constraint"><a class="heading-link" href="#constraint">Constraint</a></h5>
+                      <p>The limiting factor of a technological stage: an upper bound on what a population is capable of.</p>
+                    </div>
+                    <div class="framework-col">
+                      <span class="arrow" aria-hidden="true">→</span>
+                      <h5 id="bypass"><a class="heading-link" href="#bypass">Bypass</a></h5>
+                      <p>The new technology that circumvents the constraint.</p>
+                    </div>
+                    <div class="framework-col">
+                      <span class="arrow" aria-hidden="true">→</span>
+                      <h5 id="affordance"><a class="heading-link" href="#affordance">Affordance</a></h5>
+                      <p>The action potential the bypass opens: what a population is newly enabled to do that was not possible previously.</p>
+                    </div>
+                    <div class="framework-col">
+                      <span class="arrow" aria-hidden="true">→</span>
+                      <h5 id="transition"><a class="heading-link" href="#transition">Transition</a></h5>
+                      <p>The wider implications as the affordance is adopted: changes to the political economy (structures) and cultural psychology (superstructures) of the populations that deploy it.</p>
+                    </div>
+                  </div>
                 </div>
               </div>
 
