@@ -1814,7 +1814,7 @@
       .article-body {
         /* (the gap from the text to the chevrons and chains: wider where
            the window has room) */
-        --cb-gap: clamp(40px, (100vw - 1280px) / 2 + 40px, 80px);
+        --cb-gap: clamp(40px, (100vw - 1280px) * 0.35 + 40px, 128px);
       }
 
       /* (each chain and its paragraph share a row; the chain takes no
@@ -3666,6 +3666,7 @@
       // the contents in the bands' colours while a band is behind most of it
       (function () {
         var bands = document.querySelectorAll('#overview, .in-band');
+        var cbat = document.querySelectorAll('.cbat-band');
         var chains = document.querySelectorAll('.rev-body > h5:nth-of-type(odd) > .heading-link');
         function onBand() {
           var t = tocNav.getBoundingClientRect(), h = Math.max(1, t.height), on = false;
@@ -3679,6 +3680,11 @@
           Array.prototype.forEach.call(chains, function (c) {
             var r = c.getBoundingClientRect();
             if (r.right <= t.right + 24 && r.bottom > t.top - 16 && r.top < t.bottom + 16 && r.width) clash = true;
+          });
+          // (and not shown at all over the framework's band)
+          Array.prototype.forEach.call(cbat, function (b) {
+            var r = b.getBoundingClientRect();
+            if (r.top < t.bottom && r.bottom > t.top) clash = true;
           });
           document.body.classList.toggle('toc-clash', clash);
         }
