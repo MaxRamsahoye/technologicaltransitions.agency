@@ -3701,7 +3701,7 @@
         document.body.classList.add('page-leaving');
         (window.__afterSound || setTimeout)(function () {
           location.href = link.href;
-        }, 350);
+        }, 200);
       });
 
       // the last section in the Overview's band: the Overview itself, or the
@@ -4444,11 +4444,11 @@
           noteIndex = next;
           var now = audioCtx.currentTime;
           if (window.__leaving) short = true;
-          if (window.__soundTone) window.__soundTone(audioCtx, now + (short ? 0.46 : 2.8));
-          playSoftTone(pianoNotes[noteIndex], now, 0.045, short ? 0.45 : 2.8);
+          if (window.__soundTone) window.__soundTone(audioCtx, now + (short ? 0.3 : 2.8));
+          playSoftTone(pianoNotes[noteIndex], now, 0.045, short ? 0.28 : 2.8);
           // A quieter answering note two scale steps above.
           var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];
-          if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + 0.16, 0.018, short ? 0.3 : 2.4);
+          if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + (short ? 0.08 : 0.16), 0.018, short ? 0.2 : 2.4);
         } catch (e) {}
       }
 
@@ -4595,7 +4595,7 @@
       });
     })();
   </script>
-  <script src="assets/tools.js?v=d5cf2795" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
+  <script src="assets/tools.js?v=569063eb" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
   <script>
       // the footer's menu: the hamburger opens the pages above it; a click
       // elsewhere, Escape or a choice closes it. ?footer=full shows the
