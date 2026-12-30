@@ -1439,8 +1439,6 @@
       box-sizing: border-box;
       max-width: 760px;
       margin: 64px 0 0;
-      padding-left: 32px;
-      border-left: 1.5px solid color-mix(in srgb, currentColor 30%, transparent);
     }
 
     .article-body p.rev-label {
@@ -1449,11 +1447,11 @@
       line-height: 1.2;
     }
 
-    /* the group's mark, hung in the margin left of its rule: a dash for
+    /* the group's mark, hung in the margin to the left of its name: a dash for
        the framework, and for each transition as many chevrons as its number */
     .rev-label .rev-mark {
       position: absolute;
-      right: calc(100% + 32px + 1.5px + 16px);
+      right: calc(100% + 18px);
       top: 0;
       white-space: nowrap;
       letter-spacing: 0.04em;
@@ -1544,8 +1542,6 @@
 
     /* the framework drawn once, above its group, in line with the group's text */
     .article-body .chain-diagram {
-      box-sizing: border-box;
-      padding-left: 33.5px;
       max-width: 760px;
       margin: 64px 0 80px;
     }
@@ -1764,13 +1760,7 @@
         font-size: 19px;
       }
 
-      .rev-group {
-        padding-left: 18px;
-      }
 
-      .article-body .chain-diagram {
-        padding-left: 19.5px;
-      }
     }
 
     /* a full-width grey band behind the Overview; text stays in the column */
