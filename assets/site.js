@@ -4,7 +4,7 @@
 (function () {
   var THEMES = ['light', 'dark'];  // sepia and midnight hidden for now
   var DARK = ['dark', 'midnight'];
-  var NAV_DELAY = 210;
+  var NAV_DELAY = 350;
   var root = document.documentElement;
   var base = document.currentScript.getAttribute('data-base') || '../';
 
