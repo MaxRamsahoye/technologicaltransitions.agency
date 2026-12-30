@@ -171,13 +171,11 @@ def emit(items, I, in_group=False):
             if text_of(v).strip() == 'Framework':
                 out.extend(I + l for l in CHAIN_DIAGRAM.split('\n'))
             out.append(I + '<div class="rev-group">')
-            # (in the margin to its left, a mark: a dash for the framework,
-            # and for each transition as many chevrons as its number)
-            if text_of(v).strip() == 'Framework':
-                mark = '&mdash;'
-            else:
-                mark = '&gt;' * (1 + sum(1 for x in items[:j] if x[0] == 'rev' and text_of(x[1]).strip() != 'Framework'))
-            out.append(I + '  <p class="rev-label"><span class="rev-mark" aria-hidden="true">%s</span><span>%s</span></p>' % (mark, html.escape(text_of(v), quote=False)))
+            # (in the margin to its left, a dash for the framework; the
+            # transitions have none)
+            mark = ('<span class="rev-mark" aria-hidden="true">&mdash;</span>'
+                    if text_of(v).strip() == 'Framework' else '')
+            out.append(I + '  <p class="rev-label">%s<span>%s</span></p>' % (mark, html.escape(text_of(v), quote=False)))
             # (the paragraphs before the group's first heading introduce it)
             body = items[j + 1:k]
             while body and body[0][0] == 'p':
