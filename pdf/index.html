@@ -230,6 +230,16 @@
       height: 100%;
     }
 
+    /* (the part in view, drawn again sharper over a large zoom's page) */
+    .pv-page canvas.pv-sharp {
+      position: absolute;
+    }
+
+    /* (a page's drawing a fraction of a pixel larger than the page, cut to it) */
+    .pv-page {
+      overflow: hidden;
+    }
+
     /* the progress bar down the right-hand edge, in the accent; wider to
        the touch than it looks */
     .pv-progress {
@@ -398,33 +408,119 @@
       var list = document.querySelector('.pv-pages'), count = document.querySelector('.pv-count');
       if (!window.pdfjsLib) { list.innerHTML = '<p class="pv-note">The viewer could not load. <a href="' + URL_ + '">Open the PDF directly.</a></p>'; return; }
       pdfjsLib.GlobalWorkerOptions.workerSrc = '../assets/pdfjs/pdf.worker.min.js';
-      // (the browser's own PDF viewer's steps, as percentages of the page at
-      // its actual size: A4, 794px wide)
-      var ZOOMS = [25, 33, 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300, 400, 500], z = 6, pdf, pages = [], drawn = new Map();
+      // (the browser's own PDF viewer's steps from 75% to 175%, as
+      // percentages of the page at its actual size: A4, 794px wide)
+      var ZOOMS = [75, 80, 90, 100, 110, 125, 150, 175], z = 2, pdf, pages = [], drawn = new Map();
       // (the zoom as a percentage of the page at its actual size: A4, 794px wide)
       var pct = document.querySelector('.pv-pct');
       function setWidth() {
-        document.documentElement.style.setProperty('--pv-w', Math.round(794 * ZOOMS[z] / 100) + 'px');
+        // (a whole number of the screen's pixels wide, at any density)
+        var d = window.devicePixelRatio || 1;
+        document.documentElement.style.setProperty('--pv-w', Math.round(794 * ZOOMS[z] / 100 * d) / d + 'px');
         pct.textContent = ZOOMS[z] + '%';
       }
       setWidth();
+      // (what a page was drawn for: its width on the screen, to a hundredth
+      // of a pixel, and the screen's density)
+      function density() { return Math.min(window.devicePixelRatio || 1, 3); }
+      function key(box) { return box.getBoundingClientRect().width.toFixed(2) + '@' + density(); }
+      // (the most pixels one page's drawing may hold: iPads and iPhones
+      // refuse canvases of much over 16 million; elsewhere kept to 24 million
+      // so that the pages around the one being read fit in the memory)
+      var touchApple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var MAX_PX = touchApple ? 15e6 : 24e6;
+      // each page drawn whole, at the screen's full sharpness where the page
+      // is small enough to be held so; where it is not (the largest zooms),
+      // drawn whole a little softer, with the part of it in view drawn again
+      // over it at full sharpness (see sharpen)
       function draw(i) {
         var box = pages[i]; if (!box || box._busy) return;
-        var w = box.clientWidth; if (!w || drawn.get(i) === w) return;
+        var w = box.getBoundingClientRect().width, k = key(box);
+        if (!w || drawn.get(i) === k) return;
         box._busy = true;
         pdf.getPage(i + 1).then(function (page) {
-          var v1 = page.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 3);
-          // (very large zooms drawn at no more than 6000px across, which
-          // browsers can hold as a canvas)
-          dpr = Math.min(dpr, 6000 / w);
-          var vp = page.getViewport({ scale: w / v1.width * dpr });
+          var v1 = page.getViewport({ scale: 1 }), full = density();
+          var h = w * v1.height / v1.width;
+          var d = Math.min(full, 16000 / w, Math.sqrt(MAX_PX / (w * h)));
+          var vp = page.getViewport({ scale: w / v1.width * d });
           var c = document.createElement('canvas');
           c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+          // (shown at exactly the size drawn, not stretched to the page's
+          // fraction of a pixel more or less)
+          c.style.width = (c.width / d) + 'px'; c.style.height = (c.height / d) + 'px';
           return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.then(function () {
-            box.replaceChildren(c); drawn.set(i, w);
+            box.replaceChildren(c); drawn.set(i, k); onGrid();
+            box._soft = d < full - 0.01;
+            if (box._soft) sharpen();
           });
-        }).finally(function () { box._busy = false; });
+        }).finally(function () {
+          box._busy = false;
+          // (the zoom changed while it was being drawn: drawn again)
+          if (drawn.get(i) && drawn.get(i) !== key(box)) draw(i);
+        });
       }
+      // the part of a softly drawn page in view (and a margin around it),
+      // drawn again at the screen's full sharpness, once the scrolling stops
+      var sharpTimer = 0;
+      function sharpen() { clearTimeout(sharpTimer); sharpTimer = setTimeout(sharpenNow, 120); }
+      function sharpenNow() {
+        var full = density(), vw = window.innerWidth, vh = window.innerHeight, M = 200;
+        pages.forEach(function (box, i) {
+          var old = box.querySelector('.pv-sharp');
+          if (!box._soft) { if (old) old.remove(); return; }
+          var r = box.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) { if (old) old.remove(); return; }
+          // (the part in view, in the page's own pixels, on the screen's grid)
+          var x0 = Math.max(0, -r.left - M), y0 = Math.max(0, -r.top - M);
+          var x1 = Math.min(r.width, vw - r.left + M), y1 = Math.min(r.height, vh - r.top + M);
+          x0 = Math.floor(x0 * full) / full; y0 = Math.floor(y0 * full) / full;
+          var want = [r.width.toFixed(2), x0, y0, Math.ceil(x1), Math.ceil(y1), full].join(',');
+          if (old && old.dataset.k === want) return;
+          if (box._sharpTask) box._sharpTask.cancel();
+          pdf.getPage(i + 1).then(function (page) {
+            var v1 = page.getViewport({ scale: 1 });
+            var vp = page.getViewport({ scale: r.width / v1.width * full });
+            var c = document.createElement('canvas');
+            c.className = 'pv-sharp'; c.dataset.k = want;
+            c.width = Math.ceil((x1 - x0) * full); c.height = Math.ceil((y1 - y0) * full);
+            c.style.left = x0 + 'px'; c.style.top = y0 + 'px';
+            c.style.width = (c.width / full) + 'px'; c.style.height = (c.height / full) + 'px';
+            var task = page.render({ canvasContext: c.getContext('2d'), viewport: vp, transform: [1, 0, 0, 1, -x0 * full, -y0 * full] });
+            box._sharpTask = task;
+            return task.promise.then(function () {
+              var prev = box.querySelector('.pv-sharp'); if (prev) prev.remove();
+              if (box._soft && box.firstElementChild) box.appendChild(c);
+            });
+          }).catch(function () {});
+        });
+      }
+      window.addEventListener('scroll', sharpen, { passive: true });
+      // each page in view set on the screen's pixel grid (a page centred in
+      // the window, or below pages a fraction of a pixel tall, can fall
+      // between the screen's pixels, which softens it), by a nudge of under
+      // a pixel in the layout
+      var gridTimer = 0;
+      function onGrid() { clearTimeout(gridTimer); gridTimer = setTimeout(gridNow, 60); }
+      function gridNow() {
+        var d = window.devicePixelRatio || 1, vh = window.innerHeight;
+        pages.forEach(function (box) {
+          box.style.left = ''; box.style.top = '';
+          var r = box.getBoundingClientRect();
+          if (r.bottom < -vh || r.top > 2 * vh) return;
+          var dx = Math.round(r.left * d) / d - r.left, dy = Math.round(r.top * d) / d - r.top;
+          if (Math.abs(dx) > 0.001) box.style.left = dx + 'px';
+          if (Math.abs(dy) > 0.001) box.style.top = dy + 'px';
+        });
+      }
+      window.addEventListener('scroll', onGrid, { passive: true });
+      // a page far from the screen lets its drawing go (drawn again as it
+      // comes back), so that large zooms do not fill the memory
+      var far = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var i = +e.target.dataset.i;
+          if (!e.isIntersecting && drawn.has(i) && !e.target._busy) { e.target.replaceChildren(); drawn.delete(i); }
+        });
+      }, { rootMargin: '4000px 0px' });
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) draw(+e.target.dataset.i); });
       }, { rootMargin: '1200px 0px' });
@@ -447,7 +543,7 @@
             d.style.aspectRatio = v.width + ' / ' + v.height;
             if (Math.abs(v.width - 595) > 4) d.style.width = 'min(100%, calc(var(--pv-w, 794px) * ' + (v.width / 595.28).toFixed(4) + '))';
             d.setAttribute('aria-label', 'Page ' + (i + 1));
-            list.appendChild(d); pages.push(d); io.observe(d);
+            list.appendChild(d); pages.push(d); io.observe(d); far.observe(d);
           }
           visible();
         });
@@ -462,7 +558,8 @@
       window.addEventListener('scroll', dock, { passive: true });
       dock();
       var redraw = 0;
-      function again() { clearTimeout(redraw); redraw = setTimeout(function () { pages.forEach(function (p, i) { var r = p.getBoundingClientRect(); if (r.bottom > -1200 && r.top < window.innerHeight + 1200) draw(i); }); }, 150); }
+      function again() { clearTimeout(redraw); redraw = setTimeout(function () { pages.forEach(function (p, i) { var r = p.getBoundingClientRect(); if (r.bottom > -1200 && r.top < window.innerHeight + 1200) draw(i); }); sharpen(); onGrid(); }, 150); }
+      list.addEventListener('scroll', sharpen, { passive: true });
       window.addEventListener('resize', again);
       // a step of the zoom (or a given step), keeping the place being read
       // in the middle of the window
